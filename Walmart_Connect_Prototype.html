@@ -358,24 +358,24 @@ function settingsView(){if(state.page==='Notification Preferences')return title(
 /* Connected prototype workflows. All examples and local changes remain in this browser. */
 const connectedKey='wmc-connected-v8';
 const initialConnected={audiences:[
-{id:'aud-1',name:'New-to-brand category shoppers',owner:'Your audiences',type:'Rule-based',status:'Ready',size:'1.2M',include:'Purchased hair care in the last 90 days',exclude:'Purchased PepsiCo in the last 180 days',refresh:'Daily',updated:'Oct 20, 2026',eligibility:'Onsite Display · Offsite'},
+{id:'aud-1',name:'New-to-brand category shoppers',owner:'Your audiences',type:'Rule-based',status:'Ready',size:'1.2M',include:'Purchased salty snacks in the last 90 days',exclude:'Purchased PepsiCo in the last 180 days',refresh:'Daily',updated:'Oct 20, 2026',eligibility:'Onsite Display · Offsite'},
 {id:'aud-2',name:'Lapsed brand shoppers',owner:'Your audiences',type:'Rule-based',status:'Building',size:'Not available yet',include:'Purchased PepsiCo 90–180 days ago',exclude:'Purchased in the last 30 days',refresh:'Weekly',updated:'Oct 19, 2026',eligibility:'Eligibility checked after build'},
-{id:'aud-3',name:'High-affinity households',owner:'Prebuilt',type:'Predictive',status:'Ready',size:'860K',include:'Modeled affinity for personal care',exclude:'None',refresh:'Weekly',updated:'Oct 18, 2026',eligibility:'Offsite'},
-{id:'aud-4',name:'Holiday category opportunity',owner:'Shared with you',type:'Rule-based',status:'Ready',size:'540K',include:'Purchased seasonal gift categories',exclude:'None',refresh:'Weekly',updated:'Oct 20, 2026',eligibility:'Onsite Display'}
+{id:'aud-3',name:'High-affinity households',owner:'Prebuilt',type:'Predictive',status:'Ready',size:'860K',include:'Modeled affinity for game-day occasions',exclude:'None',refresh:'Weekly',updated:'Oct 18, 2026',eligibility:'Offsite'},
+{id:'aud-4',name:'Game Day category opportunity',owner:'Shared with you',type:'Rule-based',status:'Ready',size:'540K',include:'Purchased party snacks and beverages',exclude:'None',refresh:'Weekly',updated:'Oct 20, 2026',eligibility:'Onsite Display'}
 ],assets:[
 {id:'asset-1',name:'PepsiCo identity kit',kind:'Brand assets',type:'Logo + destination',status:'Approved',reason:'Brand identity review complete. Ad-level review may still apply.',formats:'Sponsored Brands · Onsite Display',used:3,version:1},
 {id:'asset-2',name:'Gatorade Discovery — 15 seconds',kind:'Videos',type:'MP4 · 15 seconds',status:'Approved',reason:'Technical review complete. Final ad review depends on placement and copy.',formats:'Sponsored Video · Offsite video',used:2,version:2},
 {id:'asset-3',name:'Pepsi Zero Sugar Game Day — display ad',kind:'Ads',type:'Responsive display',status:'Needs changes',reason:'The headline exceeds the example 45-character limit. Shorten it and resubmit this version.',formats:'Onsite Display',used:1,version:1,headline:'Discover our complete collection of everyday holiday essentials today'},
-{id:'asset-4',name:'Everyday care — lifestyle image',kind:'Images',type:'JPG · 1200 × 628',status:'In review',reason:'Submitted Oct 19, 2026. Review timing will appear here when available.',formats:'Onsite Display · Offsite Display',used:0,version:1},
-{id:'asset-5',name:'Everyday care — display ad',kind:'Ads',type:'Responsive display',status:'Draft',reason:'Choose an approved brand asset and add a headline before review.',formats:'Onsite Display',used:0,version:1}
+{id:'asset-4',name:'Doritos Game Day — lifestyle image',kind:'Images',type:'JPG · 1200 × 628',status:'In review',reason:'Submitted Oct 19, 2026. Review timing will appear here when available.',formats:'Onsite Display · Offsite Display',used:0,version:1},
+{id:'asset-5',name:'Quaker Winter Breakfast — display ad',kind:'Ads',type:'Responsive display',status:'Draft',reason:'Choose an approved brand asset and add a headline before review.',formats:'Onsite Display',used:0,version:1}
 ],reportJobs:[
 {id:'rep-1',name:'Weekly media performance',type:'Performance',channel:'All channels',dimension:'Campaign',measures:['Spend','Impressions','Clicks'],period:'Last 30 days',attribution:'14-day click',delivery:'Weekly',status:'Ready',updated:'Oct 20, 2026',expires:'Oct 27, 2026'},
 {id:'rep-2',name:'Item click + conversion detail',type:'Item performance',channel:'Sponsored Products',dimension:'Item',measures:['Spend','Clicks','Attributed sales'],period:'Last 30 days',attribution:'14-day click',delivery:'On demand',status:'Failed',updated:'Oct 20, 2026',reason:'An example source-data timeout prevented generation. Your report settings are saved.'},
 {id:'rep-3',name:'Creative + audience performance',type:'Creative',channel:'Onsite Display',dimension:'Creative',measures:['Spend','Impressions','Clicks'],period:'Last 7 days',attribution:'14-day click',delivery:'Monthly',status:'Processing',updated:'Oct 20, 2026'}
 ],rules:[{id:'rule-1',name:'Budget pacing watch',status:'Paused',scope:'All active campaigns',condition:'Daily spend reaches 90% of daily budget',action:'Notify only',limit:'No spend change',frequency:'Daily',last:'Not run in prototype'}],keywords:[
-{id:'kw-1',name:'hydrating shampoo',match:'Exact',bid:.85,status:'Enabled',campaign:'cmp-101',clicks:4200,spend:3570,term:'hydrating shampoo',negative:false},
-{id:'kw-2',name:'hair care',match:'Broad',bid:.65,status:'Enabled',campaign:'cmp-101',clicks:2800,spend:1820,term:'hair care gift set',negative:false},
-{id:'kw-3',name:'repair hair mask',match:'Phrase',bid:.75,status:'Paused',campaign:'cmp-102',clicks:1600,spend:1200,term:'repair hair mask',negative:false},
+{id:'kw-1',name:'pepsi zero sugar 12 pack',match:'Exact',bid:.85,status:'Enabled',campaign:'cmp-101',clicks:4200,spend:3570,term:'pepsi zero sugar 12 pack',negative:false},
+{id:'kw-2',name:'soda',match:'Broad',bid:.65,status:'Enabled',campaign:'cmp-101',clicks:2800,spend:1820,term:'soda variety pack',negative:false},
+{id:'kw-3',name:'party size chips',match:'Phrase',bid:.75,status:'Paused',campaign:'cmp-102',clicks:1600,spend:1200,term:'party size chips',negative:false},
 {id:'kw-4',name:'free samples',match:'Exact',bid:0,status:'Enabled',campaign:'cmp-101',clicks:0,spend:0,term:'Excluded from eligible matching',negative:true}
 ],campaignDrafts:[],campaignOverrides:{},selection:{audienceId:null,assetIds:[],opportunity:null},history:[]};
 let connected={};try{connected=JSON.parse(localStorage.getItem(connectedKey)||'{}')}catch(e){}
@@ -1457,7 +1457,7 @@ render();
  const NAV_INFO={
   'Home':['Your daily summary: performance, alerts, recommendations, and to-dos for this account.'],
   'Campaigns':['Create, manage, and optimize campaigns across every channel.',['All campaigns','Campaign groups','Ad groups']],
-  'Performance':['See how your media is doing and why.',['Overview of results','Insights: media, brand, and optimizations','Custom reports','Measurement studies']],
+  'Performance':['See how your media is doing and why.',['Overview of results','Insights: media, brand, and optimizations','Custom reports','Measurement studies','Data: exports, clean room, requests']],
   'Recommendations':['Suggested budget, bid, keyword, and audience changes, each with its expected impact.'],
   'Audience':['Build, save, and reuse audiences from Walmart shopper signals.'],
   'Item Sets':['Save groups of products, browse your catalog, and diagnose item-level performance.',['Saved item sets','Product catalog','Item diagnostics']],
@@ -1855,15 +1855,15 @@ render();
   const fieldList=g=>{const a=avail(g);return a.length?a.map(([k,l])=>`<button type="button" class="rb-field" data-pf="add:${k}"><span class="g">${IC.grip}</span>${l}<span class="p">${IC.plus}</span></button>`).join(''):'<p class="rb-empty">All added</p>'};
   const R=rows();const anyNA=R.some(r=>rb.cols.some(c=>isMet(c)&&r[c]==null));
   return `<div class="rb-top"><section class="hx-card rb-fields"><h2>Available fields</h2><div class="rb-group">Dimensions</div>${fieldList('dims')}<div class="rb-group">Metrics</div>${fieldList('mets')}</section>
-   <div class="rb-right"><section class="hx-card rb-cols"><div class="rb-colhead"><h2>Report columns</h2><div class="rb-actions"><button type="button" data-pf="savetpl">${IC.save}Save template</button><button type="button" data-pf="schedule">${IC.cal}Schedule</button><button type="button" class="dark" data-pf="csv">${IC.down}Export CSV</button><button type="button" data-pf="xls">${IC.down}Export XLS</button></div></div>
+   <div class="rb-right"><section class="hx-card rb-cols"><div class="rb-colhead"><h2>Report columns</h2><div class="rb-actions"><button type="button" class="dark" data-pf="csv">${IC.down}Export CSV</button><button type="button" data-pf="xls">${IC.down}Export XLS</button></div></div>
     <div class="rb-chips" aria-label="Selected columns">${rb.cols.length?rb.cols.map((c,i)=>`<span class="rb-chip"><span class="g">${IC.grip}</span>${label(c)}<em class="${isMet(c)?'m':''}">${isMet(c)?'Metric':'Dimension'}</em>${i>0?`<button type="button" data-pf="left:${c}" aria-label="Move ${label(c)} left" title="Move left">‹</button>`:''}<button type="button" data-pf="rm:${c}" aria-label="Remove ${label(c)}">${IC.x}</button></span>`).join(''):'<span class="rb-empty">Add fields from the left to build your report.</span>'}</div>
     <div class="rb-filters"><label>Status<select data-pf="f:status">${['All statuses','Active','Paused','Draft'].map(o=>`<option ${o===rb.status?'selected':''}>${o}</option>`).join('')}</select></label><label>Channel<select data-pf="f:channel">${['All channels','Sponsored Products','Onsite Display','Offsite','In-Store'].map(o=>`<option ${o===rb.channel?'selected':''}>${o}</option>`).join('')}</select></label><label>Search campaign<input data-pf="f:q" placeholder="Filter by name…" value="${esc(rb.q)}"></label><label>Date range<select data-pf="f:range">${[['7d','Last 7 days'],['30d','Last 30 days'],['90d','Last 90 days'],['ytd','Year to date']].map(([k,l])=>`<option value="${k}" ${k===rb.range?'selected':''}>${l}</option>`).join('')}</select></label></div></section>
    <section class="hx-card rb-prev" id="rb-prev"><div class="rb-prevhead"><div>${IC.table}<h2>Data preview</h2><span class="rb-count">${R.length} rows</span></div><button type="button" class="rb-run" data-pf="run">${IC.play}Run query</button></div>
     <div class="rb-tablewrap"><table><thead><tr>${rb.cols.map(c=>`<th class="${isMet(c)?'n':''}">${label(c)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${rb.cols.map(c=>{const v=isMet(c)?fmt(c,r[c]):r[c];return `<td class="${isMet(c)?'n':''}${v==null?' na':''}">${v==null?'—':esc(v)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${rb.cols.length||1}" class="na">No campaigns match these filters.</td></tr>`}</tbody></table></div>
     <p class="rb-foot">Last run ${rb.ran}. ${anyNA?'— means not available for that channel (for example, attributed sales for Offsite and In-Store). Unavailable is not zero. ':''}14-day click attribution. Illustrative data.</p></section></div></div>
-   <div class="rb-bottom"><section class="hx-card rb-saved"><h2>Saved report templates</h2>${templates.map((t,i)=>`<div class="rb-item"><div><strong>${esc(t.n)}</strong><small>${esc(t.d)}</small><small>${esc(t.when)}</small></div><button type="button" class="rb-load" data-pf="load:${i}">${IC.plus}Load</button></div>`).join('')}</section>
-    <section class="hx-card rb-saved"><h2>Scheduled exports</h2>${schedules.map(s=>`<div class="rb-item"><div><strong>${esc(s.n)}</strong><small>${esc(s.d)}</small><small>${esc(s.next)}</small></div><span class="pf-pill">Active</span></div>`).join('')}</section></div>`;
+`;
  }
+ window.__rb={rb,builder,label,isMet,rows};
  const libraryPrev=reportView;
  reportView=function(){
   return `<div class="pf-head"><div><h1>Custom reports</h1><p>Build a report from campaign and performance data with the fields and filters you need, or open a saved report from your library.</p></div></div>
@@ -2173,6 +2173,173 @@ main .toolbar{gap:12px;flex-wrap:wrap}
   document.querySelectorAll('#main button').forEach(b=>{if(b.textContent.trim()==='Save as report'&&!(state.section==='measurement'&&state.page==='My Reports'))b.remove()});
   document.querySelectorAll('nav.measurement-subnav button').forEach(b=>{if(/^Measurement marketplace$/i.test(b.textContent.trim()))b.textContent='Measurement studies'});
  };
+ render();
+})();
+</script>
+
+<style>
+.cr-crumb{font-size:12.5px;color:#4f5b70;margin-bottom:10px;display:flex;gap:6px;align-items:center}
+.cr-crumb button{border:0;background:none;padding:0;color:#0053e2;font-weight:600;font-size:12.5px;cursor:pointer}
+.cr-tabs{display:flex;gap:28px;border-bottom:1px solid #e2e6ee;margin-bottom:16px}
+.cr-tabs button{border:0;background:none;border-radius:0;padding:12px 2px 13px;font-size:15px;color:#4f5b70;border-bottom:3px solid transparent;margin-bottom:-1px;display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.cr-tabs button:hover{background:none;color:#001e60}
+.cr-tabs button.on{color:#001e60;font-weight:600;border-bottom-color:#4dbdf5}
+.cr-tabs .cnt{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#eaf7fe;color:#001e60}
+.cr-tools{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.cr-tools input{flex:1;min-width:240px}
+.cr-table{overflow:hidden;padding:0}
+.cr-table table{width:100%;border-collapse:collapse;font-size:13px}
+.cr-table th{font-size:12px;font-weight:600;color:#4f5b70;text-align:left;padding:12px 16px;border-bottom:1px solid #e2e6ee;background:#fafcff;white-space:nowrap}
+.cr-table td{padding:14px 16px;border-bottom:1px solid #eef1f5;color:#001e60;vertical-align:middle}
+.cr-table tr:last-child td{border-bottom:0}
+.cr-table tr:hover td{background:#fafcff}
+.cr-table .nm{font-weight:600;border:0;background:none;padding:0;color:#001e60;text-align:left;cursor:pointer;font-size:13.5px}
+.cr-table .nm:hover{color:#0053e2}
+.cr-table small{display:block;font-size:11.5px;color:#4f5b70;margin-top:3px}
+.cr-act{border:0;background:none;padding:0;color:#0053e2;font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.cr-deliv{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.cr-deliv i{width:7px;height:7px;border-radius:50%;background:#4dbdf5}
+.cr-deliv.od i{background:#c3cad6}
+.cr-empty{padding:40px;text-align:center;color:#4f5b70}
+/* create */
+.cr-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+.cr-start .hx-card{padding:20px 22px;display:flex;gap:16px;align-items:center;cursor:pointer;border:1px solid #e2e6ee;text-align:left;background:#fff;width:100%}
+.cr-start .hx-card:hover{border-color:#4dbdf5}
+.cr-start .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#eaf7fe;flex-shrink:0}
+.cr-start .ic svg{stroke:url(#wcGrad)}
+.cr-start strong{display:block;font-size:15.5px;color:#001e60}
+.cr-start span{display:block;font-size:12.5px;color:#4f5b70;margin-top:3px;line-height:1.45}
+.cr-start .go{margin-left:auto;color:#0053e2;font-weight:600;font-size:13px;white-space:nowrap}
+.cr-cats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.cr-cats button{border:1px solid #d5dbe6;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;color:#001e60;cursor:pointer}
+.cr-cats button.on{background:#001e60;border-color:#001e60;color:#fff}
+.cr-gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cr-gallery-head h2{font-size:17px;margin:0}
+.cr-gallery-head input{width:280px}
+.cr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cr-tpl{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.cr-tpl .top{display:flex;align-items:center;gap:10px}
+.cr-tpl .ic{width:36px;height:36px;border-radius:9px;background:#eaf7fe;display:grid;place-items:center;flex-shrink:0}
+.cr-tpl .ic svg{stroke:url(#wcGrad)}
+.cr-tpl .cat{font-size:12px;color:#4f5b70}
+.cr-tpl h3{font-size:15px;margin:2px 0 0;color:#001e60}
+.cr-tpl p{margin:0;font-size:12.5px;line-height:1.5;color:#4f5b70;min-height:38px}
+.cr-tpl .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.cr-tpl .chips span{font-size:11.5px;border-radius:6px;padding:3px 8px;background:#f2f5f9;color:#001e60}
+.cr-tpl .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid #eef1f5}
+.cr-tpl .foot small{font-size:11.5px;color:#4f5b70}
+.cr-tpl .foot button{border-radius:8px;padding:7px 13px;font-size:12.5px}
+/* build */
+.cr-build-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.cr-build-head label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#4f5b70}
+.cr-build-head input{width:420px;max-width:100%;font-size:15px !important;height:42px !important}
+.cr-build-head .actions{display:flex;gap:10px}
+.cr-from{font-size:12.5px;color:#4f5b70;margin:-8px 0 16px}
+/* data */
+.dt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.dt-card{padding:20px 22px;display:flex;gap:16px}
+.dt-card .ic{width:44px;height:44px;border-radius:11px;background:#eaf7fe;display:grid;place-items:center;flex-shrink:0}
+.dt-card .ic svg{stroke:url(#wcGrad)}
+.dt-card h3{font-size:15.5px;margin:0 0 4px;color:#001e60}
+.dt-card p{margin:0 0 10px;font-size:12.5px;color:#4f5b70;line-height:1.5}
+.dt-card .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media(max-width:1200px){.cr-grid{grid-template-columns:1fr 1fr}.cr-start,.dt-grid{grid-template-columns:1fr}}
+</style>
+<script>
+/* ===== Custom reports: one library, one Create report flow; Data page under Performance ===== */
+(function(){
+ const R=window.__rb;
+ const ico=p=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const P={chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',bag:'<path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',reach:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',path:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',blank:'<path d="M12 5v14M5 12h14"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',feed:'<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/>',flask:'<path d="M9 3h6M10 3v6l-5.5 9.2a1.5 1.5 0 0 0 1.3 2.3h12.4a1.5 1.5 0 0 0 1.3-2.3L14 9V3"/>'};
+ const TPL=[
+  {n:'Campaign performance summary',c:'Performance',i:'chart',d:'Spend, delivery, and sales for every campaign in one view.',m:['Spend','Impressions','Clicks','Ad-driven sales','ROAS'],cols:['campaign','channel','spend','impressions','clicks','sales','roas'],pop:true},
+  {n:'Daily trend by channel',c:'Performance',i:'chart',d:'Day-by-day results by channel to spot changes early.',m:['Date','Channel','Spend','Ad-driven sales','ROAS'],cols:['channel','spend','impressions','sales','roas']},
+  {n:'Item sales + ROAS',c:'Sales + retail',i:'bag',d:'Which advertised items drive sales, units, and return.',m:['Item','Ad-driven sales','Units','ROAS','In-stock rate'],cols:['campaign','brand','spend','sales','roas'],pop:true},
+  {n:'New-to-brand performance',c:'Sales + retail',i:'bag',d:'Sales and orders from shoppers new to your brand in the last 12 months.',m:['NTB sales','NTB orders','NTB %','Cost per NTB order'],cols:['campaign','brand','spend','sales']},
+  {n:'Category halo',c:'Sales + retail',i:'bag',d:'Sales lift on related items and categories among exposed shoppers.',m:['Halo sales','Category','Brand','Halo ROAS'],cols:['brand','channel','spend','sales','roas']},
+  {n:'Search term + keyword',c:'Search',i:'search',d:'What shoppers searched, what matched, and what converted.',m:['Search term','Keyword','Match type','CPC','Conv. rate'],cols:['campaign','spend','clicks','cpc','sales','roas'],pop:true},
+  {n:'Share of voice',c:'Search',i:'search',d:'Impression share against competitors on your priority terms.',m:['Impression share','Top-of-search share','Lost to budget','Lost to rank'],cols:['campaign','impressions','clicks','ctr']},
+  {n:'Audience segment performance',c:'Audience',i:'people',d:'How each audience performs across channels and campaigns.',m:['Audience','Reach','CTR','Ad-driven sales','ROAS'],cols:['campaign','channel','impressions','ctr','sales','roas']},
+  {n:'Creative + format performance',c:'Creative',i:'image',d:'Compare creatives, sizes, and formats on engagement and sales.',m:['Creative','Format','CTR','Viewability','ROAS'],cols:['campaign','channel','impressions','clicks','ctr','roas']},
+  {n:'Video completion funnel',c:'Creative',i:'image',d:'Starts, quartiles, and completions for Offsite video and CTV.',m:['Starts','25/50/75%','Completion rate','Cost per completed view'],cols:['campaign','channel','impressions','spend']},
+  {n:'Reach + frequency',c:'Reach + frequency',i:'reach',d:'Unique households reached and how often, by channel and week.',m:['Unique reach','Avg. frequency','Frequency distribution'],cols:['campaign','channel','impressions','spend']},
+  {n:'Placement + site performance',c:'Inventory',i:'grid',d:'Onsite placements and Offsite sites and apps, ranked by result.',m:['Placement','Site / app','Viewability','CTR','eCPM'],cols:['channel','campaign','impressions','ctr','spend']},
+  {n:'Geo performance',c:'Geo',i:'map',d:'Results by DMA and store region, including In-Store reach.',m:['DMA','Store region','Spend','Ad-driven sales','Reach'],cols:['channel','spend','impressions','sales']},
+  {n:'Budget pacing + delivery',c:'Pacing',i:'clock',d:'Spend against budget and flight dates, with pacing status.',m:['Budget','Spend to date','Pacing','Days left'],cols:['campaign','status','spend','impressions'],pop:true},
+  {n:'Path to conversion',c:'Path to purchase',i:'path',d:'Touchpoints shoppers saw before buying, across channels.',m:['Path','Touchpoints','Days to convert','Conversions'],cols:['channel','campaign','impressions','sales']}
+ ];
+ const CATS=['All'].concat([...new Set(TPL.map(t=>t.c))]);
+ const cr={view:'library',tab:'all',q:'',status:'All statuses',cat:'All',tq:'',name:'Untitled report',from:''};
+ const jobs=()=>connected.reportJobs;
+ if(!jobs().some(j=>j.id==='rep-p1'))jobs().push(
+  {id:'rep-p1',name:'Weekly performance snapshot',type:'Performance',channel:'All channels',dimension:'Campaign',measures:['Spend','Impressions','Clicks','CTR'],period:'Last 7 days',attribution:'14-day click',delivery:'Weekly',status:'Ready',updated:'Nov 30, 2026',expires:'Dec 7, 2026',next:'Mon, Dec 7 · 8:00 AM CT · XLSX · 12 recipients'},
+  {id:'rep-p2',name:'PepsiCo brand roll-up',type:'Sales + retail',channel:'Sponsored Products · Onsite Display',dimension:'Brand',measures:['Spend','Ad-driven sales','ROAS'],period:'Last month',attribution:'14-day click',delivery:'Monthly',status:'Ready',updated:'Nov 1, 2026',expires:'Dec 1, 2026',next:'Jan 1 · 9:00 AM CT · CSV · 4 recipients'},
+  {id:'rep-p3',name:'Pacing alert digest',type:'Pacing',channel:'All channels',dimension:'Campaign',measures:['Budget','Spend','Pacing'],period:'Yesterday',attribution:'—',delivery:'Daily',status:'Ready',updated:'Dec 1, 2026',expires:'Dec 2, 2026',next:'Tomorrow · 7:00 AM CT · CSV · Ops team'},
+  {id:'rep-p4',name:'Doritos search term deep dive',type:'Search',channel:'Sponsored Products',dimension:'Search term',measures:['Clicks','CPC','Conv. rate','Ad-driven sales'],period:'Last 30 days',attribution:'14-day click',delivery:'On demand',status:'Ready',updated:'Nov 24, 2026',expires:'Dec 24, 2026'});
+ const isSched=j=>j.delivery&&j.delivery!=='On demand';
+ const action=j=>j.status==='Ready'?`<button type="button" class="cr-act" data-cr="dl:${j.id}">Download ↓</button>`:j.status==='Failed'?`<button type="button" class="cr-act" data-cr="detail:${j.id}">Resolve issue →</button>`:`<button type="button" class="cr-act" data-cr="detail:${j.id}">View progress →</button>`;
+ function library(){
+  const all=jobs(),sch=all.filter(isSched),od=all.filter(j=>!isSched(j));
+  const list=(cr.tab==='scheduled'?sch:cr.tab==='ondemand'?od:all).filter(j=>(cr.status==='All statuses'||j.status===cr.status)&&(j.name+' '+j.type+' '+j.channel).toLowerCase().includes(cr.q.toLowerCase()));
+  return `<div class="pf-head"><div><h1>Custom reports</h1><p>All of your reports in one place. Scheduled reports run on their own; on-demand reports run when you ask.</p></div><div class="actions"><button type="button" class="primary" data-cr="create">+ Create report</button></div></div>
+   <div class="cr-tabs" role="tablist">${[['all','All reports',all.length],['scheduled','Scheduled',sch.length],['ondemand','On demand',od.length]].map(([k,l,n])=>`<button type="button" role="tab" aria-selected="${cr.tab===k}" class="${cr.tab===k?'on':''}" data-cr="tab:${k}">${l}<span class="cnt">${n}</span></button>`).join('')}</div>
+   <div class="cr-tools"><input type="search" data-cr="q" placeholder="Search reports by name, type, or media" value="${esc(cr.q)}"><select data-cr="status" aria-label="Status">${['All statuses','Ready','Processing','Failed'].map(o=>`<option ${o===cr.status?'selected':''}>${o}</option>`).join('')}</select></div>
+   <section class="hx-card cr-table"><table><thead><tr><th>Report</th><th>Media</th><th>Date range</th><th>Delivery</th><th>Status</th><th>Last run</th><th></th></tr></thead><tbody>${list.length?list.map(j=>`<tr><td><button type="button" class="nm" data-cr="detail:${j.id}">${esc(j.name)}</button><small>${esc(j.type)} · by ${esc(j.dimension)}</small></td><td>${esc(j.channel)}</td><td>${esc(j.period)}<small>${esc(j.attribution)}</small></td><td><span class="cr-deliv ${isSched(j)?'':'od'}"><i></i>${esc(j.delivery)}</span>${j.next?`<small>Next: ${esc(j.next)}</small>`:''}</td><td>${typeof statusTag==='function'?statusTag(j.status):j.status}</td><td>${esc(j.updated)}</td><td style="text-align:right">${action(j)}</td></tr>`).join(''):`<tr><td colspan="7" class="cr-empty">No reports match. <button type="button" class="cr-act" data-cr="create">Create a report →</button></td></tr>`}</tbody></table></section>`;
+ }
+ function create(){
+  const list=TPL.filter(t=>(cr.cat==='All'||t.c===cr.cat)&&(t.n+' '+t.d+' '+t.m.join(' ')).toLowerCase().includes(cr.tq.toLowerCase()));
+  return `<div class="cr-crumb"><button type="button" data-cr="library">Custom reports</button><span>›</span><span>Create report</span></div>
+   <div class="pf-head"><div><h1>Create a report</h1><p>Start from a template built around a common question, or build your own from scratch.</p></div></div>
+   <div class="cr-start"><button type="button" class="hx-card" data-cr="scratch"><span class="ic">${ico(P.blank)}</span><div><strong>Start from scratch</strong><span>Pick your own dimensions, metrics, filters, and delivery.</span></div><span class="go">Open builder →</span></button>
+    <button type="button" class="hx-card" data-cr="tpl:0"><span class="ic">${ico(P.chart)}</span><div><strong>Most used: Campaign performance summary</strong><span>Spend, delivery, and sales for every campaign.</span></div><span class="go">Use template →</span></button></div>
+   <div class="cr-gallery-head"><div><h2>Templates</h2><p class="pf-note" style="margin:4px 0 0">${TPL.length} templates across performance, retail sales, search, audience, creative, reach, inventory, geo, pacing, and path to purchase.</p></div><input type="search" data-cr="tq" placeholder="Search templates" value="${esc(cr.tq)}"></div>
+   <div class="cr-cats" role="group" aria-label="Template category">${CATS.map(c=>`<button type="button" class="${cr.cat===c?'on':''}" data-cr="cat:${c}">${c}</button>`).join('')}</div>
+   <div class="cr-grid">${list.map(t=>{const i=TPL.indexOf(t);return `<article class="hx-card cr-tpl"><div class="top"><span class="ic">${ico(P[t.i])}</span><span class="cat">${t.c}</span>${t.pop?'<span class="pf-pill blue" style="margin-left:auto">Popular</span>':''}</div><h3>${t.n}</h3><p>${t.d}</p><div class="chips">${t.m.slice(0,4).map(x=>`<span>${x}</span>`).join('')}${t.m.length>4?`<span>+${t.m.length-4}</span>`:''}</div><div class="foot"><small>${t.m.length} fields</small><button type="button" class="primary" data-cr="tpl:${i}">Use template</button></div></article>`}).join('')||'<p class="pf-note">No templates match.</p>'}</div>`;
+ }
+ function build(){
+  return `<div class="cr-crumb"><button type="button" data-cr="library">Custom reports</button><span>›</span><button type="button" data-cr="create">Create report</button><span>›</span><span>${cr.from?'Template':'Builder'}</span></div>
+   <div class="cr-build-head"><label>Report name<input data-cr="name" value="${esc(cr.name)}"></label><div class="actions"><button type="button" data-cr="library">Cancel</button><button type="button" class="primary" data-cr="save">Save report</button></div></div>
+   ${cr.from?`<p class="cr-from">Started from the <b>${esc(cr.from)}</b> template. Add or remove fields to make it yours.</p>`:''}
+   <div id="rb-body">${R.builder()}</div>`;
+ }
+ const libraryOld=reportView;
+ reportView=function(){return cr.view==='create'?create():cr.view==='build'?build():library()};
+ const show=v=>{cr.view=v;render();window.scrollTo(0,0)};
+ const reLib=()=>{const m=document.getElementById('main');if(!m)return;const a=document.activeElement,k=a&&a.dataset?a.dataset.cr:null,pos=a&&a.selectionStart;m.innerHTML=reportView();if(k==='q'||k==='tq'){const i=m.querySelector(`[data-cr="${k}"]`);if(i){i.focus();i.setSelectionRange(pos,pos)}}};
+ function saveModal(){
+  modal('Save report',`<div class="pf-form"><label>Delivery<select id="cr-deliv"><option>On demand</option><option>Daily</option><option selected>Weekly</option><option>Monthly</option></select></label><label>Format<select id="cr-fmt"><option>CSV</option><option>XLSX</option></select></label><label>Send to<input id="cr-to" value="Riley Chen; PepsiCo brand team"></label></div><p class="pf-note" style="margin-top:12px">Scheduled delivery is simulated in this prototype. No email is sent.</p>`,
+   `<button type="button" data-cr="cancelsave">Cancel</button><button type="button" class="primary" data-cr="dosave">Save report</button>`);
+ }
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-cr]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;const a=t.dataset.cr;
+  if(a==='create'){cr.tq='';show('create');return}
+  if(a==='library'){show('library');return}
+  if(a==='scratch'){cr.from='';cr.name='Untitled report';R.rb.cols=['campaign','channel','spend','impressions','sales'];show('build');return}
+  if(a.startsWith('tpl:')){const tp=TPL[+a.slice(4)];cr.from=tp.n;cr.name=tp.n;R.rb.cols=tp.cols.slice();show('build');return}
+  if(a.startsWith('tab:')){cr.tab=a.slice(4);reLib();return}
+  if(a.startsWith('cat:')){cr.cat=a.slice(4);reLib();return}
+  if(a.startsWith('dl:')){downloadReportJob(a.slice(3));return}
+  if(a.startsWith('detail:')){reportJobDetail(a.slice(7));return}
+  if(a==='save'){saveModal();return}
+  if(a==='cancelsave'){closeModal();return}
+  if(a==='dosave'){const d=document.getElementById('cr-deliv').value,f=document.getElementById('cr-fmt').value;const id='rep-u'+Date.now();
+   jobs().unshift({id,name:cr.name||'Untitled report',type:cr.from?(TPL.find(x=>x.n===cr.from)||{}).c||'Custom':'Custom',channel:R.rb.channel,dimension:R.label(R.rb.cols.find(c=>!R.isMet(c))||'campaign'),measures:R.rb.cols.filter(R.isMet).map(R.label),period:{'7d':'Last 7 days','30d':'Last 30 days','90d':'Last 90 days','ytd':'Year to date'}[R.rb.range],attribution:'14-day click',delivery:d,status:'Ready',updated:'Dec 1, 2026',expires:'Dec 31, 2026',next:d==='On demand'?'':({Daily:'Tomorrow',Weekly:'Mon, Dec 7',Monthly:'Jan 1'}[d])+' · 8:00 AM CT · '+f});
+   closeModal();cr.tab=d==='On demand'?'ondemand':'scheduled';show('library');toast('Saved "'+(cr.name||'Untitled report')+'" to Custom reports');return}
+ });
+ document.addEventListener('input',e=>{const t=e.target.closest('[data-cr]');if(!t)return;const a=t.dataset.cr;if(a==='q'){cr.q=t.value;reLib()}else if(a==='tq'){cr.tq=t.value;reLib()}else if(a==='name'){cr.name=t.value}});
+ document.addEventListener('change',e=>{const t=e.target.closest('[data-cr="status"]');if(!t)return;cr.status=t.value;reLib()});
+
+ /* ===== Data page (Performance > Data) ===== */
+ advanced=function(){
+  const card=(i,h,d,btns)=>`<article class="hx-card dt-card"><span class="ic">${ico(P[i])}</span><div><h3>${h}</h3><p>${d}</p><div class="row">${btns}</div></div></article>`;
+  const reqs=[['Q3 MMM data export','MMM data portal','PepsiCo · All eligible channels · Jul–Sep 2026','Ready',`<button type="button" class="cr-act" data-onclick="download('Q3 MMM data export')">Download ↓</button>`],['Brand WAMM refresh','Analysis request','Submitted Oct 16, 2026 · Walmart Connect analytics','In progress',''],['Daily log-level feed','Log-level data feed','Impressions, clicks, conversions · delivered to cloud storage','Active',''],['Game Day audience overlap','Clean room query','Pepsi Zero Sugar × Doritos exposed households','Processing','']];
+  return `<div class="pf-head"><div><h1>Data</h1><p>Get your raw data out, request analyses from the Walmart Connect team, and run governed queries in the clean room. For formatted reports, use Custom reports.</p></div></div>
+   <div class="dt-grid">${card('lock','Data clean room','Join your first-party data with Walmart shopper signals in a governed workspace with privacy controls.',`<button type="button" class="primary" data-onclick="dataRequest('Data Clean Room')">Open workspace</button>`)}${card('feed','Log-level data feeds','Event-level impressions, clicks, and conversions delivered daily to your cloud storage.',`<button type="button" data-onclick="dataRequest('Log-level data feed')">Set up a feed</button>`)}${card('db','MMM data portal','Request and download the data you need for external marketing mix modeling.',`<button type="button" data-onclick="dataRequest('MMM Data Portal')">Request data</button>`)}${card('flask','Analysis requests','Ask the analytics team for a WAMM report or custom analysis, then track it here.',`<button type="button" data-onclick="dataRequest('Analysis request')">New request</button>`)}</div>
+   <section class="hx-card cr-table"><div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #eef1f5"><h2 style="font-size:16px;margin:0">Requests + exports</h2><span class="pf-note">${reqs.length} items</span></div><table><thead><tr><th>Name</th><th>Type</th><th>Details</th><th>Status</th><th></th></tr></thead><tbody>${reqs.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td><span class="pf-pill ${r[3]==='Ready'||r[3]==='Active'?'':'blue'}">${r[3]}</span></td><td style="text-align:right">${r[4]}</td></tr>`).join('')}</tbody></table></section>`;
+ };
+ /* subnav: add Data */
+ measurementSideNav=function(){const rows=[['Overview','Performance Overview'],['Insights','Insights Explorer',['Brand Insights','Media Effectiveness']],['Custom reports','My Reports'],['Measurement studies','Measurement Studies'],['Data','Data + Tools']];return `<nav class="measurement-subnav" aria-label="Performance views">${rows.map(([l,pg,also])=>{const on=state.page===pg||(also||[]).includes(state.page);return `<button class="${on?'selected':''}" ${on?'aria-current="page"':''} data-onclick="go('measurement','${pg}')">${l}</button>`}).join('')}</nav>`};
+ /* reset to the library whenever someone navigates into Custom reports */
+ const goPrev=go;go=function(s,p){if(s==='measurement'&&p==='My Reports'&&!(state.section==='measurement'&&state.page==='My Reports'))cr.view='library';return goPrev(s,p)};
  render();
 })();
 </script>
