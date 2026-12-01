@@ -2723,4 +2723,103 @@ main .toolbar{gap:12px;flex-wrap:wrap}
  render();
 })();
 </script>
+
+<style>
+.ov-filters{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:-4px 0 10px}
+.ov-filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#4f5b70;font-weight:600}
+.ov-fresh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#4f5b70;margin-bottom:18px}
+.ov-fresh .live{display:inline-flex;align-items:center;gap:6px}
+.ov-fresh .live i{width:8px;height:8px;border-radius:50%;background:#1a7f37}
+.ov-fresh details{font-size:12.5px}
+.ov-fresh summary{cursor:pointer;color:#0053e2;font-weight:600;list-style:none}
+.ov-fresh summary::-webkit-details-marker{display:none}
+.ov-fresh summary::after{content:' ▾';font-size:10px}
+.ov-fresh details[open] summary::after{content:' ▴'}
+.ov-cov{margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:10px 28px;background:#fafcff;border:1px solid #e2e6ee;border-radius:10px;padding:14px 16px;max-width:760px}
+.ov-cov div{font-size:12.5px;color:#001e60}
+.ov-cov b{display:block;font-size:11.5px;color:#4f5b70;font-weight:600;margin-bottom:2px}
+.ov-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.ov-kpi{padding:18px 20px;min-height:118px}
+.ov-kpi span{display:block;font-size:12.5px;color:#4f5b70}
+.ov-kpi strong{display:block;font-size:28px;font-weight:600;color:#001e60;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.ov-kpi small{font-size:12px;color:#4f5b70;display:block}
+.ov-kpi .bymedia{border:0;background:none;padding:0;font-size:22px;font-weight:600;color:#0053e2;margin:8px 0 4px;cursor:pointer;text-align:left}
+.ov-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-bottom:20px;align-items:stretch}
+.ov-row>.hx-card,.ov-row2>.hx-card{padding:22px 24px}
+.ov-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ov-mini{margin-top:6px}
+.ov-mini .lab{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#001e60;font-weight:600;margin:8px 0 2px}
+.ov-mini .lab i{width:14px;height:3px;border-radius:2px}
+.ov-mini .lab span{font-weight:400;color:#4f5b70}
+.ov-mini svg{width:100%;height:120px;display:block}
+.ov-media{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ov-media button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;border:1px solid transparent;background:none;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;font-size:13px;color:#001e60}
+.ov-media button:hover{background:#f7faff}
+.ov-media button.on{background:#eaf7fe;border-color:#bfe6fb}
+.ov-media button b{font-variant-numeric:tabular-nums}
+.ov-media .track{grid-column:1/-1;height:6px;background:#eef1f5;border-radius:4px;overflow:hidden}
+.ov-media .fill{height:100%;border-radius:4px;background:#001e60}
+.ov-media button.on .fill{background:#4dbdf5}
+.ov-media .clear{display:block;border:0;background:none;padding:0;color:#0053e2;font-weight:600;font-size:12.5px;margin-top:6px;cursor:pointer;grid-template-columns:none}
+@media(max-width:1200px){.ov-row,.ov-row2{grid-template-columns:1fr}.ov-kpis{grid-template-columns:1fr}}
+/* demo mode: hide reviewer tooling, keep one disclosure */
+body.demo-mode #review-toggle,body.demo-mode #proto-controls-show,body.demo-mode #review-bar,body.demo-mode #review-panel,body.demo-mode #proto-controls,body.demo-mode .conceptbar>*:not(.demo-label){display:none !important}
+.conceptbar .demo-label{display:none}
+body.demo-mode .conceptbar .demo-label{display:inline;font-size:11.5px;opacity:.9}
+body.demo-mode .conceptbar{justify-content:flex-start}
+</style>
+<script>
+/* ===== Performance overview as a dashboard (Media · Date range · Attribution, 3 KPIs, charts) + demo mode ===== */
+(function(){
+ const MEDIA=[['Sponsored Products',112000,15.2e6,4.2],['Onsite Display',74500,12.9e6,3.4],['Offsite Display',48000,8.3e6,null],['Video + connected TV',0,0,null],['In-Store',14000,2.2e6,null]];
+ const RANGE={'7d':['Last 7 days',7,.23],'30d':['Last 30 days',30,1],'90d':['Last 90 days',90,3]};
+ const ov={media:'All media',range:'30d',attr:'14-day click'};
+ const money=v=>'$'+Math.round(v).toLocaleString();
+ const big=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v));
+ const rows=()=>ov.media==='All media'?MEDIA:MEDIA.filter(m=>m[0]===ov.media);
+ function series(n,base,seed){const a=[];for(let i=0;i<n;i++)a.push(base*(1+.12*Math.sin(i*.5+seed)+.06*Math.sin(i*1.7+seed*2)+.004*i));return a}
+ function mini(vals,color,fmt,showX,label){
+  const W=900,H=showX?128:112,L=62,R=12,T=8,B=showX?24:8,max=Math.max(...vals)*1.1||1;
+  const X=i=>L+(W-L-R)*i/(vals.length-1),Y=v=>T+(H-T-B)*(1-v/max);
+  let g='';[0,.5,1].forEach(f=>{const v=max*f,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#eef1f5"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#4f5b70">${fmt(v)}</text>`});
+  if(showX){const end=new Date(2026,10,30),step=Math.max(1,Math.round(vals.length/6));for(let i=0;i<vals.length;i+=step){const d=new Date(end);d.setDate(end.getDate()-(vals.length-1-i));g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#4f5b70">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</text>`}}
+  const d=vals.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}, ${vals.length} points, from ${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))}">${g}<path d="${d} L${X(vals.length-1)} ${H-B} L${X(0)} ${H-B} Z" class="hx-keep" fill="${color}" fill-opacity=".12"/><path class="hx-keep" d="${d}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+ }
+ overview=function(){
+  const [rl,n,f]=RANGE[ov.range],R=rows(),sp=R.reduce((a,m)=>a+m[1],0)*f,im=R.reduce((a,m)=>a+m[2],0)*f;
+  const one=ov.media!=='All media'?MEDIA.find(m=>m[0]===ov.media):null;
+  const salesTile=!one?`<span>Attributed sales</span><button type="button" class="bymedia" data-ov="focus">View by media</button><small>Attribution varies by media; no combined total is shown.</small>`:one[3]?`<span>Attributed sales</span><strong>${money(one[1]*f*one[3])}</strong><small>ROAS ${one[3].toFixed(1)}x · ${esc(ov.attr)}</small>`:`<span>Attributed sales</span><strong style="font-size:20px">Not attributed</strong><small>Sales impact for ${esc(one[0])} is measured with a study. <button type="button" class="linkbutton" data-onclick="go('measurement','Measurement Studies')">Measurement studies →</button></small>`;
+  const daysPts=ov.range==='90d'?30:n;
+  const spS=series(daysPts,sp/n*(ov.range==='90d'?3:1),1),imS=series(daysPts,im/n*(ov.range==='90d'?3:1),2.3);
+  const total=MEDIA.reduce((a,m)=>a+m[1],0),maxM=Math.max(...MEDIA.map(m=>m[1]));
+  return `<div class="pf-head"><div><h1>Performance overview</h1><p>See how your selected media is performing, then investigate what changed.</p></div><div class="actions"><button type="button" data-onclick="go('measurement','Brand Insights')">View business context</button><button type="button" class="primary" data-onclick="go('measurement','Insights Explorer')">Investigate a change</button></div></div>
+   <div class="ov-filters"><label>Media<select data-ov="media">${['All media'].concat(MEDIA.map(m=>m[0])).map(o=>`<option ${o===ov.media?'selected':''}>${o}</option>`).join('')}</select></label><label>Date range<select data-ov="range">${Object.entries(RANGE).map(([k,r])=>`<option value="${k}" ${k===ov.range?'selected':''}>${r[0]}</option>`).join('')}</select></label><label>Attribution<select data-ov="attr">${['14-day click','30-day click','14-day view + click'].map(o=>`<option ${o===ov.attr?'selected':''}>${o}</option>`).join('')}</select></label></div>
+   <div class="ov-fresh"><span class="live"><i></i>Data through Nov 30, 2026 · refreshed today 8:00 AM CT</span><details><summary>Data coverage &amp; definitions</summary><div class="ov-cov"><div><b>Accounts</b>1 included · 0 unavailable</div><div><b>Attribution status</b>Last 7 days still maturing</div><div><b>Missing or suppressed media</b>Media without eligible placements are excluded</div><div><b>Definitions</b>Version 2.1 · gross sales · <button type="button" class="linkbutton" data-onclick="dataDetails()">Full definitions</button></div></div></details></div>
+   <span data-perf-links="1" hidden></span>
+   <div class="ov-kpis"><div class="hx-card ov-kpi"><span>Media spend</span><strong>${money(sp)}</strong><small>${ov.media==='All media'?'8 campaigns':esc(ov.media)} · ${rl.toLowerCase()}</small></div><div class="hx-card ov-kpi"><span>Impressions</span><strong>${big(im)}</strong><small>Delivery, not deduplicated reach</small></div><div class="hx-card ov-kpi">${salesTile}</div></div>
+   <div class="ov-row"><section class="hx-card"><div class="pf-card-title"><h2>Spend &amp; impressions over time</h2><span class="pf-note">${esc(ov.media)} · ${rl}</span></div>
+     <div class="ov-mini"><div class="lab"><i style="background:#001e60"></i>Spend <span>(dollars per day)</span></div>${mini(spS,'#001e60',v=>'$'+big(v),false,'Spend per day')}<div class="lab"><i style="background:#4dbdf5"></i>Impressions <span>(per day)</span></div>${mini(imS,'#4dbdf5',v=>big(v),true,'Impressions per day')}</div></section>
+    <section class="hx-card" id="ov-media"><div class="pf-card-title"><h2>Spend by media</h2></div><p class="pf-sub">Select a media type to filter this page.</p>
+     <div class="ov-media" role="group" aria-label="Spend by media">${MEDIA.map(m=>`<button type="button" class="${ov.media===m[0]?'on':''}" aria-pressed="${ov.media===m[0]}" data-ov="pick:${m[0]}"><span>${m[0]}</span><b>${money(m[1]*f)}</b><span class="track"><span class="fill" style="display:block;width:${maxM?(m[1]/maxM*100).toFixed(1):0}%"></span></span></button>`).join('')}${ov.media!=='All media'?'<button type="button" class="clear" data-ov="pick:All media">Show all media</button>':''}</div></section></div>
+   <div class="ov-row2"><section class="hx-card"><div class="pf-card-title"><h2>Sales lift by media</h2><span class="pf-note">From completed studies</span></div><p class="pf-sub">Each media type is measured on its own. Lift is not additive.</p><div class="pf-bars">${[['Sponsored Products',18.4],['Onsite Display',11.2],['Offsite Display',7.9],['Video + connected TV',6.1],['In-Store',4.3]].map(([c,v])=>`<div class="pf-bar"><span>${c}</span><div class="track"><div class="fill" style="width:${(v/20*100).toFixed(1)}%"></div></div><b>${v.toFixed(1)}%</b></div>`).join('')}</div></section>
+    <section class="hx-card"><div class="pf-card-title"><h2>How results are measured</h2><button class="linkbutton" data-onclick="go('measurement','Measurement Studies')">Measurement studies →</button></div><ul class="pf-method"><li>Sales lift study<small>2 in flight</small></li><li>Brand lift study<small>1 in flight</small></li><li>Marketing mix model<small>Refreshed monthly</small></li><li>Geo holdout test<small>4 regions in flight</small></li><li>Path to purchase attribution<small>14-day window</small></li></ul></section></div>`;
+ };
+ const reOv=()=>{const m=document.getElementById('main');if(m&&state.section==='measurement'&&state.page==='Performance Overview')m.innerHTML=overview()};
+ document.addEventListener('change',e=>{const t=e.target.closest('[data-ov]');if(!t)return;ov[t.dataset.ov]=t.value;reOv()});
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-ov]');if(!t||t.tagName==='SELECT')return;const a=t.dataset.ov;
+  if(a.startsWith('pick:')){const v=a.slice(5);ov.media=(ov.media===v&&v!=='All media')?'All media':v;reOv();return}
+  if(a==='focus'){const el=document.getElementById('ov-media');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});const b=el.querySelector('button');if(b)b.focus({preventScroll:true})}return}
+ });
+
+ /* ---------- demo mode: ?demo=1 to turn on, ?demo=0 to turn off, Shift+D toggles ---------- */
+ const cb=document.querySelector('.conceptbar');if(cb&&!cb.querySelector('.demo-label')){const l=document.createElement('span');l.className='demo-label';l.textContent='Concept · sample data';cb.appendChild(l)}
+ const setDemo=on=>{document.body.classList.toggle('demo-mode',on);try{sessionStorage.setItem('wmc-demo-mode',on?'1':'0')}catch(e){}};
+ let on=false;try{on=sessionStorage.getItem('wmc-demo-mode')==='1'}catch(e){}
+ const q=/[?&]demo=([01])/.exec(location.search);if(q)on=q[1]==='1';
+ setDemo(on);
+ document.addEventListener('keydown',e=>{if(e.shiftKey&&(e.key==='D'||e.key==='d')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!e.target.isContentEditable){setDemo(!document.body.classList.contains('demo-mode'));toast(document.body.classList.contains('demo-mode')?'Demo mode on: reviewer tools hidden':'Demo mode off: reviewer tools shown')}});
+ render();
+})();
+</script>
 </body></html>
