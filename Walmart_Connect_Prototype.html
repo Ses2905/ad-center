@@ -1784,7 +1784,7 @@ render();
   return `<div class="pf-head"><div><h1>Performance overview</h1><p>Understand the business impact of your investment across channels. Attributed results and measured incrementality are shown separately.</p></div>
    <div class="hx-filters"><label>Date range<select data-pf="range">${Object.entries(RNG).map(([k,r])=>`<option value="${k}" ${k===pv.range?'selected':''}>${r[0]}</option>`).join('')}</select></label></div></div>
    <div class="pf-kpis">${kpi('Ad-driven sales · '+rl.replace('Last ',''),money(168000*f),'<b>↑ 13.5%</b> · 14-day click, attributed')}${kpi('ROAS','4.0x','<b>↑ 3.1%</b> · Sponsored Products + Display')}${kpi('Incremental sales (measured)',money(61200*f),'From 3 completed sales lift studies')}${kpi('Studies running','4','2 sales lift · 1 brand lift · 1 geo holdout')}</div>
-   <section class="hx-card pf-chart-card"><div class="pf-card-title"><h2>Ad-driven sales vs modeled baseline</h2><div class="pf-links" data-perf-links="1"><button class="linkbutton" data-onclick="go('measurement','Insights Explorer')">Investigate what changed →</button></div></div>
+   <section class="hx-card pf-chart-card"><div class="pf-card-title"><h2>Ad-driven sales vs modeled baseline</h2><span data-perf-links="1" hidden></span></div>
     <p class="pf-sub">${scope()} · ${rl} · Baseline is modeled from sales lift study control groups (demo data).</p>
     <div class="hx-legend" style="padding:0 0 8px"><span><i></i>Ad-driven sales</span><span><i style="background:${NAVY}"></i>Modeled baseline</span></div>${liftChart()}</section>
    <div class="pf-row">
