@@ -12,8 +12,8 @@ You are continuing an existing Walmart Connect Advertiser Experience concept. Im
 
 ## Preserve these decisions
 
-1. Use one task-based primary nav, in this order: Home, Campaigns, Media Planning, Item Sets, Audience, Measurement + Reporting, Creative Assets. Keep Help + Learning separated at the bottom.
-2. Keep the primary nav flat. Measurement + Reporting expands only when selected. Its children are Performance Overview, My Reports, Insights Explorer, Measurement Studies, Experimentation, Data + Tools.
+1. Use one task-based primary nav, in this order: Home, Campaigns, Performance, Recommendations, Audience, Item Sets, Creative Studio, Experiments, Tools. Keep Help + Learning separated at the bottom. Item Sets shows only for catalog advertisers. Hovering a nav item shows a short flyout that explains the area.
+2. Keep the primary nav flat. Performance expands only when selected; its children are Overview, Insights, Custom reports, Studies. Tools expands only when selected; its children are Media planning, Budget + media mix, Forecasts + scenarios, Audience explorer, Keyword planner, Inventory calendar. Experiments is its own top-level item.
 3. In Insights Explorer use exactly these internal tabs: Media Performance Insights and Brand Insights. Do not repeat Insights Explorer as an internal tab label.
 4. Make media a persistent view/filter, not a different application or navigation hierarchy. Support All Media, a single media family, and combinations. Keep date range and media scope when moving between campaigns and measurement. Media families in this concept: Sponsored Search, Onsite Display, Offsite Media, In-Store. Channel labels in the prototype are Sponsored Products, Onsite Display, Offsite, Video and CTV, and In-Store; use "Offsite" (not "Offsite DSP") and "In-Store" (not "Store Ads"). Offsite display, video, and CTV belong within the offsite family; a DSP is a buying path/context.
 5. Do not assume all metrics are additive or comparable. Attributed sales and ROAS require supported single-media coverage. Deduplicated reach and incrementality require separate foundations. Unavailable is not zero. Retail business growth is distinct from advertising attribution.
@@ -21,7 +21,7 @@ You are continuing an existing Walmart Connect Advertiser Experience concept. Im
 7. Keep My Reports as one library. Scheduled, on-demand, custom building, generation progress, failure/retry, and downloads belong in that workflow. A saved report retains its own media scope even if the current platform view changes.
 8. Keep Notifications near Activity in the top bar. The circular blue/cyan/purple Marty launcher is icon-only. Change Log and notification preferences are under profile/settings. Read state and issue resolution are separate.
 9. Use the supplied Everyday Sans and Walmart Connect assets. Match Ad Center's white shell, blue actions, pale-blue selection states, table density, form controls, and performance-summary panels. Use '+' in UI titles and navigation. Avoid introducing a new brand style.
-10. Preserve a non-catalog advertiser example: no Walmart item-set requirement or implied Walmart product-sales attribution. Account/placement eligibility must remain explicit.
+10. The demo catalog advertiser is PepsiCo (Beverages, Snacks, Breakfast items; campaigns named for PepsiCo brands). All PepsiCo data is illustrative. Preserve a non-catalog advertiser example: no Walmart item-set requirement or implied Walmart product-sales attribution. Account/placement eligibility must remain explicit.
 
 ## Preserve the three end-to-end examples
 
