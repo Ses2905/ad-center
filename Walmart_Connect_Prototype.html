@@ -3056,6 +3056,56 @@ body.demo-mode #proto-panel{display:none !important}
 #proto-panel{width:auto !important;height:auto !important;top:auto !important;right:16px !important;border-right:1px solid #cfd6e2 !important}
 .pp-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr)}
 .pp-seg button{white-space:normal;line-height:1.25;text-align:center;padding:8px 8px}
+/* ---- v5: data & integrations, detail, status, tray ---- */
+.mr-status{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:8px 12px;background:#f4f7fb;border:1px solid #e3e9f1;border-radius:8px;font-size:12px;color:#33414f}
+.mr-status b{color:#001e60;font-weight:700;margin-right:4px}
+.mr-zero{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#eef2f7;color:#33414f;font-size:11px;font-weight:600;vertical-align:middle}
+.mr-datagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.mr-datagrid{grid-template-columns:1fr}}
+.mr-dcard{padding:20px;display:flex;flex-direction:column;gap:12px}
+.mr-dcard-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mr-dcard-h h3{margin:0;font-size:18px;color:#001e60}
+.mr-use{margin:0;font-size:14px;line-height:1.5;color:#1f2933}.mr-use b{display:block;font-size:12px;font-weight:700;color:#5b6879;margin-bottom:2px}
+.mr-dcard .mr-set{margin:0}.mr-dcard .mr-rec-f{margin-top:auto}
+.mr-scopecell{max-width:280px;font-size:12px;color:#33414f}
+.mr-rev{font-size:12px;color:#5b6879}
+body.demo-mode .mr-rev{display:none !important}
+#mr-tray{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 40px))}
+#mr-tray[hidden]{display:none}
+.mr-tray-i{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;background:#fff;border:1px solid #d7dee8;border-left:4px solid #0053e2;border-radius:8px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,30,96,.14);font-size:13px}
+.mr-tray-i.ok{border-left-color:#2a8703}.mr-tray-i.bad{border-left-color:#ea1100}
+.mr-tray-i strong{display:block}.mr-tray-i span{display:block;color:#33414f;margin-top:2px}
+.mr-tray-a{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.mr-bar-p{display:block;height:6px;background:#e3e9f1;border-radius:999px;margin-top:8px;overflow:hidden}.mr-bar-p b{display:block;height:100%;background:#0053e2;transition:width .3s}
+.mr-ctx{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:1px solid #b9d0f6;background:#f2f7ff;border-radius:8px}
+.mr-ctx-t{display:block;font-size:12px;font-weight:700;color:#0a46b3;margin-bottom:2px}
+.mr-ctx-a{display:flex;gap:12px;align-items:center}
+.mr-crumb{margin:2px 0 8px}
+.mr-dgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;margin-top:14px;align-items:start}
+@media(max-width:1100px){.mr-dgrid{grid-template-columns:1fr}}
+.mr-nextcol{display:flex;flex-direction:column;gap:10px}
+.mr-nextcol h2{margin:0;font-size:16px;color:#001e60}
+.mr-next{display:block;text-align:left;width:100%;padding:12px 14px;border:1px solid #d7dee8;border-radius:8px;background:#fff;cursor:pointer}
+.mr-next strong{display:block;color:#0a46b3;font-size:14px}.mr-next span{display:block;color:#33414f;font-size:12px;margin-top:2px}
+.mr-next:hover{border-color:#0053e2;background:#f7faff}
+.mr-concept,.mr-fail{padding:28px 24px}
+.mr-concept h3{margin:10px 0 6px}.mr-concept p,.mr-fail p{max-width:60ch;color:#33414f;line-height:1.5}
+.mr-fail{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.mr-life{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 20px}
+.mr-life ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.mr-life li{padding:4px 10px;border:1px solid #d7dee8;border-radius:999px;font-size:12px;background:#fff}
+.mr-life li:not(:last-child)::after{content:'›';margin-left:8px;color:#8895a5}
+.mr-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.mr-three{grid-template-columns:1fr}}
+.mr-three>div{padding:10px 12px;border:1px solid #e3e9f1;border-radius:8px;background:#fafbfd}.mr-three p{margin:6px 0 0;font-size:12px;line-height:1.45;color:#33414f}
+.mr-dcard .mr-set{grid-template-columns:1fr !important;gap:10px}
+.mr-dgrid .mr-table th,.mr-dgrid .mr-table td{padding:10px 8px}
+.mr-dgrid .mr-table td.mr-first{max-width:190px;white-space:normal}
+.mr-dgrid .mr-table .mr-zero{display:block;margin:2px 0 0}
+.mr-dgrid .mr-table .mr-act{white-space:nowrap}
+.mr-dgrid .mr-wrap{overflow-x:auto}
+.mr-table td.mr-act{white-space:nowrap}
+.mr-table td.mr-act .linkbutton{display:block;text-align:left;padding:2px 0}
 </style>
 <script id="mr-elevation">
 /* ===== Measurement + Reporting elevation (v2) =====
@@ -3171,6 +3221,7 @@ function aggregate(rows,f){
 const delta=(key,id)=>{const h=hash(id+key);const v=((h*7)%31-8)/2;return v};
 function deltaHtml(key,id){if(MR.compare==='none'||!COLS[key]||!['spend','sales','roas','orders'].includes(key))return '';const d=delta(key,id);return `<small class="mr-delta ${d>=0?'up':'down'}" title="Change vs previous period (sample data)">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}%</small>`}
 function cell(key,c,id){
+  if(c.st==='zero')return `<span>${fmtVal[key](0)}</span><span class="mr-zero" title="${esc(STATES.zero[1])}">True zero</span>`;
   if(c.st!=='ok')return stateChip(c.st);
   return `<span>${fmtVal[key](c.v)}</span>${deltaHtml(key,id)}`;
 }
@@ -3228,7 +3279,7 @@ function bodyHtml(rows,cols,opts){
     const A=aggregate(rows,f);
     items.unshift({kind:'total',A,id:'total',name:'Total advertising',n:rows.length,rows});
   }
-  if(!items.length)return `<tr><td class="empty" colspan="${cols.length}">No campaigns match this scope. Change the channel, scope, or search.</td></tr>`;
+  if(!items.length)return `<tr><td class="empty" colspan="${cols.length+1}">${stateChip('empty')} No campaigns match this scope. Change the channel, scope, or search. <button class="linkbutton" data-onclick="mrClearFilters()">Clear filters</button></td></tr>`;
   return items.map(it=>{
     let cells,first;
     if(it.kind==='total'){
@@ -3245,7 +3296,7 @@ function bodyHtml(rows,cols,opts){
         else if(k==='channel')inner=it.kind==='group'?esc(it.name):'All channels';
         else inner='';
       }else inner=cell(k,cells[k],it.kind==='row'?it.r.id:it.id);
-      return `<td class="${meta.n?'num':''}${i===0?' mr-first':''}">${inner}</td>`}).join('')}${opts.action===false?'':`<td class="mr-act">${it.kind==='row'?`<button class="linkbutton" data-onclick="mrViewCampaign('${esc(it.r.id)}')">View campaign →</button>`:''}</td>`}</tr>`;
+      return `<td class="${meta.n?'num':''}${i===0?' mr-first':''}">${inner}</td>`}).join('')}${opts.action===false?'':`<td class="mr-act">${it.kind==='row'?`<button class="linkbutton" data-onclick="mrDetail('${esc(it.r.id)}')">View detail →</button><button class="linkbutton" data-onclick="mrViewCampaign('${esc(it.r.id)}')">View campaign →</button>`:''}</td>`}</tr>`;
   }).join('');
 }
 function tableHtml(rows,cols,opts){
@@ -3265,7 +3316,7 @@ function controlBar(extra,opts){opts=opts||{};
    ${opts.noCompare?'':`<label>Compare<select aria-label="Compare" data-onchange="mrSet('compare',this.value)"><option value="none" ${MR.compare==='none'?'selected':''}>No comparison</option><option value="prev" ${MR.compare==='prev'?'selected':''}>Previous period</option></select></label>`}
    ${opts.noAttr?'':`<label>Attribution<select aria-label="Attribution" data-onchange="mrSet('attribution',this.value)">${['14-day click','30-day click'].map(a=>`<option ${state.attribution===a?'selected':''}>${a}</option>`).join('')}</select></label>`}
    ${extra||''}
-  </div>${typeof scopeLineHtml==='function'?scopeLineHtml():''}${detailsHtml()}`;
+  </div>${typeof scopeLineHtml==='function'?scopeLineHtml():''}${statusStrip()}${detailsHtml()}`;
 }
 function detailsHtml(){
   const p=state.period,rows=scoped(allRows()),A=aggregate(rows,1);
@@ -3494,7 +3545,7 @@ function pgSaved(){
    Navigation v3, Optimization workflow, and remaining destinations
    ===================================================================== */
 Object.assign(icons,{automation:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'});
-sections.mr=['opt','prelaunch','bids','pacing','drafts','std','saved','exp-active','exp-results','bulk','jobs'];
+sections.mr=['opt','prelaunch','bids','pacing','drafts','std','saved','data','detail','exp-active','exp-results','bulk','jobs'];
 
 /* ---------- shared settings: one source of truth on the campaign record ---------- */
 const BUDGET0={'cmp-101':2800,'cmp-102':1300,'cmp-103':2000,'cmp-104':900,'cmp-105':1700,'cmp-106':600,'cmp-107':1500,'cmp-108':1200};
@@ -3541,9 +3592,16 @@ const RECS=[
   title:c=>`Review the starting daily budget for ${shortName(c)}`,
   why:()=>{const u=['cmp-101','cmp-102'].map(i=>usedOf(cmp(i)));return `Other Sponsored Products campaigns in this account used ${pct(Math.min(...u))} to ${pct(Math.max(...u))} of their 30-day budgets. A small increase may leave room for early demand.`},
   evid:()=>['cmp-101','cmp-102'].map(i=>{const c=cmp(i);return `${shortName(c)}: ${pct(usedOf(c))} of ${money(c.dailyBudget*30)} used (last 30 days)`}).concat(['New campaigns have no history, so this is a starting point to review.'])}
+,
+ {id:'rec-6',phase:'Live campaign',type:'Bid factor',cid:'cmp-101',level:'Campaign',key:'bidFactor',sub:'search',label:'Bid factor · Search results',sug:30,
+  title:c=>`Raise the Search results bid factor for ${shortName(c)}`,
+  why:c=>`Search results bid factor is ${sgn(c.bidFactors.search)} today. Several search terms with ad-attributed ROAS above the campaign average already receive limited impressions. A higher factor raises the bid on search placements only.`,
+  evid:c=>[`Current Search results bid factor: ${sgn(c.bidFactors.search)} (campaign setting)`,`Campaign ad-attributed ROAS: ${(c.sales/c.spend).toFixed(2)}x · ${state.attribution}`,'See Search terms for this campaign to compare terms before you change it.','Attributed ROAS shows credit under a stated method and window. It does not show that a higher bid will return the same.'],
+  cons:c=>['Applies to Search results placements only. Browse and item pages are unchanged.',`Current default bid stays ${bidFmt(c.bid)}. Allowed range −50% to +300%.`,'Higher bids can raise spend. Check the daily budget before applying.']}
 ];
-const recCur=(r,c)=>r.cur?r.cur(c):r.fmt(c[r.key]);
-const recSug=r=>r.sugText||r.fmt(r.sug);
+const recCur=(r,c)=>r.cur?r.cur(c):r.sub?sgn(c.bidFactors[r.sub]):r.fmt(c[r.key]);
+const recSug=r=>r.sugText||(r.sub?sgn(r.sug):r.fmt(r.sug));
+const recCons=(r,c)=>r.cons?r.cons(c):['Changes only the setting listed above, for the campaign or ad group shown.','You review and confirm before anything applies.'];
 const recApplyable=r=>!!r.key;
 const recsFor=id=>RECS.filter(r=>r.cid===id&&recVisible(r));
 function flashHtml(){const f=MR.flash;return f?`<div class="mr-flash" role="status"><strong>✓ ${esc(f)}</strong> <button class="linkbutton" data-onclick="go('settings','Change Log')">View in Change history →</button></div>`:''}
@@ -3552,7 +3610,7 @@ function recCard(r){
   return `<article class="panel mr-rec ${st?'done':''}" id="${r.id}"><div class="mr-rec-tags"><span class="tag">${r.phase}</span><span class="tag blue">${r.type}</span>${st?`<span class="tag ${st==='applied'?'green':''}">${st==='applied'?'Applied':'Dismissed'}</span>`:''}</div><h3>${esc(r.title(c))}</h3>
    <p class="mr-why"><b>Why this is suggested</b>${esc(r.why(c))}</p>
    <dl class="mr-set"><div><dt>Affected</dt><dd>${esc(c.name)}${r.level==='Ad group'?` › ${esc(agName(c))}`:''}<span class="mr-sub">${r.level} level · ${esc(c.channel)}</span></dd></div><div><dt>Current setting</dt><dd>${esc(recCur(r,c))}</dd></div><div><dt>Suggested setting</dt><dd>${esc(recSug(r))}</dd></div></dl>
-   <details class="mr-evid"><summary>Supporting evidence</summary><ul>${r.evid(c).map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="small">Sample data.</p></details>
+   <details class="mr-evid"><summary>Evidence and constraints</summary><ul>${r.evid(c).map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="small"><b>Constraints</b></p><ul>${recCons(r,c).map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="small">Sample data.</p></details>
    <div class="mr-rec-f">${st==='applied'?`<span class="small">Applied. See Change history.</span>`:`<button class="primary" data-onclick="mrReviewRec('${r.id}')">Review recommendation</button>`}<button data-onclick="mrViewCampaign('${c.id}')">View campaign</button>${st==='dismissed'?`<button class="linkbutton" data-onclick="mrRecUndo('${r.id}')">Undo dismiss</button>`:st?'':`<button class="linkbutton" data-onclick="mrRecDismiss('${r.id}')">Dismiss</button>`}</div></article>`;
 }
 window.mrRecDismiss=function(id){MR.recState[id]='dismissed';persistRecs();render()};
@@ -3562,14 +3620,17 @@ window.mrReviewRec=function(id){
   const body=`<p class="mr-why" style="margin:14px 0"><b>Why this is suggested</b>${esc(r.why(c))}</p>
    <div class="statrow"><span>${r.level==='Ad group'?'Campaign and ad group':'Campaign'}</span><strong>${esc(c.name)}${r.level==='Ad group'?' › '+esc(agName(c)):''}</strong></div>
    <div class="statrow"><span>Current setting</span><strong>${esc(recCur(r,c))}</strong></div><div class="statrow"><span>Suggested setting</span><strong>${esc(recSug(r))}</strong></div>
+   <div class="statrow"><span>Exact change scope</span><strong style="max-width:60%;text-align:right;font-weight:400">${esc(r.level==='Ad group'?'Ad group: '+agName(c):'Campaign: '+c.name)} · ${esc(r.label)} only</strong></div>
    <h3 style="margin:16px 0 6px">Supporting evidence</h3><ul class="mr-ev-list">${r.evid(c).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
+   <h3 style="margin:16px 0 6px">Constraints</h3><ul class="mr-ev-list">${recCons(r,c).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
    <div class="method" style="margin-top:14px">Nothing changes until you choose Apply change and confirm. Sample data.</div>`;
   const acts=btn('Close','closeModal()')+btn('View campaign',`closeModal();mrViewCampaign('${c.id}')`)+(recApplyable(r)?btn('Apply change',`mrApplyRec('${r.id}')`,true):btn('Open pre-launch checks',"closeModal();go('mr','prelaunch')",r.phase==='Before launch'));
   modal(esc(r.title(c)),body,acts);
 };
 window.mrApplyRec=function(id){
   const r=RECS.find(x=>x.id===id),c=cmp(r.cid);
-  confirmChange({cid:c.id,key:r.key,val:r.sug,recId:r.id,level:r.level,entity:c.name+(r.level==='Ad group'?' › '+agName(c):''),label:r.label,curText:r.fmt(c[r.key]),newText:r.fmt(r.sug),hist:'Recommendation applied: '+r.label,curHist:r.label+': '+r.fmt(c[r.key]),newHist:r.label+': '+r.fmt(r.sug)});
+  const f=r.sub?sgn:r.fmt,curV=r.sub?c.bidFactors[r.sub]:c[r.key];
+  confirmChange({cid:c.id,key:r.key,sub:r.sub,val:r.sug,recId:r.id,level:r.level,entity:c.name+(r.level==='Ad group'?' › '+agName(c):''),label:r.label,curText:f(curV),newText:f(r.sug),hist:'Recommendation applied: '+r.label,curHist:r.label+': '+f(curV),newHist:r.label+': '+f(r.sug)});
 };
 function confirmChange(p){
   MR.pending=p;
@@ -3593,10 +3654,10 @@ window.mrDoApply=function(){
 
 /* ---------- Optimization: Opportunity center ---------- */
 function pgOpp(){
-  const list=RECS.filter(recVisible),n=k=>list.filter(r=>k==='review'?!MR.recState[r.id]:MR.recState[r.id]===k).length;
+  const list=RECS.filter(recVisible).filter(r=>!MR.ctx||MR.ctx.all||r.cid===MR.ctx.cid),n=k=>list.filter(r=>k==='review'?!MR.recState[r.id]:MR.recState[r.id]===k).length;
   const shown=list.filter(r=>MR.recFilter==='all'||(MR.recFilter==='review'?!MR.recState[r.id]:MR.recState[r.id]===MR.recFilter));
   const chip=(k,l,c)=>`<button class="mr-chip ${MR.recFilter===k?'sel':''}" data-onclick="mrSet('recFilter','${k}')">${l} <span class="mr-count">${c}</span></button>`;
-  return title('Optimization','Review campaign opportunities, check setup before launch, and manage bids and budgets.',sampleTag)+flashHtml()
+  return title('Optimization','Review campaign opportunities, check setup before launch, and manage bids and budgets.',sampleTag)+flashHtml()+ctxBanner()
    +`<div class="mr-sec-h" style="margin-top:4px"><h2>Recommendations</h2></div><p class="small" style="margin:0 0 12px">See what may need attention. Review the reason and evidence before applying a change.</p>`
    +`<div class="mr-start">${chip('all','All',list.length)}${chip('review','To review',n('review'))}${chip('applied','Applied',n('applied'))}${chip('dismissed','Dismissed',n('dismissed'))}</div>`
    +`<div class="mr-recs">${shown.length?shown.map(recCard).join(''):'<div class="panel pad empty">No recommendations in this view.</div>'}</div>`
@@ -3642,7 +3703,7 @@ function pgBids(){
     </tbody></table></div><div class="note">Bid factors are set at the campaign level in this concept. Placement names and ranges are illustrative. Sample data.</div></section>`;
   else body=`<section class="panel mr-main"><div class="tablewrap"><table class="mr-mini"><thead><tr><th>Ad group</th><th>Default bid</th><th>Bid factors</th><th></th></tr></thead><tbody><tr><td><strong>${esc(agName(c))}</strong><span class="mr-sub">${esc(c.name)}</span></td><td>${bidFmt(c.adGroupBid)}</td><td><span class="small">Set at the campaign level</span></td><td><button class="linkbutton" data-onclick="mrBidEdit('${c.id}','adGroupBid','')">Change</button></td></tr></tbody></table></div><div class="note">The ad group default bid overrides the campaign default bid (${bidFmt(c.bid)}). One illustrative ad group per campaign. Sample data.</div></section>`;
   const recs=c?recsFor(c.id):[];
-  return title('Bids & bid factors','Review bid settings for a campaign or ad group. Changes apply to the selected settings.',sampleTag)+flashHtml()+sel+body
+  return title('Bids & bid factors','Review bid settings for a campaign or ad group. Changes apply to the selected settings.',sampleTag)+flashHtml()+ctxBanner()+sel+body
    +(recs.length?`<div class="mr-sec-h" style="margin-top:18px"><h2>Recommendations for this campaign</h2></div><div class="mr-recs">${recs.map(recCard).join('')}</div>`:'');
 }
 window.mrBidEdit=function(cid,key,sub){
@@ -3885,7 +3946,7 @@ document.addEventListener('keydown',e=>{
 const NAV_BASE=[
  {label:'Home',icon:'home',home:true},
  {label:'Campaigns',icon:'campaigns',subs:[['All campaigns','campaigns','All Campaigns'],['Create campaign','planning','Campaign Setup'],['Drafts','mr','drafts']]},
- {label:'Performance',icon:'measurement',subs:[['Overview','measurement','Performance Overview'],['Campaign performance','measurement','Insights Explorer']]},
+ {label:'Performance',icon:'measurement',subs:[['Overview','measurement','Performance Overview'],['Campaign performance','measurement','Insights Explorer'],['Data & integrations','mr','data']]},
  {label:'Planning & Insights',icon:'insights',subs:[['Media planning','planning','Budget + Media Mix'],['Forecasts','planning','Forecasts + Scenarios'],['Business insights','measurement','Brand Insights'],['Saved plans','planning','My Media Plans']]},
  {label:'Optimization',icon:'bolt',subs:[['Opportunity center','mr','opt'],['Pre-launch checks','mr','prelaunch'],['Bids & bid factors','mr','bids'],['Delivery & pacing','mr','pacing'],['Change history','settings','Change Log']]},
  {label:'Audience',icon:'audiences',subs:[['Audience library','audiences','Audience Library'],['Audience insights','planning','Audience Explorer']]},
@@ -3915,7 +3976,7 @@ const ALIAS={
  'campaigns/Campaign Groups':'campaigns/All Campaigns','campaigns/Ad Groups':'campaigns/All Campaigns','campaigns/Keywords + Targeting':'campaigns/All Campaigns',
  'planning/Keyword Planner':'planning/Budget + Media Mix','planning/Inventory + Calendar':'planning/Budget + Media Mix',
  'items/Objective-Based Picks':'items/Saved Item Sets',
- 'measurement/Media Effectiveness':'measurement/Measurement Studies','measurement/Data + Tools':'measurement/Measurement Studies'
+ 'measurement/Media Effectiveness':'measurement/Measurement Studies'
 };
 function navLoc(t){
   if(state.section==='home')return [0,-1];
@@ -4162,6 +4223,409 @@ function homeLapsed(){
    ${fcard({icon:'bolt',kicker:'Campaigns are paused',title:'Pick up where you left off',action:['+ Create campaign',"go('planning','Campaign Setup')"],body})}
    <div class="feed-end"><h3>Nothing else needs attention.</h3><p>We'll surface new items here once campaigns are running again.</p></div></div>`;
 }
+
+/* ===================================================================
+   v5: close UXR and Pendo gaps
+   Data & integrations, drill-down detail, scope-preserving views and
+   exports, status vocabulary, carried context, measurement guide, evidence
+   =================================================================== */
+Object.assign(STATES,{
+  zero:['True zero','Measured and reported as zero. The campaign was delivering, the channel supports this metric, and the value is 0.'],
+  empty:['No matching results','Nothing matches the current filters or search. Clear a filter to see more.'],
+  elig:['Not eligible','This needs eligibility the campaign, channel, or account does not meet yet. The reason is shown.'],
+  fail:["Couldn't load",'The result failed to load. Retry. Other results on this page are not affected.']
+});
+const SCOPE_LABEL={all:'All campaigns',active:'Active campaigns',inactive:'Paused or draft'};
+const BYLBL={campaign:'Campaign',channel:'Channel'};
+const acctList=()=>[...new Set(scoped(allRows()).map(ACCT))];
+function scopeObj(){
+  const rows=scoped(allRows());
+  return {accounts:acctList(),campaignScope:MR.scope,campaignCount:rows.length,channel:selectedChannel(),period:state.period,range:MR.range[state.period],attr:state.attribution,by:MR.by,compare:MR.compare,through:MR.asOf.through,refreshed:MR.asOf.refreshed};
+}
+function scopeText(s){s=s||scopeObj();return `${s.accounts.length} account${s.accounts.length===1?'':'s'} · ${SCOPE_LABEL[s.campaignScope]} (${s.campaignCount}) · ${s.channel} · ${s.period} · ${s.attr}`}
+const srow=(a,b)=>`<div class="statrow"><span>${a}</span><strong style="max-width:62%;text-align:right;font-weight:400">${b}</strong></div>`;
+function scopeRowsHtml(s,cols){
+  return srow('Accounts',s.accounts.map(esc).join(', '))+srow('Campaigns',`${SCOPE_LABEL[s.campaignScope]} (${s.campaignCount})`)+srow('Channel',esc(s.channel))
+   +srow('Date range',`${esc(s.period)} · ${esc(s.range)}`)+srow('Attribution window',esc(s.attr))+srow('Breakdown',BYLBL[s.by]||esc(s.by))
+   +(cols?srow('Columns',cols.map(k=>esc(COLS[k]?COLS[k].label:k)).join(', ')):'')+srow('Data through',esc(s.through));
+}
+function statusStrip(){
+  const rows=scoped(allRows()),A=aggregate(rows,1),att=[...A.attrCh].join(', ')||'none in this selection',no=[...A.noAttrCh].join(', ');
+  return `<div class="mr-status" role="note"><span><b>Data through</b> ${esc(MR.asOf.through)}</span><span><b>Attribution</b> ${esc(state.attribution)}, per channel</span><span><b>Scope</b> ${rows.length} campaign${rows.length===1?'':'s'} · ${esc(selectedChannel())}</span><span><b>Coverage</b> ad-attributed: ${esc(att)}${no?' · delivery only: '+esc(no):''}</span></div>`;
+}
+const afterTitle=(h,extra)=>h.replace(/(<div class="titleline">[\s\S]*?<\/div><\/div>)/,'$1'+extra);
+window.mrClearFilters=function(){MR.q='';MR.scope='all';setMediaChannels([]);render()};
+
+/* ---------- scope-preserving saved views ---------- */
+window.mrSaveViewModal=function(){
+  const s=scopeObj(),cols=currentCols();
+  modal('Save view',`<p class="desc" style="margin:14px 0">A saved view keeps everything below, so it reopens with the same numbers and definitions.</p>${scopeRowsHtml(s,cols)}<label style="display:block;margin-top:14px">View name<input id="mr-vname" value="My campaign view" style="width:100%;margin-top:6px"></label>`,btn('Cancel','closeModal()')+btn('Save view','mrDoSaveView()',true));
+};
+window.mrDoSaveView=function(){
+  const n=(document.getElementById('mr-vname').value||'').trim()||'My campaign view',id='sv-'+Date.now();
+  const sv={id,name:n,cols:[...currentCols()],scope:{campaignScope:MR.scope,channel:selectedChannel(),period:state.period,attr:state.attribution,by:MR.by,compare:MR.compare,accounts:acctList()}};
+  MR.saved.push(sv);try{localStorage.setItem('mr-views-v2',JSON.stringify(MR.saved))}catch(e){}
+  MR.view={id,name:n,cols:[...sv.cols],custom:false};closeModal();render();toast('View saved with its scope: '+n);
+};
+function applyScope(sc){
+  if(!sc)return false;
+  MR.scope=sc.campaignScope||'all';state.period=sc.period||state.period;state.attribution=sc.attr||state.attribution;MR.by=sc.by||MR.by;MR.compare=sc.compare||'none';
+  setMediaChannels(!sc.channel||sc.channel==='All channels'?[]:[sc.channel]);return true;
+}
+window.mrPickView=function(id){
+  MR.sort={key:'spend',dir:-1};
+  if(STARTERS[id]){MR.view={id,name:STARTERS[id].name,cols:[...STARTERS[id].cols],custom:false};render();return}
+  const s=MR.saved.find(x=>x.id===id);if(!s){render();return}
+  MR.view={id:s.id,name:s.name,cols:[...s.cols],custom:false};
+  if(applyScope(s.scope))toast('Opened with the scope it was saved with');render();
+};
+window.mrSaveReport=function(sched){
+  const r={id:'rp-'+Date.now(),name:(MR.rb.name||'Untitled report').trim(),cols:[...MR.rb.cols],channel:selectedChannel(),period:state.period,attr:state.attribution,refreshed:MR.asOf.refreshed,sched:typeof sched==='string'?sched:'On demand',scope:{campaignScope:MR.scope,by:MR.by,compare:MR.compare,accounts:acctList(),count:scoped(allRows()).length}};
+  MR.reportsSaved.unshift(r);persistReports();MR.stab=r.sched==='On demand'?'reports':'sched';go('mr','saved');toast('Report saved with its scope: '+r.name);
+};
+window.mrOpenReport=function(id){
+  const r=MR.reportsSaved.find(x=>x.id===id);if(!r)return;
+  MR.rb={tpl:'custom',name:r.name,cols:[...r.cols]};state.period=r.period;state.attribution=r.attr;MR.scope=(r.scope&&r.scope.campaignScope)||'all';MR.by=(r.scope&&r.scope.by)||MR.by;
+  state.section='measurement';state.page='My Reports';setMediaChannels(r.channel==='All channels'?[]:[r.channel]);
+};
+
+/* ---------- exports: one job model, exact scope, progress / success / failure / retry ---------- */
+const csvq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+function csvFromTable(name,headers,body,s){
+  const lines=[headers.map(csvq).join(',')].concat(body.map(r=>r.map(csvq).join(',')));
+  lines.push('',csvq('Sample data. '+name),csvq('Accounts: '+s.accounts.join('; ')+' · Campaigns: '+SCOPE_LABEL[s.campaignScope]+' · Channel: '+s.channel),csvq('Date range: '+s.period+' ('+s.range+') · Attribution: '+s.attr+' · Breakdown: '+(BYLBL[s.by]||s.by)),csvq('Data through '+s.through+' · Refreshed '+s.refreshed));
+  return lines.join('\n');
+}
+function valTxt(k,c){if(c.st==='zero')return '0';if(c.st!=='ok')return STATES[c.st][0];return k==='roas'?c.v.toFixed(2):k==='ctr'?(c.v*100).toFixed(2)+'%':k==='cpc'?c.v.toFixed(2):Math.round(c.v)}
+function exportMain(cfg,s){
+  const f=factor(),cols=cfg.cols,rows=scoped(allRows());
+  let items=sortRows(groupRows(rows,f),f);const ql=(MR.q||'').toLowerCase();
+  if(ql&&state.section!=='mr')items=items.filter(it=>(it.kind==='row'?it.r.name:it.name).toLowerCase().includes(ql));
+  const body=items.map(it=>{const c=cellsOf(it,f);return cols.map(k=>COLS[k].n?valTxt(k,c[k]):(it.kind==='row'?textOf(it.r,k):k==='campaign'||k==='channel'?it.name:''))});
+  return {headers:cols.map(k=>COLS[k].label),body};
+}
+MR.reqs=[
+ {id:'rq-1',name:'Campaign performance export',type:'Export',scope:'3 accounts · All campaigns (8) · All channels · Last 30 days · 14-day click · 11 columns',updated:'Dec 1, 2026, 8:12 AM CT',status:'Ready',next:'download'},
+ {id:'rq-2',name:'Campaign performance feed',type:'Ads data feed',scope:'3 accounts · Campaign level · All channels · 14-day click · same columns as Campaign performance',updated:'Last delivered Dec 1, 2026, 6:00 AM CT',status:'Active',next:'pause'},
+ {id:'rq-3',name:'Game Day spend and delivery history',type:'Marketing mix modeling data',scope:'Pepsi Zero Sugar Game Day · Weekly · Sep 2 – Nov 30, 2026',updated:'Nov 30, 2026, 3:40 PM CT',status:'In review',next:'cancel'},
+ {id:'rq-4',name:'Search-term export · Pepsi Zero Sugar Game Day',type:'Export',scope:'Pepsi Zero Sugar Game Day · Sponsored Products · Last 30 days · 14-day click · 8 columns',updated:'Dec 1, 2026, 7:55 AM CT',status:'Failed',err:'The file was not created and nothing was delivered.',next:'retry'},
+ {id:'rq-5',name:'Doritos holiday question',type:'Custom analysis',scope:'Doritos Category Growth · Nov 1 – Nov 30, 2026',updated:'Nov 29, 2026, 11:05 AM CT',status:'Draft',next:'submit'},
+ {id:'rq-6',name:'Clean room access',type:'Clean room analysis',scope:'PepsiCo · account level',updated:'Nov 24, 2026, 9:30 AM CT',status:'Not eligible',next:'why',reason:['Clean room access needs a data-sharing agreement on the account (illustrative rule).','The analytics partner and setup steps are not confirmed for this concept.']},
+ {id:'rq-7',name:'Item detail export',type:'Export',scope:'Gatorade Discovery · Onsite Display · Last 7 days · 14-day click · 6 columns',updated:'Dec 1, 2026, 8:20 AM CT',status:'Processing',next:'wait',note:'Data is still processing for Nov 30. This file will be ready after the next refresh.'}
+];
+let jobSeq=0;const jobTimers={};
+const TAG={Ready:'green',Active:'green',Preparing:'gold',Processing:'gold','In review':'gold',Failed:'status-failed',Draft:'',Paused:'','Not eligible':'',Canceled:''};
+const NEXT={download:['Download CSV','download'],pause:['Pause feed','pause'],resume:['Resume feed','resume'],cancel:['Cancel request','cancel'],retry:['Retry export','retry'],submit:['Submit request','submit'],why:['See why','why']};
+const reqById=id=>MR.reqs.find(r=>r.id===id);
+function reqRow(r){
+  const st=r.status==='Preparing'?`Preparing ${r.pct||0}%`:r.status;
+  const nx=r.next&&NEXT[r.next]?`<button class="linkbutton" data-onclick="mrReq('${r.id}','${NEXT[r.next][1]}')">${NEXT[r.next][0]}</button>`:`<span class="small">${esc(r.note||'No action needed')}</span>`;
+  const note=r.status==='Failed'?`<span class="mr-sub">${esc(r.err||'The export failed.')}</span>`:r.status==='Processing'&&r.note?`<span class="mr-sub">${esc(r.note)}</span>`:r.status==='Not eligible'?`<span class="mr-sub">${esc((r.reason||[])[0]||'')}</span>`:'';
+  return `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.type)}</td><td class="mr-scopecell">${esc(r.scope)}</td><td>${esc(r.updated)}</td><td><span class="tag ${TAG[r.status]||''}">${esc(st)}</span>${note}</td><td>${nx}</td></tr>`;
+}
+function reqRows(){const f=MR.rqf||'all';const l=MR.reqs.filter(r=>f==='all'||r.type===f);return l.length?l.map(reqRow).join(''):`<tr><td colspan="6" class="empty">${stateChip('empty')} No requests of this type yet. <button class="linkbutton" data-onclick="mrReqFilter('all')">Show all</button></td></tr>`}
+function refreshReqs(){const b=document.getElementById('mr-reqbody');if(b)b.innerHTML=reqRows();renderTray()}
+window.mrReqFilter=function(v){MR.rqf=v;render()};
+function dlFile(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function queueExport(o){
+  const id='ex-'+(++jobSeq)+'-'+Date.now();
+  const job={id,name:o.name,type:'Export',scope:o.scopeTxt,updated:'Just now',status:'Preparing',pct:0,next:null,csv:o.csv,fname:o.fname,sim:!!o.sim};
+  MR.reqs.unshift(job);(MR.tray=MR.tray||[]).unshift(id);runJob(job);return job;
+}
+function runJob(job){
+  clearInterval(jobTimers[job.id]);job.status='Preparing';job.pct=0;job.next=null;job.err='';
+  jobTimers[job.id]=setInterval(()=>{
+    job.pct=Math.min(100,job.pct+(job.sim?25:20));
+    if(job.sim&&job.pct>=75){clearInterval(jobTimers[job.id]);job.status='Failed';job.err='The export service did not respond (simulated). Nothing was delivered.';job.next='retry';job.updated='Just now';refreshReqs();return}
+    if(job.pct>=100){clearInterval(jobTimers[job.id]);job.status='Ready';job.next='download';job.updated='Just now';dlFile(job.fname,job.csv);toast('Export ready: '+job.name)}
+    refreshReqs();
+  },380);
+  refreshReqs();
+}
+function renderTray(){
+  let t=document.getElementById('mr-tray');if(!t){t=document.createElement('div');t.id='mr-tray';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t)}
+  const jobs=(MR.tray||[]).map(reqById).filter(Boolean).slice(0,3);
+  t.hidden=!jobs.length;
+  t.innerHTML=jobs.map(j=>`<div class="mr-tray-i ${j.status==='Failed'?'bad':j.status==='Ready'?'ok':''}"><div><strong>${esc(j.name)}</strong><span>${j.status==='Preparing'?'Preparing '+j.pct+'%':j.status==='Ready'?'Ready. Downloaded.':'Failed. '+esc(j.err||'')}</span>${j.status==='Preparing'?`<i class="mr-bar-p"><b style="width:${j.pct}%"></b></i>`:''}</div><div class="mr-tray-a">${j.status==='Failed'?`<button data-onclick="mrReq('${j.id}','retry')">Retry</button>`:''}${j.status==='Ready'?`<button data-onclick="mrReq('${j.id}','download')">Download again</button>`:''}<button class="linkbutton" data-onclick="mrTrayClose('${j.id}')" aria-label="Dismiss">Dismiss</button></div></div>`).join('');
+}
+window.mrTrayClose=function(id){MR.tray=(MR.tray||[]).filter(x=>x!==id);renderTray()};
+window.mrReq=function(id,act){
+  const r=reqById(id);if(!r)return;
+  if(act==='download'){
+    if(!r.csv){const s=scopeObj(),cfg={cols:STARTERS.campaign.cols,name:'Campaign performance'},e=exportMain(cfg,s);r.csv=csvFromTable(cfg.name,e.headers,e.body,s);r.fname='campaign-performance.csv'}
+    dlFile(r.fname||'export.csv',r.csv);toast('Sample CSV downloaded');return}
+  if(act==='retry'){r.sim=false;if(!r.csv){const s=scopeObj(),cfg={cols:STARTERS.campaign.cols,name:'Search terms'},e=exportMain(cfg,s);r.csv=csvFromTable(cfg.name,e.headers,e.body,s);r.fname='export.csv'}(MR.tray=MR.tray||[]);if(!MR.tray.includes(id))MR.tray.unshift(id);runJob(r);return}
+  if(act==='pause'){r.status='Paused';r.next='resume';r.updated='Just now'}
+  else if(act==='resume'){r.status='Active';r.next='pause';r.updated='Just now'}
+  else if(act==='cancel'){r.status='Canceled';r.next=null;r.note='Canceled. No data was sent.';r.updated='Just now'}
+  else if(act==='submit'){r.status='In review';r.next='cancel';r.updated='Just now';toast('Request submitted (sample data). Nothing is sent from this prototype.')}
+  else if(act==='why'){modal('Why this is not available',`<p class="desc" style="margin:14px 0">${esc(r.name)} · <span class="tag">Not eligible</span></p><ul class="mr-ev-list">${(r.reason||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="method" style="margin-top:14px">Proposed capability. Eligibility rules are illustrative and need validation.</div>`,btn('Close','closeModal()'));return}
+  refreshReqs();
+};
+window.mrExport=function(kind){
+  if(kind!=='csv'){toast('XLS export is a concept in this prototype. Use CSV.');return}
+  const cfg=exportCfg(),s=scopeObj(),e=exportMain(cfg,s);
+  MR.exp={cfg,s,e};
+  modal('Export CSV',`<p class="desc" style="margin:14px 0">The file matches what is on screen: same campaigns, columns, date range, and attribution window.</p>${srow('Report',esc(cfg.name))}${scopeRowsHtml(s,cfg.cols)}${srow('Rows',e.body.length+(s.by==='channel'?' channel groups':' campaigns'))}<label class="mr-rev"><input type="checkbox" id="mr-simfail"> Simulate a failed export (prototype only)</label>`,btn('Cancel','closeModal()')+btn('Start export','mrStartExport()',true));
+};
+window.mrStartExport=function(){
+  const x=MR.exp;if(!x)return;const sim=!!(document.getElementById('mr-simfail')||{}).checked;
+  closeModal();
+  queueExport({name:x.cfg.name+' (CSV)',scopeTxt:scopeText(x.s)+' · '+x.cfg.cols.length+' columns',csv:csvFromTable(x.cfg.name,x.e.headers,x.e.body,x.s),fname:(x.cfg.name||'report').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.csv',sim});
+};
+
+/* ---------- Data & integrations: Connect & request data ---------- */
+const DATA_OPTS=[
+ {id:'clean',name:'Clean room analysis',chip:['Proposed · needs validation','gold'],use:'Combine your own sales or customer data with Walmart Connect exposure and ad-attributed results in a privacy-protected environment.',inc:'Campaign, ad group, and date-level exposure and results. Output is aggregated.',scope:'Account level. Partner and setup steps to be confirmed.',cad:'Refresh cadence to be confirmed.',elig:'Reviewed per account. See the request status for the reason if not eligible.',act:'Request access',type:'Clean room analysis'},
+ {id:'feed',name:'Ads data feed',chip:['Proposed · cadence to be confirmed','gold'],use:'Send campaign performance to your storage or BI tool so numbers match Ad Center.',inc:'Campaign-level spend, impressions, clicks, ad-attributed sales, ROAS, and orders, with the same names and definitions as Campaign performance. Item and search-term files only for supported channels.',scope:'Your selected accounts, channels, and attribution window.',cad:'Every file shows its data-through date and refresh time. Cadence to be confirmed.',elig:'Open to accounts with reporting access.',act:'Set up a feed',type:'Ads data feed'},
+ {id:'mmm',name:'Marketing mix modeling data',chip:['Proposed · needs validation','gold'],use:'Request spend, impression, and delivery history formatted for your own modeling team or vendor.',inc:'Weekly delivery and spend by campaign and channel. Walmart does not return modeled contribution results here.',scope:'Campaigns, channels, and weeks you choose. History available depends on the account.',cad:'One-time or recurring, confirmed after review.',elig:'Reviewed by your Walmart Connect team.',act:'Request MMM data',type:'Marketing mix modeling data'},
+ {id:'custom',name:'Custom analysis',chip:['Proposed · timing not promised','gold'],use:'Ask for analysis that is not in Ad Center, such as a one-time cut across campaigns or a measurement question.',inc:'Your question, campaigns, and dates. The response explains the method and its limits.',scope:'Set in the request. The same scope controls you use elsewhere carry over.',cad:'Timing is confirmed after review. This concept makes no turnaround promise.',elig:'Reviewed by your Walmart Connect team.',act:'Request analysis',type:'Custom analysis'}
+];
+function dataCard(o){
+  return `<article class="panel mr-dcard" id="dc-${o.id}"><div class="mr-dcard-h"><h3>${o.name}</h3><span class="tag ${o.chip[1]}">${o.chip[0]}</span></div><p class="mr-use"><b>Use it to</b> ${esc(o.use)}</p>
+   <dl class="mr-set"><div><dt>Includes</dt><dd>${esc(o.inc)}</dd></div><div><dt>Scope</dt><dd>${esc(o.scope)}</dd></div><div><dt>Delivery</dt><dd>${esc(o.cad)}</dd></div><div><dt>Eligibility</dt><dd>${esc(o.elig)}</dd></div></dl>
+   <div class="mr-rec-f"><button class="primary" data-onclick="mrDataRequest('${o.id}')">${o.act}</button></div></article>`;
+}
+function pgData(){
+  const opts=['all'].concat([...new Set(MR.reqs.map(r=>r.type))]);
+  return title('Connect &amp; request data','Connect Walmart Connect data to your analytics workflow, request specialized analysis, and track delivery in one place.',sampleTag)
+   +`<div class="mr-banner"><strong>Proposed destination.</strong> Options marked Proposed are concepts. Availability, cadence, destinations, and eligibility are not final. Metrics are limited to those Walmart can report for the selected channel.</div>`
+   +`<p class="small" style="margin:0 0 12px">Not sure which to use? Start with an Ads data feed for recurring numbers and Custom analysis for a one-time question.</p>`
+   +`<div class="mr-datagrid">${DATA_OPTS.map(dataCard).join('')}</div>`
+   +`<section class="panel mr-main" style="margin-top:20px"><div class="mr-sec-h pad-h"><h2>Requests, exports &amp; feeds</h2><label class="mr-right small">Type <select aria-label="Filter by type" data-onchange="mrReqFilter(this.value)">${opts.map(o=>`<option value="${esc(o)}" ${(MR.rqf||'all')===o?'selected':''}>${o==='all'?'All types':esc(o)}</option>`).join('')}</select></label></div>
+    <div class="tablewrap"><table class="mr-mini"><thead><tr><th>Name</th><th>Type</th><th>Scope</th><th>Last updated</th><th>Status</th><th>Next action</th></tr></thead><tbody id="mr-reqbody">${reqRows()}</tbody></table></div>
+    <div class="note">Exports match the scope, columns, and definitions of the screen they were started from. Data through ${esc(MR.asOf.through)}. Sample data.</div></section>`
+   +`<p class="small mr-rev" style="margin-top:12px">Reviewer note: <button class="linkbutton" data-onclick="mrEvidence()">Evidence and measurement plan →</button></p>`;
+}
+window.mrDataRequest=function(id){
+  const o=DATA_OPTS.find(x=>x.id===id),s=scopeObj();
+  const feed=id==='feed';
+  modal(o.act,`<p class="desc" style="margin:14px 0">${esc(o.use)}</p><span class="tag ${o.chip[1]}">${o.chip[0]}</span>
+   <label style="display:block;margin-top:14px">Request name<input id="mr-rqn" value="${esc(o.name)}" style="width:100%;margin-top:6px"></label>
+   ${feed?`<label style="display:block;margin-top:12px">Destination<select id="mr-rqd" style="width:100%;margin-top:6px"><option>Download link (CSV)</option><option>Your cloud storage (proposed)</option><option>Your BI tool (proposed)</option></select></label>`:`<label style="display:block;margin-top:12px">${id==='custom'||id==='clean'?'Question or goal':'Notes'}<textarea id="mr-rqq" rows="3" style="width:100%;margin-top:6px" placeholder="What do you want to learn or do?"></textarea></label>`}
+   <h3 style="margin:16px 0 6px">Scope carried from your current view</h3>${scopeRowsHtml(s,feed?STARTERS.campaign.cols:null)}
+   <div class="method" style="margin-top:14px">Nothing is sent from this prototype. You review the status here after submitting.</div>`,btn('Cancel','closeModal()')+btn('Submit request','mrDoDataRequest(\''+id+'\')',true));
+};
+window.mrDoDataRequest=function(id){
+  const o=DATA_OPTS.find(x=>x.id===id),s=scopeObj(),n=((document.getElementById('mr-rqn')||{}).value||o.name).trim()||o.name;
+  MR.reqs.unshift({id:'rq-'+Date.now(),name:n,type:o.type,scope:scopeText(s),updated:'Just now',status:'In review',next:'cancel'});
+  closeModal();go('mr','data');toast('Request submitted (sample data). Nothing was sent.');
+};
+MRPAGES.data=pgData;
+const goPrev5=go;
+go=function(s,p){
+  if(s==='measurement'&&['Data + Tools','Data and tools','Data'].includes(p)){s='mr';p='data'}
+  if(!(s==='mr'&&['opt','prelaunch','bids','pacing','detail'].includes(p)))MR.ctx=null;
+  goPrev5(s,p);
+};
+
+/* ---------- carried context between analysis and Optimization ---------- */
+function ctxBanner(){
+  const x=MR.ctx;if(!x)return '';const c=cmp(x.cid);if(!c)return '';
+  return `<div class="mr-ctx" role="note"><div><span class="mr-ctx-t">Carried from campaign detail</span><strong>${esc(c.name)}</strong> › ${esc(x.ag)}<span class="mr-sub">${esc(x.period)} (${esc(x.range)}) · ${esc(x.attr)} · ${esc(x.channel)}${x.term?' · Search term “'+esc(x.term)+'”':''}${x.item?' · Item '+esc(x.item):''}</span></div><div class="mr-ctx-a"><button data-onclick="mrCtxBack()">← Back to campaign detail</button><button class="linkbutton" data-onclick="mrCtxClear()">Show all campaigns</button></div></div>`;
+}
+window.mrCtxBack=function(){if(!MR.ctx)return;MR.dcid=MR.ctx.cid;MR.dtab=MR.ctx.tab||MR.dtab;go('mr','detail')};
+window.mrCtxClear=function(){MR.ctx=null;render()};
+window.mrOptCtx=function(cid,page,term,item){
+  const c=cmp(cid);if(!c)return;
+  MR.ctx={cid,ag:agName(c),period:state.period,range:MR.range[state.period],attr:state.attribution,channel:selectedChannel(),term:term||'',item:item||'',tab:MR.dtab};
+  MR.bidSel=cid;go('mr',page);
+};
+['pacing','prelaunch'].forEach(k=>{const f=MRPAGES[k];MRPAGES[k]=()=>afterTitle(f(),ctxBanner())});
+
+/* ---------- campaign detail: search terms, items, targeting ---------- */
+const DR={
+ 'cmp-101':{terms:[['pepsi zero sugar',.22],['zero sugar cola',.15],['diet soda',.12],['soda 12 pack',.10],['pepsi 12 pack',.08],['game day drinks',.07],['cola variety pack',.05],['party soda',.04,'zero']],
+   items:[['Pepsi Zero Sugar 12 pk cans',.34,'ok'],['Pepsi Zero Sugar 2 L',.26,'ok'],['Pepsi Zero Sugar 24 pk cans',.22,'low'],['Pepsi Zero Sugar mini cans 10 pk',.18,'ok']]},
+ 'cmp-102':{terms:[['doritos',.24],['nacho cheese chips',.14],['tortilla chips',.12],['doritos cool ranch',.10],['chips variety pack',.08],['game day snacks',.06],['doritos family size',.05],['party snacks',.04,'zero']],
+   items:[['Doritos Nacho Cheese family size',.38,'ok'],['Doritos Cool Ranch family size',.27,'ok'],['Doritos variety pack 18 ct',.21,'ok'],['Doritos Spicy Sweet Chili',.14,'low']]},
+ 'cmp-103':{items:[['Gatorade Fruit Punch 28 oz 12 pk',.36,'ok'],['Gatorade Cool Blue 20 oz 24 pk',.31,'ok'],['Gatorade Zero variety 12 pk',.33,'low']]},
+ 'cmp-104':{items:[['Cheetos Crunchy family size',.45,'ok'],['Cheetos Flamin Hot family size',.35,'ok'],['Cheetos Puffs 8 oz',.20,'ok']]}
+};
+const DKEYS=['spend','impressions','clicks','sales','orders'];
+function dsplit(c,list,hasOther){
+  const k=calc(c,factor()),S=list.reduce((a,b)=>a+b[1],0);
+  const rows=list.map(x=>({label:x[0],tag:x[2]||'',cells:{}})),other={};
+  DKEYS.forEach(key=>{
+    const t=k[key];
+    if(t.st!=='ok'){rows.forEach(r=>r.cells[key]={v:null,st:t.st});other[key]={v:null,st:t.st};return}
+    const zk=key==='sales'||key==='orders';
+    const raw=list.map(x=>(zk&&x[2]==='zero')?0:x[1]*(0.78+(hash(x[0]+key)%45)/100)),sr=raw.reduce((a,b)=>a+b,0)||1;
+    let sum=0;
+    rows.forEach((r,i)=>{const v=Math.round(t.v*S*raw[i]/sr);sum+=v;r.cells[key]={v,st:zk&&r.tag==='zero'?'zero':'ok'}});
+    const rest=Math.round(t.v)-sum;
+    if(hasOther)other[key]={v:Math.max(0,rest),st:'ok'};
+    else{const li=rows.map((r,i)=>i).filter(i=>rows[i].cells[key].st==='ok').pop();if(li!=null)rows[li].cells[key].v+=rest}
+  });
+  rows.other=other;return rows;
+}
+function dcell(key,c){
+  if(c.st==='zero')return `<span>${key==='roas'?'0.00x':'$0'}</span><span class="mr-zero" title="${esc(STATES.zero[1])}">True zero</span>`;
+  if(c.st!=='ok')return stateChip(c.st);
+  return fmtVal[key](c.v);
+}
+function dratio(cells,key){
+  const s=cells.spend,i=cells.impressions;
+  if(key==='roas'){const n=cells.sales;if(s.st!=='ok')return s;if(n.st==='zero')return {v:0,st:'zero'};if(n.st!=='ok')return {v:null,st:n.st};return {v:s.v?n.v/s.v:0,st:'ok'}}
+  const n=cells.clicks;if(i.st!=='ok')return i;if(n.st!=='ok')return {v:null,st:n.st};return {v:i.v?n.v/i.v:0,st:'ok'};
+}
+const DCOLS=['spend','impressions','clicks','ctr','sales','roas','orders'];
+const DLBL={spend:'Spend',impressions:'Impressions',clicks:'Clicks',ctr:'CTR',sales:'Ad-attributed sales',roas:'ROAS',orders:'Orders'};
+const dfull=cells=>({...cells,ctr:dratio(cells,'ctr'),roas:dratio(cells,'roas')});
+function drow(cells,first,act,cls){const f=dfull(cells);return `<tr class="${cls||''}"><td class="mr-first">${first}</td>${DCOLS.map(x=>`<td class="num">${dcell(x,f[x])}</td>`).join('')}<td class="mr-act">${act||''}</td></tr>`}
+function ctot(c){const k=calc(c,factor());return {spend:k.spend,impressions:k.impressions,clicks:k.clicks,sales:k.sales,orders:k.orders}}
+function dtable(c,kind){
+  const list=DR[c.id]&&DR[c.id][kind];if(!list)return null;
+  const hasOther=kind==='terms',rows=dsplit(c,list,hasOther);
+  const head=`<tr><th>${kind==='terms'?'Search term':'Item'}</th>${DCOLS.map(x=>`<th class="num">${DLBL[x]}</th>`).join('')}<th></th></tr>`;
+  let body=rows.map(r=>{
+    const first=kind==='terms'?`<strong>${esc(r.label)}</strong><span class="mr-sub">Ad group: ${esc(agName(c))}${r.tag==='zero'?' · clicks without ad-attributed sales':''}</span>`:`<strong>${esc(r.label)}</strong><span class="mr-sub">Stock status (sample): ${r.tag==='low'?'<span class="tag gold">Low stock</span>':'In stock'}</span>`;
+    const act=kind==='terms'?`<button class="linkbutton" data-onclick="mrDTerm('${c.id}','${esc(r.label)}')">Review bid →</button>`:(r.tag==='low'?`<button class="linkbutton" data-onclick="mrDItem('${c.id}','${esc(r.label)}')">Review delivery →</button>`:'');
+    return drow(r.cells,first,act);
+  }).join('');
+  if(hasOther)body+=drow(rows.other,'<strong>All other search terms</strong><span class="mr-sub">Not listed above</span>','');
+  body+=drow(ctot(c),'<strong>Campaign total</strong><span class="mr-sub">Matches Campaign performance</span>','','mr-total');
+  return `<div class="tablewrap mr-wrap"><table class="mr-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+window.mrDetail=function(id){MR.dcid=id;const c=cmp(id);MR.dtab=isSP(c)?'terms':'items';MR.dfail=null;go('mr','detail')};
+window.mrDTab=function(t){MR.dtab=t;MR.dfail=null;render()};
+window.mrDTerm=function(cid,t){mrOptCtx(cid,'bids',t)};
+window.mrDItem=function(cid,it){mrOptCtx(cid,'pacing','',it)};
+window.mrDFail=function(on){MR.dfail=on?MR.dtab:null;render()};
+function pgDetail(){
+  const c=cmp(MR.dcid);
+  if(!c)return title('Campaign detail','Select a campaign from Campaign performance.','')+`<div class="panel pad empty">${stateChip('empty')} No campaign selected. <button class="linkbutton" data-onclick="go('measurement','Insights Explorer')">Open Campaign performance</button></div>`;
+  const sp=isSP(c),disp=c.channel==='Onsite Display';
+  const tabs=[['terms','Search terms'],['items','Items'],['target','Targeting']];
+  if(!tabs.some(t=>t[0]===MR.dtab))MR.dtab=sp?'terms':'items';
+  const tab=MR.dtab,recs=recsFor(c.id).length;
+  const tabBar=`<div class="mr-tabs" role="tablist" aria-label="Campaign detail">${tabs.map(t=>`<button role="tab" aria-selected="${tab===t[0]}" class="${tab===t[0]?'sel':''}" data-onclick="mrDTab('${t[0]}')">${t[1]}${t[0]==='target'?' <span class="tag gold">Proposed</span>':''}</button>`).join('')}</div>`;
+  let content;
+  if(MR.dfail===tab)content=`<div class="mr-fail" role="alert">${stateChip('fail')}<p>We couldn't load ${tab==='terms'?'search-term':'item'} detail for this campaign. Your scope is unchanged and the campaign totals are not affected.</p><button class="primary" data-onclick="mrDFail(false)">Retry</button></div>`;
+  else if(tab==='target')content=`<div class="mr-concept"><span class="tag gold">Proposed · needs validation</span><h3>Targeting detail</h3><p>Results by keyword or item target would connect a result to a setting. Walmart has not validated which target types, definitions, and coverage can be reported for ${esc(c.channel)}, so no numbers are shown.</p></div>`;
+  else content=dtable(c,tab)||`<div class="mr-concept">${stateChip('na')}<h3>${tab==='terms'?'Search-term detail':'Item detail'}</h3><p>${tab==='terms'?'Search-term detail is reported for Sponsored Products campaigns.':'Item detail is reported for Sponsored Products and Onsite Display campaigns.'} ${esc(c.channel)} results are available at campaign level only.</p></div>`;
+  const nextCard=(lbl,desc,fn)=>`<button class="mr-next" data-onclick="${fn}"><strong>${lbl}</strong><span>${desc}</span></button>`;
+  return title(esc(c.name),`${esc(c.channel)} · ${esc(c.status)} · ${esc(agName(c))}`,sampleTag+' '+btn('Open campaign',`mrViewCampaign('${c.id}')`)+' '+btn('Export this table','mrExportDetail()'))
+   +`<div class="mr-crumb"><button class="linkbutton" data-onclick="go('measurement','Insights Explorer')">← Campaign performance</button></div>`
+   +`<div class="mr-bar" role="group" aria-label="Dates and attribution"><label>Date range<select aria-label="Date range" data-onchange="mrSet('period',this.value)">${Object.keys(MR.range).map(p=>`<option ${state.period===p?'selected':''}>${p}</option>`).join('')}</select></label><label>Attribution<select aria-label="Attribution" data-onchange="mrSet('attribution',this.value)">${['14-day click','30-day click'].map(a=>`<option ${state.attribution===a?'selected':''}>${a}</option>`).join('')}</select></label></div>`
+   +`<div class="mr-status" role="note"><span><b>Data through</b> ${esc(MR.asOf.through)}</span><span><b>Attribution</b> ${esc(state.attribution)}</span><span><b>Scope</b> ${esc(shortName(c))} · ${esc(agName(c))}</span><span><b>Coverage</b> ${ATTR_CH.includes(c.channel)?'ad-attributed results':'delivery only'} · ${esc(c.channel)}</span></div>`
+   +`<div class="mr-dgrid"><section class="panel mr-main">${tabBar}${content}<div class="note">Sample data. Search terms, items, and the campaign total come from one dataset and add up to the campaign total. Not shown: placement detail, impression share, and search rank. These need Walmart-validated definitions, denominators, and coverage. <span class="mr-rev"><button class="linkbutton" data-onclick="mrDFail(true)">Preview load failure</button></span></div></section>
+   <div class="mr-nextcol" role="group" aria-label="Next steps"><h2>Continue in Optimization</h2><p class="small">Opens with this campaign, ad group, and date range already set. You review every change before it applies.</p>
+    ${sp?nextCard('Bids &amp; bid factors','Review current bids and bid factors for this campaign.',`mrOptCtx('${c.id}','bids')`):''}
+    ${nextCard('Recommendations',recs?recs+' to review for this campaign.':'None for this campaign right now.',`mrOptCtx('${c.id}','opt')`)}
+    ${nextCard('Delivery &amp; pacing','Check budget use and delivery.',`mrOptCtx('${c.id}','pacing')`)}
+    ${c.status==='Draft'?nextCard('Pre-launch checks','Check setup before publishing.',`mrOptCtx('${c.id}','prelaunch')`):''}</div></div>`;
+}
+MRPAGES.detail=pgDetail;
+window.mrExportDetail=function(){
+  const c=cmp(MR.dcid),tab=MR.dtab,list=c&&DR[c.id]&&DR[c.id][tab];
+  if(!list){toast('There is no table to export on this tab');return}
+  const s={...scopeObj(),accounts:[ACCT(c)],campaignScope:'all',campaignCount:1,channel:c.channel};
+  const rows=dsplit(c,list,tab==='terms'),hdr=[tab==='terms'?'Search term':'Item'].concat(DCOLS.map(x=>DLBL[x]));
+  const line=(label,cells)=>{const f=dfull(cells);return [label].concat(DCOLS.map(x=>valTxt(x,f[x])))};
+  const body=rows.map(r=>line(r.label,r.cells));
+  if(tab==='terms')body.push(line('All other search terms',rows.other));
+  body.push(line('Campaign total',ctot(c)));
+  MR.exp={cfg:{name:(tab==='terms'?'Search terms':'Items')+' · '+shortName(c),cols:[]},s,e:{headers:hdr,body},detail:true};
+  modal('Export CSV',`<p class="desc" style="margin:14px 0">The file matches this table: same campaign, columns, date range, and attribution window.</p>${srow('Table',tab==='terms'?'Search terms':'Items')}${srow('Campaign',esc(c.name))}${srow('Ad group',esc(agName(c)))}${srow('Date range',esc(s.period)+' · '+esc(s.range))}${srow('Attribution window',esc(s.attr))}${srow('Columns',hdr.map(esc).join(', '))}${srow('Rows',body.length)}<label class="mr-rev"><input type="checkbox" id="mr-simfail"> Simulate a failed export (prototype only)</label>`,btn('Cancel','closeModal()')+btn('Start export','mrStartExport()',true));
+};
+const startExportPrev=window.mrStartExport;
+window.mrStartExport=function(){
+  const x=MR.exp;if(!x)return;
+  if(!x.detail)return startExportPrev();
+  const sim=!!(document.getElementById('mr-simfail')||{}).checked;closeModal();
+  queueExport({name:x.cfg.name+' (CSV)',scopeTxt:x.s.accounts.join(', ')+' · '+x.s.channel+' · '+x.s.period+' · '+x.s.attr+' · '+x.e.headers.length+' columns',csv:csvFromTable(x.cfg.name,x.e.headers,x.e.body,x.s),fname:x.cfg.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.csv',sim});
+};
+
+/* ---------- Saved & scheduled: views, reports, scheduled exports, templates in one place ---------- */
+const NEXTRUN=s=>/^Weekly/.test(s)?'Mon Dec 7, 2026, 8:00 AM CT':/^Monthly/.test(s)?'Jan 1, 2027, 9:00 AM CT':/^Daily/.test(s)?'Dec 2, 2026, 7:00 AM CT':'—';
+const scopeSum=(sc,ch,per,at)=>[(sc&&sc.accounts?sc.accounts.length:'3')+' accounts',SCOPE_LABEL[(sc&&sc.campaignScope)||'all'],ch||'All channels',per,at,'By '+(BYLBL[(sc&&sc.by)||'campaign']||'campaign').toLowerCase()].map(esc).join(' · ');
+function savedTabs(){
+  const sched=MR.reportsSaved.filter(r=>r.sched&&r.sched!=='On demand'),feeds=MR.reqs.filter(r=>r.type==='Ads data feed');
+  return {views:MR.saved.length,reports:MR.reportsSaved.length,sched:sched.length+feeds.length,tpl:Object.keys(TPL).length,_s:sched,_f:feeds};
+}
+window.mrSTab=function(t){MR.stab=t;MR.sq='';render()};
+window.mrSQ=function(v){MR.sq=v;const b=document.getElementById('mr-sbody');if(b)b.innerHTML=savedBody()};
+function savedBody(){
+  const t=MR.stab||'reports',ql=(MR.sq||'').toLowerCase(),T=savedTabs(),has=s=>!ql||String(s).toLowerCase().includes(ql);
+  const empty=m=>`<tr><td colspan="7" class="empty">${ql?stateChip('empty')+' Nothing matches “'+esc(MR.sq)+'”.':m}</td></tr>`;
+  if(t==='views'){const r=MR.saved.filter(v=>has(v.name)).map(v=>`<tr><td><strong>${esc(v.name)}</strong></td><td>${v.scope?scopeSum(v.scope,v.scope.channel,v.scope.period,v.scope.attr):'Uses your current scope when opened'}</td><td>${v.cols.filter(k=>COLS[k]&&k!=='campaign').length} columns</td><td></td><td></td><td><button class="linkbutton" data-onclick="mrOpenView('${v.id}')">Open</button> · <button class="linkbutton" data-onclick="mrDelView('${v.id}')">Delete</button></td></tr>`).join('');return r||empty('No saved views yet. Choose Save view in Campaign performance.')}
+  if(t==='reports'){const r=MR.reportsSaved.filter(x=>has(x.name)).map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${scopeSum(x.scope,x.channel,x.period,x.attr)}</td><td>${x.cols.filter(k=>COLS[k]&&k!=='campaign').length} columns</td><td>${esc(x.refreshed)}</td><td>${esc(x.sched||'On demand')}</td><td><button class="linkbutton" data-onclick="mrOpenReport('${x.id}')">Open</button> · <button class="linkbutton" data-onclick="mrReportExport('${x.id}')">Export</button> · <button class="linkbutton" data-onclick="mrDeleteReport('${x.id}')">Delete</button></td></tr>`).join('');return r||empty('No saved reports yet. Build one in Custom reports.')}
+  if(t==='sched'){
+    const a=T._s.filter(x=>has(x.name)).map(x=>`<tr><td><strong>${esc(x.name)}</strong><span class="mr-sub">Scheduled report</span></td><td>${scopeSum(x.scope,x.channel,x.period,x.attr)}</td><td>${esc(x.sched)}</td><td>${NEXTRUN(x.sched)}</td><td>Last run: ${esc(x.refreshed)}</td><td><button class="linkbutton" data-onclick="mrReportExport('${x.id}')">Run now</button> · <button class="linkbutton" data-onclick="mrOpenReport('${x.id}')">Edit</button></td></tr>`).join('');
+    const b=T._f.filter(x=>has(x.name)).map(x=>`<tr><td><strong>${esc(x.name)}</strong><span class="mr-sub">Ads data feed · proposed</span></td><td>${esc(x.scope)}</td><td>Cadence to be confirmed</td><td>—</td><td><span class="tag ${TAG[x.status]||''}">${esc(x.status)}</span> ${esc(x.updated)}</td><td><button class="linkbutton" data-onclick="go('mr','data')">Manage in Data &amp; integrations</button></td></tr>`).join('');
+    return (a+b)||empty('No scheduled exports yet. Choose Schedule when you build a report.');
+  }
+  const r=Object.keys(TPL).filter(id=>has(TPL[id].name)).map(id=>`<tr><td><strong>${esc(TPL[id].name)}</strong><span class="mr-sub">${esc(TPL[id].desc)}</span></td><td>Uses your current scope when opened</td><td>${(STARTERS[id]?STARTERS[id].cols.filter(k=>k!=='campaign').length:'')} columns</td><td></td><td></td><td><button class="linkbutton" data-onclick="mrUseTpl('${id}')">Use template</button></td></tr>`).join('');
+  return r||empty('No templates match.');
+}
+window.mrOpenView=function(id){mrPickView(id);go('measurement','Insights Explorer')};
+window.mrDelView=function(id){MR.saved=MR.saved.filter(v=>v.id!==id);try{localStorage.setItem('mr-views-v2',JSON.stringify(MR.saved))}catch(e){}render()};
+window.mrUseTpl=function(id){mrTpl(id);go('measurement','My Reports')};
+window.mrReportExport=function(id){
+  const r=MR.reportsSaved.find(x=>x.id===id);if(!r)return;
+  const curP=state.period,curA=state.attribution,curS=MR.scope,curB=MR.by,curC=mediaView.channels.slice();
+  state.period=r.period;state.attribution=r.attr;MR.scope=(r.scope&&r.scope.campaignScope)||'all';MR.by=(r.scope&&r.scope.by)||'campaign';mediaView.channels=r.channel==='All channels'?[]:[r.channel];
+  let s,e;try{s=scopeObj();e=exportMain({cols:r.cols,name:r.name},s)}finally{state.period=curP;state.attribution=curA;MR.scope=curS;MR.by=curB;mediaView.channels=curC}
+  queueExport({name:r.name+' (CSV)',scopeTxt:scopeText(s)+' · '+r.cols.length+' columns',csv:csvFromTable(r.name,e.headers,e.body,s),fname:r.name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.csv'});
+  go('mr','data');
+};
+function pgSaved2(){
+  const t=MR.stab||'reports',T=savedTabs();
+  const tab=(k,l,n)=>`<button role="tab" aria-selected="${t===k}" class="${t===k?'sel':''}" data-onclick="mrSTab('${k}')">${l} <span class="mr-count">${n}</span></button>`;
+  const heads={views:['Saved view','Scope','Columns','','','Actions'],reports:['Report','Scope','Columns','Last refreshed','Schedule','Actions'],sched:['Name','Scope','Frequency','Next delivery','Last delivery and status','Actions'],tpl:['Template','Scope','Columns','','','Actions']}[t];
+  return title('Saved &amp; scheduled','Find, reopen, and reuse saved views, reports, scheduled exports, and templates.',sampleTag+' '+btn('+ New report',"go('measurement','My Reports')",true))
+   +`<section class="panel mr-main"><div class="mr-tools"><div class="mr-tabs" role="tablist" aria-label="Saved items">${tab('reports','Saved reports',T.reports)}${tab('views','Saved views',T.views)}${tab('sched','Scheduled exports',T.sched)}${tab('tpl','Templates',T.tpl)}</div><input type="search" aria-label="Search saved items" placeholder="Search saved items" value="${esc(MR.sq||'')}" data-oninput="mrSQ(this.value)"></div>
+   <div class="tablewrap"><table class="mr-mini"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody id="mr-sbody">${savedBody()}</tbody></table></div>
+   <div class="note">Saved views and reports keep their accounts, campaigns, channel, date range, attribution window, breakdown, and columns. Exports use the same definitions. Sample data.</div></section>`;
+}
+MRPAGES.saved=pgSaved2;
+
+/* ---------- Measurement studies: which method answers which question ---------- */
+const METHODS=[
+ ['Which campaigns get ad-attributed sales, and at what ROAS?','Ad-attributed reporting','Sales credited to ads under a stated method and window.','Does not show the ads caused the sales. Ad-attributed results for Sponsored Products and Onsite Display only.','Available in this concept','green','Always on. Data through date shown with every result.'],
+ ['Did advertising cause additional sales?','Incremental sales lift study','Measured sales lift against a comparison group, with a confidence interval.','One campaign and period. Not extended to other channels or campaigns. Separate from attributed performance.','Concept · to be confirmed','gold','Length of the study plus analysis. Confirmed per study.'],
+ ['Did exposure change awareness, consideration, or intent?','Brand lift study','Survey-based change among exposed and comparison shoppers.','Needs enough survey responses. Not a sales result.','Concept · to be confirmed','gold','Confirmed per study.'],
+ ['Did shoppers buy other items or categories?','Basket and category halo analysis','Purchases beyond the advertised items.','Observational. Shows association, not cause, unless paired with a lift study.','Concept · to be confirmed','gold','Confirmed per study.'],
+ ['How does Walmart advertising fit with all my marketing?','Marketing mix modeling data','Spend and delivery history for your own model.','Walmart supplies data, not modeled contribution. Results come from your modeling.','Proposed · needs validation','gold','Confirmed after review.']
+];
+const LIFE=['Draft','Eligibility review','Scheduled','In flight','Analysis','Results ready'];
+function methodGuide(){
+  const elig=[['cmp-101','Eligible','Sponsored Products campaign with ongoing delivery. A sales lift study is in flight.'],['cmp-107','Not eligible','Draft. No delivery yet, so there is nothing to measure.'],['cmp-105','Not eligible','Offsite campaigns are not covered by sales lift in this concept.'],['cmp-106','Not eligible','In-store results are not measured by this method in this concept.']];
+  return `<section class="panel mr-sec" id="mr-guide"><div class="mr-sec-h"><h2>Which method answers which question</h2><span class="mr-right small">Eligibility rules and timing are illustrative</span></div>
+   <div class="tablewrap"><table class="mr-mini"><thead><tr><th>Business question</th><th>Method</th><th>What you get</th><th>Limits</th><th>Timing</th><th>Status</th></tr></thead><tbody>${METHODS.map(m=>`<tr><td><strong>${esc(m[0])}</strong></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td><td>${esc(m[6])}</td><td><span class="tag ${m[5]}">${esc(m[4])}</span></td></tr>`).join('')}</tbody></table></div>
+   <div class="mr-life" aria-label="Study lifecycle"><strong>Study lifecycle</strong><ol>${LIFE.map((l,i)=>`<li>${l}</li>`).join('')}</ol><span class="small">Timing is set per study. Dates shown in this prototype are sample values.</span></div>
+   <h3 style="margin:16px 20px 6px">Eligibility for your campaigns (sample)</h3><div class="tablewrap"><table class="mr-mini"><thead><tr><th>Campaign</th><th>Sales lift study</th><th>Reason</th></tr></thead><tbody>${elig.map(e=>{const c=cmp(e[0]);return `<tr><td><strong>${esc(c.name)}</strong></td><td>${e[1]==='Eligible'?'<span class="tag green">Eligible</span>':stateChip('elig')}</td><td>${esc(e[2])}</td></tr>`}).join('')}</tbody></table></div>
+   <div class="note"><b>Keep results separate.</b> Ad-attributed results credit ads under a method and window. Study-based lift compares exposed and comparison groups for one campaign and period. Total business outcomes show all your sales, whether or not ads drove them. One does not prove another, and no channel-level lift is shown.</div></section>`;
+}
+const pgStudiesPrev=pgStudies;
+pgStudies=function(){
+  let h=pgStudiesPrev();
+  h=h.replace(/Modeled contribution analysis and data requests are concept destinations in this prototype and are not part of study results\./,'Modeled contribution is a concept. Data and analysis requests live in Data &amp; integrations and are not part of study results.');
+  h=h.replace(/btn\(/,'btn(');
+  h=h.replace(/<button([^>]*)data-onclick="go\('measurement','Data \+ Tools'\)">Data requests \(concept\) →<\/button>/,'<button$1data-onclick="go(\'mr\',\'data\')">Data &amp; integrations →</button>');
+  const i=h.indexOf('<section id="mr-concepts"');
+  return i>0?h.slice(0,i)+methodGuide()+h.slice(i):h+methodGuide();
+};
+
+/* ---------- metric meaning: three kinds of results ---------- */
+function threeKinds(){
+  return `<div class="mr-three"><div><span class="mr-kind mr-k-attr">Ad-attributed</span><p>Sales credited to ads under a stated method and window, such as 14-day click. Does not show the ads caused the sales.</p></div><div><span class="mr-kind mr-k-study">Measured · study-based</span><p>Lift from a study that compares exposed and comparison groups for one campaign and period. Separate from attributed results.</p></div><div><span class="mr-kind mr-k-biz">Business context</span><p>All sales for your business, whether or not ads drove them. Context only, not credited to advertising.</p></div></div>`;
+}
+const defsPrev=window.mrDefs;
+window.mrDefs=function(){defsPrev();const m=document.querySelector('#overlay .modal');if(m&&!m.querySelector('.mr-three')){const p=m.querySelector('p.desc');if(p)p.insertAdjacentHTML('afterend',threeKinds())}};
+
+/* ---------- evidence and measurement plan (reviewer) ---------- */
+window.mrEvidence=function(){
+  const rows=[['Sponsored Search survey (UXR)','n=532','Sample skewed toward smaller, China-incorporated 3P sellers. Not representative of all advertisers.'],['Reporting-comment themes (UXR)','n=30','Open-ended comments grouped into themes. Themes, not prevalence.'],['Pendo feedback comments','Qualitative examples','Illustrate what advertisers said. Not estimates of how common an issue is.'],['Support tickets','Separate source from Pendo','Not a current product failure rate.'],['Prototype data','Illustrative sample','One dataset on every screen, data through Nov 30, 2026. Not Walmart results.']];
+  const plan=[['Task success','Advertiser reaches the right answer for a scenario.'],['Time and rework to answer','Time on task, and how often scope is re-entered or steps are repeated.'],['Correct interpretation','Comprehension checks: attributed vs measured lift vs total business outcomes.'],['Report and export completion','Saved views, saved reports, and exports that finish successfully.'],['Repeat use','Saved views, reports, and feeds reopened or reused.']];
+  modal('Evidence and measurement plan',`<h3 style="margin:14px 0 6px">Customer evidence behind this concept</h3><div class="tablewrap"><table class="mr-mini"><thead><tr><th>Source</th><th>Size</th><th>How to read it</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+   <h3 style="margin:16px 0 6px">How we would measure success</h3><ul class="mr-ev-list">${plan.map(p=>`<li><b>${esc(p[0])}.</b> ${esc(p[1])}</li>`).join('')}</ul><div class="method" style="margin-top:14px">Run a pilot first to set baselines, then set targets. Track business outcomes such as spend and ROAS separately, not as proof the experience works.</div>`,btn('Close','closeModal()'));
+};
+(function(){
+  const host=document.getElementById('proto-controls-show');
+  if(host&&!document.getElementById('mr-evid-btn')){const b=document.createElement('button');b.id='mr-evid-btn';b.type='button';b.className=host.className;b.textContent='Evidence';b.setAttribute('data-onclick','mrEvidence()');b.style.cssText=host.style.cssText;host.parentNode.insertBefore(b,host)}
+})();
 
 /* ---------- header: icons, account switcher, user menu (matches the Ad Center design) ---------- */
 function shapeHeader(){

@@ -71,3 +71,14 @@ Read this before editing. The HTML file is the single source of truth. Pull `mai
 - **Header**: `shapeHeader()` is idempotent. All products is the left launcher, Language and Feedback live in the Help menu.
 - **Typography and charts**: Everyday Sans only. Chart line `#0053e2` needs the `hx-keep` class or the brand theme recolors it. Use `div`, not `header` or `aside`, inside cards (global CSS positions those tags).
 - **Regression**: run the suites with Playwright against the file. The old suite expects the labeled nav, so open it with `?nav=1`.
+
+## v5 rules: UXR and Pendo gap closure
+
+- **Data & integrations** (`Performance` subnav, page key `mr/data`, title "Connect & request data"): four options (Clean room analysis, Ads data feed, Marketing mix modeling data, Custom analysis) and the "Requests, exports & feeds" table (`MR.reqs`). Everything not validated is tagged "Proposed". Do not add Walmart-unsupported capabilities, cadences, or metrics.
+- **One scope object**: `scopeObj()` and `scopeText()`. Save view, saved reports, exports, feeds, and requests all read it. A saved view or report must keep account, campaigns, channel, date range, attribution, breakdown, and columns.
+- **Exports** are jobs (`queueExport`, `runJob`): progress, ready, failed, retry, shown in the tray and the requests table. The CSV must match the on-screen columns and carry a scope footer. "Simulate a failed export" is reviewer-only (`.mr-rev`, hidden in demo mode).
+- **Detail** (`mr/detail`, from "View detail" on Campaign performance): Search terms and Items for supported channels, Targeting marked Proposed, no placement, impression share, or search rank. Rows add up to the campaign total (`dsplit`). Add rows to `DR` only with a total that reconciles.
+- **Carried context** (`MR.ctx`, `mrOptCtx`, `ctxBanner`): campaign, ad group, term or item, dates, and attribution travel into Optimization and back. `go()` clears it outside those pages.
+- **Status vocabulary** (`STATES`): No activity, True zero, No matching results, Not available for this channel, Data is still processing, Not eligible, Couldn't load, plus Not enough data, Access required, Not combined. `statusStrip()` shows data-through, attribution, scope, and coverage under every control bar.
+- **Evidence** (`mrEvidence`, "Evidence" button in the concept bar): UXR Sponsored Search survey n=532 (skewed to smaller, China-incorporated 3P sellers), reporting-comment themes n=30, Pendo comments are qualitative examples, support tickets are a separate source and not a failure rate. Do not state interview counts.
+- Tests: the old suite needs `?nav=1`. v5 checks cover Data page, requests, saved views, exports, detail reconciliation, carried context, and evidence.
