@@ -91,3 +91,8 @@ Read this before editing. The HTML file is the single source of truth. Pull `mai
 - **Missing values** show a dash with a hover reason and one footnote under the table. Do not repeat status chips down a column. Drafts are excluded from performance tables unless Scope is "Paused or draft".
 - **Product photos** load from `assets/products/<slug>.jpg` or `.png` (see `assets/products/README.md` for the exact names). The illustration shows until a photo exists. Only use photos the team has the right to use.
 - **Unvalidated capabilities** (feed cadence, clean room, MMM data, study eligibility, item and search-term coverage by channel) are no longer labeled in the UI. The Evidence modal lists them under "Needs Walmart validation before launch". Keep that list current.
+
+## v7 rules: charts and nav order
+
+- **Nav order**: Home, Campaigns, Planning & insights, Performance, Audience, Products, Creative studio, Tools.
+- **One chart system** (`kitHtml`, `paintKit`, part 7): every trend is small multiples, one metric per panel with its own axis, measured to its container (never stretch an SVG with a fixed viewBox), smooth lines, direct total label, peak label, hover tooltip, real dates ending Nov 30, 2026, optional dotted previous period. No dual axes. Chart colors must pass 3:1 on white; the Home feed chart and the kit share the same look. Add new charts with `kitHtml`, not hand-built SVG.

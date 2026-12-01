@@ -326,7 +326,7 @@ let svg=`<svg class="campaign-graph" role="img" viewBox="0 0 ${w} ${h}" aria-lab
 svg+='<g stroke="#e9eef5" stroke-width="1">'+[0,.25,.5,.75,1].map(f=>`<path d="M${left} ${top+ph*f}H${w-right}"/>`).join('')+'</g>';
 data.forEach((values,j)=>{let k=keys[j],info=campaignMetricInfo[k],prev=campaignTrendSeries(k,true);let high=Math.max(...values,...(campaignDash.compare?prev:[]))*1.15||1;let unit=Math.pow(10,Math.floor(Math.log10(high))),max=Math.ceil(high/unit*2)/2*unit;let pts=values.map((v,i)=>`${left+i/(n-1)*pw},${top+ph-v/max*ph}`).join(' ');let axisX=j===0?left-10:w-right+10,anchor=j===0?'end':'start';svg+=`<g fill="${info.color}" font-size="10" font-family="Everyday Sans UI,Arial"><text x="${axisX}" y="10" text-anchor="${anchor}">${info.label}</text>`+[0,.25,.5,.75,1].map(f=>`<text x="${axisX}" y="${top+ph*(1-f)+3}" text-anchor="${anchor}">${campaignMetricValue(k,max*f,true)}</text>`).join('')+'</g>';if(j===0)svg+=`<polygon points="${left},${top+ph} ${pts} ${w-right},${top+ph}" fill="${info.color}" fill-opacity=".035"/>`;if(campaignDash.compare)svg+=`<polyline points="${prev.map((v,i)=>`${left+i/(n-1)*pw},${top+ph-v/max*ph}`).join(' ')}" stroke="${info.color}" opacity=".4" stroke-dasharray="5 5" fill="none" stroke-width="1.6"/>`;svg+=`<polyline points="${pts}" fill="none" stroke="${info.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;svg+=values.map((v,i)=>`<circle cx="${left+i/(n-1)*pw}" cy="${top+ph-v/max*ph}" r="${n>30?2:3}" fill="${info.color}" stroke="white" stroke-width="1"><title>${campaignDate(i,n)} · ${info.label}: ${campaignMetricValue(k,v)}</title></circle>`).join('')});svg+='<g font-family="Everyday Sans UI,Arial" fill="#8293ab" font-size="10">'+[0,.25,.5,.75,1].map(f=>{let i=Math.round(f*(n-1));return `<text x="${left+f*pw}" y="${h-11}" text-anchor="middle">${campaignDate(i,n)}</text>`}).join('')+'</g></svg>';return svg}
 function campaignChartLegend(){return campaignDash.metrics.filter(k=>dashboardTotals()[k]!==null).map(k=>`<span style="color:${campaignMetricInfo[k].color}"><i class="linekey"></i>${campaignMetricInfo[k].label}</span>`).join('')+(campaignDash.compare?'<span style="color:#8596ac"><i class="linekey dashed"></i>Previous period</span>':'')}
-function campaignDashboard(){let choices=advertiser.catalog?['All channels','Sponsored Products','Onsite Display','Offsite','In-Store']:['All channels','Offsite','Video and CTV'];if(!choices.includes(campaignDash.channel))campaignDash.channel='All channels';let totals=dashboardTotals();campaignDash.metrics=campaignDash.metrics.filter(k=>totals[k]!==null);if(!campaignDash.metrics.length)campaignDash.metrics=['spend','impressions'];return title('All campaigns','Monitor performance, investigate changes, and manage campaigns across your media.',btn('+ Create campaign','campaignHandoff()',true))+`<div class="campaign-filters"><label>Channel <select aria-label="Campaign channel" data-onchange="setCampaignFilter('channel',this.value)">${choices.map(c=>`<option ${campaignDash.channel===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Account <select aria-label="Campaign account type" data-onchange="setCampaignFilter('account',this.value)">${['All accounts','1P','3P'].map(c=>`<option ${campaignDash.account===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Status <select aria-label="Campaign status" data-onchange="setCampaignFilter('status',this.value)">${['All statuses','Active','Paused','Draft'].map(c=>`<option ${campaignDash.status===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Attribution <select aria-label="Campaign attribution" data-onchange="state.attribution=this.value;refreshCampaignDashboard()"><option>14-day click</option></select></label><select class="date-filter" aria-label="Campaign date range" data-onchange="setCampaignFilter('period',this.value)">${['Last 7 days','Last 30 days','Last 90 days'].map(c=>`<option ${campaignDash.period===c?'selected':''}>${c}</option>`).join('')}</select><button class="linkbutton" data-onclick="saveCampaignView()">Save view</button><button class="linkbutton" data-onclick="loadCampaignView()">Open saved view</button></div><div class="callout" style="margin-bottom:16px"><div><h3>Performance summary lives in Overview</h3><p>Totals, trends, and comparisons sit in Overview with the same scope. This page keeps campaign management.</p></div>${btn('Open Overview →',"go('measurement','Performance Overview')")}</div><section class="panel campaign-dashboard" hidden style="display:none"><div class="campaign-summary-header"><div class="campaign-kicker"><h2>Performance summary</h2><span id="campaign-scope" class="dashboard-scope">${dashboardRecords().length} campaigns · ${campaignDash.period}</span></div><span class="small">Select up to two metrics to plot</span></div><div class="campaign-metrics" id="campaign-metric-tiles">${dashboardMetricTiles()}</div><div class="campaign-chartarea"><div class="campaign-charttools"><h3>Daily performance</h3><label class="comparecheck"><input type="checkbox" ${campaignDash.compare?'checked':''} data-onchange="campaignDash.compare=this.checked;refreshCampaignDashboard()">Compare previous period</label></div><div id="campaign-graph">${campaignTrendGraph()}</div><div class="campaign-legend" id="campaign-legend">${campaignChartLegend()}</div></div><div class="campaign-summary-note">Dashboard and table share the same filters. Attributed sales and ROAS are shown only for a supported single-channel selection. Channel coverage and methodology can differ. <button class="linkbutton" style="font-size:10px" data-onclick="dataDetails()">Metric definitions ⓘ</button></div></section><section class="panel"><div class="campaign-tabletools"><h2>Campaigns <span class="small" id="campaignrowcount">(${dashboardRecords().length})</span></h2><div class="campaign-searchbar"><input type="search" class="campaign-search" aria-label="Search campaigns" placeholder="Search campaign name or ID" value="${esc(campaignDash.query)}" data-oninput="campaignDash.query=this.value;refreshCampaignDashboard()"><button class="dashboard-small-button" data-onclick="exportCampaigns()">Export ↓</button></div></div><div class="tablewrap"><table class="campaign-table"><thead><tr>${[['Campaign','name'],['Channel','channel'],['Status','status'],[advertiser.catalog?'Attributed sales':'Destination outcomes','sales'],['Total sales','totalSales'],['ROAS','roas'],['Spend','spend'],['Impressions','impressions']].map(([label,k])=>`<th class="${['spend','impressions','sales','totalSales','roas'].includes(k)?'num':''}"><button class="campaign-sort" data-onclick="sortCampaignRows('${k}')">${label} ↕</button></th>`).join('')}<th></th></tr></thead><tbody id="campaign-table-rows">${campaignTableRows()}</tbody></table></div><div class="note">Illustrative total sales are placeholders for layout review, not measured results. Campaign status reflects the current example configuration; historical delivery remains visible for paused campaigns. Selecting Draft shows campaigns without delivery.</div></section>${campaignSharedApps()}`}
+function campaignDashboard(){let choices=advertiser.catalog?['All channels','Sponsored Products','Onsite Display','Offsite','In-Store']:['All channels','Offsite','Video and CTV'];if(!choices.includes(campaignDash.channel))campaignDash.channel='All channels';let totals=dashboardTotals();campaignDash.metrics=campaignDash.metrics.filter(k=>totals[k]!==null);if(!campaignDash.metrics.length)campaignDash.metrics=['spend','impressions'];return title('All campaigns','Monitor performance, investigate changes, and manage campaigns across your media.',btn('+ Create campaign','campaignHandoff()',true))+`<div class="campaign-filters"><label>Channel <select aria-label="Campaign channel" data-onchange="setCampaignFilter('channel',this.value)">${choices.map(c=>`<option ${campaignDash.channel===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Account <select aria-label="Campaign account type" data-onchange="setCampaignFilter('account',this.value)">${['All accounts','1P','3P'].map(c=>`<option ${campaignDash.account===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Status <select aria-label="Campaign status" data-onchange="setCampaignFilter('status',this.value)">${['All statuses','Active','Paused','Draft'].map(c=>`<option ${campaignDash.status===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Attribution <select aria-label="Campaign attribution" data-onchange="state.attribution=this.value;refreshCampaignDashboard()"><option>14-day click</option></select></label><select class="date-filter" aria-label="Campaign date range" data-onchange="setCampaignFilter('period',this.value)">${['Last 7 days','Last 30 days','Last 90 days'].map(c=>`<option ${campaignDash.period===c?'selected':''}>${c}</option>`).join('')}</select><button class="linkbutton" data-onclick="saveCampaignView()">Save view</button><button class="linkbutton" data-onclick="loadCampaignView()">Open saved view</button></div><div class="callout" style="margin-bottom:16px"><div><h3>Performance summary lives in Overview</h3><p>Totals, trends, and comparisons sit in Overview with the same scope. This page keeps campaign management.</p></div>${btn('Open Overview →',"go('measurement','Performance Overview')")}</div><section class="panel campaign-dashboard" hidden style="display:none"><div class="campaign-summary-header"><div class="campaign-kicker"><h2>Performance summary</h2><span id="campaign-scope" class="dashboard-scope">${dashboardRecords().length} campaigns · ${campaignDash.period}</span></div><span class="small">Select up to two metrics to plot</span></div><div class="campaign-metrics" id="campaign-metric-tiles">${dashboardMetricTiles()}</div><div class="campaign-chartarea"><div class="campaign-charttools"><h3>Daily performance</h3><label class="comparecheck"><input type="checkbox" ${campaignDash.compare?'checked':''} data-onchange="campaignDash.compare=this.checked;refreshCampaignDashboard()">Compare previous period</label></div><div id="campaign-graph">${campaignTrendGraph()}</div><div class="campaign-legend" id="campaign-legend">${campaignChartLegend()}</div></div><div class="campaign-summary-note">Dashboard and table share the same filters. Ad-attributed sales and ROAS cover Sponsored Products and Onsite Display. Offsite and In-Store show delivery only. <button class="linkbutton" style="font-size:10px" data-onclick="dataDetails()">Metric definitions ⓘ</button></div></section><section class="panel"><div class="campaign-tabletools"><h2>Campaigns <span class="small" id="campaignrowcount">(${dashboardRecords().length})</span></h2><div class="campaign-searchbar"><input type="search" class="campaign-search" aria-label="Search campaigns" placeholder="Search campaign name or ID" value="${esc(campaignDash.query)}" data-oninput="campaignDash.query=this.value;refreshCampaignDashboard()"><button class="dashboard-small-button" data-onclick="exportCampaigns()">Export ↓</button></div></div><div class="tablewrap"><table class="campaign-table"><thead><tr>${[['Campaign','name'],['Channel','channel'],['Status','status'],[advertiser.catalog?'Attributed sales':'Destination outcomes','sales'],['Total sales','totalSales'],['ROAS','roas'],['Spend','spend'],['Impressions','impressions']].map(([label,k])=>`<th class="${['spend','impressions','sales','totalSales','roas'].includes(k)?'num':''}"><button class="campaign-sort" data-onclick="sortCampaignRows('${k}')">${label} ↕</button></th>`).join('')}<th></th></tr></thead><tbody id="campaign-table-rows">${campaignTableRows()}</tbody></table></div><div class="note">Illustrative total sales are placeholders for layout review, not measured results. Campaign status reflects the current example configuration; historical delivery remains visible for paused campaigns. Selecting Draft shows campaigns without delivery.</div></section>${campaignSharedApps()}`}
 function setCampaignFilter(k,v){campaignDash[k]=v;if(k==='channel')state.channel=v;if(k==='period')state.period=v;let totals=dashboardTotals();campaignDash.metrics=campaignDash.metrics.filter(k=>totals[k]!==null);if(!campaignDash.metrics.length)campaignDash.metrics=['spend','impressions'];render()}
 function refreshCampaignDashboard(){let ids=['campaign-metric-tiles','campaign-graph','campaign-legend','campaign-table-rows','campaign-scope','campaignrowcount'];if(!document.getElementById(ids[0]))return;let totals=dashboardTotals();campaignDash.metrics=campaignDash.metrics.filter(k=>totals[k]!==null);if(!campaignDash.metrics.length)campaignDash.metrics=['spend','impressions'];document.getElementById(ids[0]).innerHTML=dashboardMetricTiles();document.getElementById(ids[1]).innerHTML=campaignTrendGraph();document.getElementById(ids[2]).innerHTML=campaignChartLegend();document.getElementById(ids[3]).innerHTML=campaignTableRows();document.getElementById(ids[4]).textContent=dashboardRecords().length+' campaigns · '+campaignDash.period;document.getElementById(ids[5]).textContent='('+dashboardRecords().length+')';refreshContextChrome()}
 function campaignTableRows(){let rows=[...dashboardRecords()].sort((a,b)=>{let key=campaignDash.sort,val=q=>key==='roas'?(advertiser.catalog&&q.sales!==null&&q.spend?q.sales/q.spend:-1):key==='totalSales'?(illustrativeTotal(q)??-1):q[key],x=val(a),y=val(b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x??'').localeCompare(String(y??'')))*campaignDash.direction});let f=campaignMultiplier();return rows.length?rows.map(r=>`<tr><td><button class="linkbutton campaign-name" data-onclick="campaignDetail('${r.id}')">${r.name}</button><span class="campaign-objective">${r.objective} · ${r.id}</span></td><td>${r.channel}</td><td><span class="tag ${r.status==='Active'?'green':r.status==='Paused'?'gold':'blue'}">${r.status}</span></td><td class="num">${advertiser.catalog&&r.sales!==null?'$'+Math.round(r.sales*f).toLocaleString():'—'}</td><td class="num">${illustrativeTotal(r)!==null?'$'+Math.round(illustrativeTotal(r)*f).toLocaleString()+' <span class="tag blue">Illustrative</span>':'—'}</td><td class="num">${advertiser.catalog&&r.sales!==null&&r.spend?(r.sales/r.spend).toFixed(2)+'x':'—'}</td><td class="num">$${Math.round(r.spend*f).toLocaleString()}</td><td class="num">${compactNumber(r.impressions*f)}</td><td><button class="linkbutton campaign-row-action" data-onclick="campaignDetail('${r.id}')">View →</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No campaigns match your selection. <button class="linkbutton" data-onclick="resetCampaignFilters()">Reset filters</button></td></tr>'}
@@ -3121,6 +3121,30 @@ body.demo-mode main{margin-top:87px !important}
 .feed-art.has-photo svg{visibility:hidden}
 .feed-art.sm{width:44px;height:44px;padding:4px;border-radius:6px}
 .d-item{display:flex;gap:10px;align-items:center}
+
+/* ---- v7 chart kit ---- */
+.kit{position:relative;display:block;width:100%}
+.kit-p+.kit-p{margin-top:4px}
+.kit-ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0 2px 54px}
+.kit-pn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#33414f}
+.kit-pn i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.kit-ph strong{font-size:20px;color:#001e60;letter-spacing:-.2px}
+.kit-pm{font-size:12px;color:#5b6879}
+.kit-svg{display:block;max-width:100%;overflow:visible}
+.kit-tip{position:absolute;z-index:5;pointer-events:none;background:#001e60;color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 6px 18px rgba(0,30,96,.25);min-width:170px}
+.kit-tip[hidden]{display:none}
+.kit-tip b{display:block;margin-bottom:2px}
+.kit-tip span{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.kit-tip span i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
+.kit-tip strong{margin-left:auto;padding-left:14px}
+.kit-tip .kit-prev{color:#c9d6ee}
+.mr-sec .kit{padding:0 20px 8px;box-sizing:border-box}
+.campaign-chartarea .kit{padding:0 4px}
+#campaign-graph{height:auto !important;min-height:0}
+.campaign-legend{display:none !important}
+.campaign-chartarea{padding:16px 22px 12px}
+.campaign-table th{padding:11px 9px !important}.campaign-table td{padding:13px 9px !important}
+.campaign-table{font-size:12.5px}
 </style>
 <script id="mr-elevation">
 /* ===== Measurement + Reporting elevation (v2) =====
@@ -3959,8 +3983,8 @@ document.addEventListener('keydown',e=>{
 const NAV_BASE=[
  {label:'Home',icon:'home',home:true},
  {label:'Campaigns',icon:'campaigns',subs:[['All campaigns','campaigns','All Campaigns'],['Create campaign','planning','Campaign Setup'],['Drafts','mr','drafts']]},
- {label:'Performance',icon:'measurement',subs:[['Overview','measurement','Performance Overview'],['Campaign performance','measurement','Insights Explorer'],['Reports','mr','std'],['Measurement studies','measurement','Measurement Studies'],['Optimization','mr','opt'],['Data & integrations','mr','data']]},
  {label:'Planning & Insights',icon:'insights',subs:[['Media planning','planning','Budget + Media Mix'],['Forecasts','planning','Forecasts + Scenarios'],['Brand insights','measurement','Brand Insights'],['Saved plans','planning','My Media Plans']]},
+ {label:'Performance',icon:'measurement',subs:[['Overview','measurement','Performance Overview'],['Campaign performance','measurement','Insights Explorer'],['Reports','mr','std'],['Measurement studies','measurement','Measurement Studies'],['Optimization','mr','opt'],['Data & integrations','mr','data']]},
  {label:'Audience',icon:'audiences',subs:[['Audience library','audiences','Audience Library'],['Audience insights','planning','Audience Explorer']]},
  {label:'Products',icon:'items',subs:[['Product sets','items','Saved Item Sets'],['Product catalog','items','Product Catalog'],['Item performance & health','campaigns','Items + Diagnostics']]},
  {label:'Creative Studio',icon:'creative',subs:[['Asset library','creative','Creative Assets']]},
@@ -3997,7 +4021,7 @@ function navLoc(t){
   for(let gi=0;gi<t.length;gi++){const g=t[gi];if(!g.subs)continue;for(let si=0;si<g.subs.length;si++){const s=g.subs[si];if(!s.head&&s[1]+'/'+s[2]===k)return [gi,si]}}
   return [-1,-1];
 }
-const GROUP3=[['Manage',['Home','Campaigns','Performance','Planning & Insights']],['Assets',['Audience','Products','Creative Studio']],['Account',['Tools','More products','Shop Builder','Store ads']]];
+const GROUP3=[['Manage',['Home','Campaigns','Planning & Insights','Performance']],['Assets',['Audience','Products','Creative Studio']],['Account',['Tools','More products','Shop Builder','Store ads']]];
 const subBtn=(s,sel)=>s.head?`<div class="nav-subhead">${esc(s.head)}</div>`:`<button class="${sel?'selected':''}" ${sel?'aria-current="page"':''} data-onclick="go('${s[1]}','${s[2]}')">${s[0]}</button>`;
 function ensureNav2(){let n=document.getElementById('nav2');if(!n){n=document.createElement('aside');n.id='nav2';n.setAttribute('aria-label','Section navigation');document.body.appendChild(n)}return n}
 renderNav=function(){
@@ -4709,6 +4733,121 @@ function scrubDom(){
 }
 new MutationObserver(()=>{if(!scrubQ)scrubQ=requestAnimationFrame(scrubDom)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 
+/* ===================================================================
+   v7: one chart system. Small multiples (each metric gets its own scale),
+   measured to the container so nothing is stretched, smooth lines,
+   direct labels, hover values, real dates (data through Nov 30, 2026).
+   =================================================================== */
+const KFM={
+ money:{axis:v=>'$'+comp(v),full:v=>money(v)},
+ count:{axis:v=>comp(v),full:v=>whole(v)},
+ cpm:{axis:v=>'$'+v.toFixed(2),full:v=>'$'+v.toFixed(2)},
+ roas:{axis:v=>v.toFixed(1)+'x',full:v=>v.toFixed(2)+'x'}
+};
+let kitSeq=0;
+function kitSeries(total,n,seed,add){
+  const w=[...Array(n)].map((_,i)=>Math.max(.35,1+.42*i/Math.max(1,n-1)+.13*Math.sin((i+seed)/7*2*Math.PI)+(rndAt(i,seed)-.5)*.16));
+  const s=w.reduce((a,b)=>a+b,0);
+  return add?w.map(v=>total*v/s):w.map(v=>total*(1+(v-s/n)*.55));
+}
+function kitHi(v){const e=Math.pow(10,Math.floor(Math.log10(v||1))),f=v/e,steps=[1,1.2,1.5,2,2.5,3,4,5,6,8,10];return (steps.find(x=>x>=f)||10)*e}
+function kitHtml(spec){return `<div class="kit" data-kit="${esc(JSON.stringify(spec))}"><div class="kit-tip" hidden></div></div>`}
+function kitDates(n){const d0=new Date(2026,10,30-n+1);return [...Array(n)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i);return d})}
+function paintKit(el){
+  let spec;try{spec=JSON.parse(el.dataset.kit)}catch(e){return}
+  const W=Math.max(320,Math.floor(el.clientWidth||el.parentElement.clientWidth||680)),n=spec.n,dates=kitDates(n);
+  const pl=54,pr=12,pt=10,pw=W-pl-pr;
+  const xi=i=>pl+pw*i/(n-1);
+  const tickIdx=n<=7?[...Array(n).keys()]:[0,1,2,3,4].map(k=>Math.round((n-1)*k/4));
+  const lab=i=>n<=7?dates[i].toLocaleDateString('en-US',{weekday:'short'}):dates[i].toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const fm=k=>KFM[k]||KFM.count;
+  let html='';
+  spec.panels.forEach((P,pi)=>{
+    const last=pi===spec.panels.length-1,H=spec.h||132,ab=last?24:6,ph=H-pt-ab;
+    const all=P.v.concat(P.p||[]),mx=Math.max(...all),mn=Math.min(...all);
+    let lo=0,hi=kitHi(mx*1.04);
+    if(P.ratio){const pad=(mx-mn)*1.5||mx*.1;lo=Math.max(0,mn-pad);hi=mx+pad;const st=kitHi((hi-lo)/3);lo=Math.floor(lo/st)*st;hi=lo+st*3}
+    const ticks=[0,1,2,3].map(i=>lo+(hi-lo)*i/3);
+    const y=v=>pt+ph*(1-(v-lo)/(hi-lo));
+    const pts=a=>a.map((v,i)=>[xi(i),y(v)]);
+    const line=smoothPath(pts(P.v),pt,pt+ph),pline=P.p?smoothPath(pts(P.p),pt,pt+ph):'';
+    const area=line+` L${xi(n-1).toFixed(1)} ${(pt+ph).toFixed(1)} L${xi(0).toFixed(1)} ${(pt+ph).toFixed(1)} Z`;
+    const gid='kg'+(++kitSeq),col=P.c;
+    const rng=`from ${fm(P.f).full(mn)} to ${fm(P.f).full(mx)}`;
+    html+=`<div class="kit-p"><div class="kit-ph"><span class="kit-pn"><i style="background:${col}"></i>${esc(P.name)}</span><strong>${esc(P.total)}</strong><span class="kit-pm">${esc(spec.period)}${P.p?' · dotted line is the previous period':''}</span></div>
+     <svg class="kit-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P.name+' by day, '+spec.period+'. Total '+P.total+', daily values '+rng+'.')}" data-pt="${pt}" data-ph="${ph}" data-lo="${lo}" data-hi="${hi}" data-pl="${pl}" data-pw="${pw}" data-f="${P.f}" data-i="${pi}">
+     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".16"/><stop offset="1" stop-color="${col}" stop-opacity=".01"/></linearGradient></defs>
+     ${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="${t===lo?'#cfd6df':'#e8ecf1'}"/><text x="${pl-8}" y="${(y(t)+4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#5b6879">${fm(P.f).axis(t)}</text>`).join('')}
+     <path d="${area}" fill="url(#${gid})"/>${pline?`<path d="${pline}" fill="none" stroke="#637083" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 4.5"/>`:''}
+     <path class="hx-keep" d="${line}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle class="hx-keep" cx="${xi(n-1).toFixed(1)}" cy="${y(P.v[n-1]).toFixed(1)}" r="3.6" fill="#fff" stroke="${col}" stroke-width="2"/>
+     ${(()=>{const pi2=P.v.indexOf(mx),px=xi(pi2),py=y(mx);return `<text x="${Math.min(W-pr-20,Math.max(pl+20,px)).toFixed(1)}" y="${(py-8).toFixed(1)}" text-anchor="middle" font-size="11" fill="#33414f">Peak ${fm(P.f).axis(mx)}</text>`})()}
+     ${last?tickIdx.map(i=>`<text x="${xi(i).toFixed(1)}" y="${H-6}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="11.5" fill="#5b6879">${lab(i)}</text>`).join(''):''}
+     <g class="kit-x" visibility="hidden"><line y1="${pt}" y2="${pt+ph}" stroke="#8895a5" stroke-width="1"/><circle r="4.4" fill="${col}" stroke="#fff" stroke-width="2"/></g></svg></div>`;
+  });
+  el.innerHTML=html+'<div class="kit-tip" hidden></div>';
+}
+function paintKits(root){(root||document).querySelectorAll('.kit').forEach(paintKit)}
+const kitRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>es.forEach(e=>{const el=e.target;const w=Math.floor(e.contentRect.width);if(w&&Math.abs(w-(+el.dataset.w||0))>2){el.dataset.w=w;paintKit(el)}})):null;
+function mountKits(){document.querySelectorAll('.kit').forEach(el=>{if(!el.dataset.mounted){el.dataset.mounted='1';paintKit(el);if(kitRO)kitRO.observe(el)}})}
+document.addEventListener('mousemove',e=>{
+  const el=e.target.closest&&e.target.closest('.kit');if(!el)return;
+  const svg=el.querySelector('.kit-svg');if(!svg)return;
+  let spec;try{spec=JSON.parse(el.dataset.kit)}catch(x){return}
+  const r=svg.getBoundingClientRect(),pl=+svg.dataset.pl,pw=+svg.dataset.pw,n=spec.n;
+  const rel=(e.clientX-r.left-pl)/pw;if(rel<-.02||rel>1.02){hideKit(el);return}
+  const i=Math.max(0,Math.min(n-1,Math.round(rel*(n-1))));
+  const dates=kitDates(n);
+  el.querySelectorAll('.kit-svg').forEach(s=>{
+    const P=spec.panels[+s.dataset.i],pt=+s.dataset.pt,ph=+s.dataset.ph,lo=+s.dataset.lo,hi=+s.dataset.hi,x=pl+pw*i/(n-1),yv=pt+ph*(1-(P.v[i]-lo)/(hi-lo));
+    const g=s.querySelector('.kit-x');g.setAttribute('visibility','visible');g.querySelector('line').setAttribute('x1',x);g.querySelector('line').setAttribute('x2',x);g.querySelector('circle').setAttribute('cx',x);g.querySelector('circle').setAttribute('cy',yv);
+  });
+  const tip=el.querySelector('.kit-tip');
+  tip.innerHTML=`<b>${dates[i].toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</b>`+spec.panels.map(P=>`<span><i style="background:${P.c}"></i>${esc(P.name)}<strong>${(KFM[P.f]||KFM.count).full(P.v[i])}</strong></span>${P.p?`<span class="kit-prev">Previous period<strong>${(KFM[P.f]||KFM.count).full(P.p[i])}</strong></span>`:''}`).join('');
+  tip.hidden=false;
+  const er=el.getBoundingClientRect(),tx=e.clientX-er.left,tw=tip.offsetWidth;
+  tip.style.left=Math.max(4,Math.min(er.width-tw-4,tx+14))+'px';tip.style.top=Math.max(0,e.clientY-er.top-20)+'px';
+});
+function hideKit(el){el.querySelectorAll('.kit-x').forEach(g=>g.setAttribute('visibility','hidden'));const t=el.querySelector('.kit-tip');if(t)t.hidden=true}
+document.addEventListener('mouseout',e=>{const el=e.target.closest&&e.target.closest('.kit');if(el&&!el.contains(e.relatedTarget))hideKit(el)});
+
+/* ---------- Performance overview: sales and spend by day ---------- */
+trendSvg=function(A){
+  const days=MR.days[state.period]||30,cmp=MR.compare==='prev';
+  const dv=k=>{try{return delta(k,'kpi')}catch(e){return 0}};
+  const panels=[];
+  if(A.hasAttr)panels.push({name:'Ad-attributed sales',total:money(A.sales),f:'money',c:'#0053e2',v:kitSeries(A.sales,days,3,true),p:cmp?kitSeries(A.sales/(1+dv('sales')/100),days,9,true):null});
+  panels.push({name:'Spend',total:money(A.spend),f:'money',c:'#001e60',v:kitSeries(A.spend,days,5,true),p:cmp?kitSeries(A.spend/(1+dv('spend')/100),days,11,true):null});
+  return kitHtml({n:days,period:state.period,panels,h:A.hasAttr?136:150});
+};
+
+/* ---------- All campaigns: the plotted metrics ---------- */
+Object.assign(campaignMetricInfo.spend,{color:'#0053e2'});Object.assign(campaignMetricInfo.impressions,{color:'#00789a'});Object.assign(campaignMetricInfo.clicks,{color:'#7a3fc2'});Object.assign(campaignMetricInfo.cpm,{color:'#4a6890'});
+if(campaignMetricInfo.sales)campaignMetricInfo.sales.color='#0a7a73';if(campaignMetricInfo.roas)campaignMetricInfo.roas.color='#b45309';
+dashboardTotals=function(){
+  const rows=dashboardRecords(),f=campaignMultiplier();
+  const att=rows.filter(r=>advertiser.catalog&&r.sales!==null),spend=rows.reduce((s,r)=>s+r.spend,0)*f,impr=rows.reduce((s,r)=>s+r.impressions,0)*f;
+  const sales=att.length?att.reduce((s,r)=>s+r.sales,0)*f:null,aSpend=att.reduce((s,r)=>s+r.spend,0)*f;
+  const clk=rows.some(r=>r.clicks!==null)?rows.reduce((s,r)=>s+(r.clicks||0),0)*f:(rows.length?null:0);
+  return {spend,impressions:impr,clicks:clk,sales,roas:sales!==null&&aSpend>0?sales/aSpend:null,cpm:impr>0?spend/impr*1000:0,destination:null,reach:null};
+};
+dashboardMetricTiles=function(){
+  const totals=dashboardTotals(),keys=['spend','impressions','clicks','cpm',...(advertiser.catalog?['sales','roas']:['destination','reach'])];
+  return keys.map(k=>{const m=campaignMetricInfo[k],av=totals[k]!==null,on=campaignDash.metrics.includes(k);
+    const note=k==='sales'&&av?'Sponsored Products + Onsite Display · 14-day click':k==='roas'&&av?'Ad-attributed sales ÷ spend, same campaigns':m.note;
+    return `<button class="campaign-metric ${on?'selected':''}" style="--series-color:${m.color}" ${av?'':'disabled'} aria-pressed="${on}" data-onclick="toggleCampaignMetric('${k}')" title="${av?'Plot '+m.label:m.note}"><span class="campaign-metric-label">${m.label}<span class="metric-check">${on?'✓':''}</span></span><strong class="campaign-metric-value">${campaignMetricValue(k,totals[k])}</strong><span class="campaign-metric-note">${note}</span></button>`}).join('');
+};
+campaignTrendGraph=function(){
+  const totals=dashboardTotals();let keys=campaignDash.metrics.filter(k=>totals[k]!==null);if(!keys.length)keys=['spend'];
+  if(!dashboardRecords().length)return '<div class="campaign-empty"><strong>No delivery to chart for this selection</strong><span>Adjust your filters or review the draft campaigns below.</span></div>';
+  const n=campaignDash.period==='Last 7 days'?7:campaignDash.period==='Last 90 days'?90:30;
+  const PF={spend:1/1.082,impressions:1/1.126,clicks:1/1.07,sales:1/1.09};
+  const panels=keys.map((k,i)=>{const m=campaignMetricInfo[k],ratio=k==='cpm'||k==='roas',fk=k==='spend'||k==='sales'?'money':k==='cpm'?'cpm':k==='roas'?'roas':'count';
+    return {name:m.label,total:campaignMetricValue(k,totals[k]),f:fk,c:m.color,ratio,v:kitSeries(totals[k],n,3+i*4,!ratio),p:campaignDash.compare?kitSeries(totals[k]*(PF[k]||.97),n,9+i*4,!ratio):null}});
+  return kitHtml({n,period:campaignDash.period,panels,h:panels.length>1?128:150});
+};
+campaignChartLegend=function(){return ''};
+
 /* ---------- header: icons, account switcher, user menu (matches the Ad Center design) ---------- */
 function shapeHeader(){
   const h=document.querySelector('header');if(!h||h.dataset.v2==='1')return;
@@ -4760,7 +4899,7 @@ render=function(){
     refreshContextChrome();
     const d=document.querySelector('.mr-cols');if(d)d.addEventListener('toggle',()=>{MR.colsOpen=d.open});
   }else{renderBefore4();tidyOld();pageViewPatch()}
-  subTabsPatch();shapeHeader();syncMasthead();scrubDom();
+  subTabsPatch();mountKits();shapeHeader();syncMasthead();scrubDom();
 };
 let rsz;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(state.section==='home')render()},150)});
 ensurePanel();
