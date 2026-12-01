@@ -137,7 +137,7 @@ const products=[
 {id:'1009',name:'Starry Lemon Lime Soda, 12 fl oz cans, 12 pack',category:'Beverages',price:6.98,sales:4300,conversion:2.9,stock:93,rating:4.3,ntb:68,eligible:true,color:'#7cb342'}
 ];
 let itemState={objective:'Drive sales',category:'All categories',availability:'All availability',eligibility:'All items',query:'',selected:[],compare:[],editing:null};
-let itemSets=[{id:'set-1',name:'Everyday sales drivers',ids:['1001','1002','1004','1005'],objective:'Drive sales',note:'Core assortment with established conversion and broad availability.'},{id:'set-2',name:'New shopper discovery',ids:['1003','1006','1009'],objective:'Acquire new shoppers',note:'Discovery-friendly items with a higher observed new-to-brand shopper share.'},{id:'set-3',name:'Holiday care collection',ids:['1005','1006','1007'],objective:'Build awareness',note:'A cohesive seasonal selection; review gift-set stock before activation.'}];
+let itemSets=[{id:'set-1',name:'Everyday sales drivers',ids:['1001','1002','1004','1005'],objective:'Drive sales',note:'Core assortment with established conversion and broad availability.'},{id:'set-2',name:'New shopper discovery',ids:['1003','1006','1009'],objective:'Acquire new shoppers',note:'Discovery-friendly items with a higher observed new-to-brand shopper share.'},{id:'set-3',name:'Game Day snacks + sips',ids:['1005','1006','1007'],objective:'Build awareness',note:'A seasonal Game Day selection; review party-size stock before activation.'}];
 try{let saved=JSON.parse(localStorage.getItem('wmc-demo-itemsets'));if(Array.isArray(saved)&&saved.every(s=>s.id&&Array.isArray(s.ids)))itemSets=saved}catch(e){}
 const packageIcon='<svg viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 13h18v36H15zM18 8h12v5H18zM20 3h8v5h-8zM19 26h10m-10 5h10m-8 5h6"/><path d="M15 19h18M15 44h18"/></svg>';
 function itemMetrics(ids){let ps=products.filter(p=>ids.includes(p.id));return {count:ps.length,sales:ps.reduce((s,p)=>s+p.sales,0),stock:ps.length?Math.round(ps.reduce((s,p)=>s+p.stock,0)/ps.length):0,conversion:ps.length?(ps.reduce((s,p)=>s+p.conversion,0)/ps.length).toFixed(1):'0.0',ntb:ps.length?Math.round(ps.reduce((s,p)=>s+p.ntb,0)/ps.length):0,issues:ps.filter(p=>!p.eligible||p.stock<80).length}}
@@ -1323,8 +1323,8 @@ render();
  .hx-chart{padding:8px 16px 0 8px}
  .hx-chart svg{width:100%;height:300px;display:block}
  .hx-legend{display:flex;gap:18px;align-items:center;padding:12px 24px 0;font-size:12px;color:#4a5668}
- .hx-legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--blue,#0053e2);vertical-align:middle;margin-right:6px}
- .hx-legend i.prev{border-top:2px dashed #7a8799}
+ .hx-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;background:linear-gradient(90deg,#993ef4,#4dbdf5 62%,#00d0cd);vertical-align:middle;margin-right:6px}
+ .hx-legend i.prev{height:0;background:none;border-top:2px dashed rgba(0,30,96,.5)}
  .hx-empty{height:300px;display:grid;place-items:center;text-align:center;color:#5b6777;font-size:13px;padding:0 24px}
  .hx-running{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 24px;margin-top:8px;border-top:1px solid #eef1f5;font-size:12.5px}
  .hx-running>span{color:#6b7686;font-weight:600}
@@ -1468,7 +1468,7 @@ render();
  };
  const fly=document.createElement('div');fly.className='nav-flyout';fly.setAttribute('role','tooltip');fly.id='nav-flyout';document.body.appendChild(fly);
  let flyTimer=null;
- const showFly=b=>{const label=(b.querySelector('span')||b).textContent.trim(),info=NAV_INFO[label];if(!info)return hideFly();fly.innerHTML=`<strong>${esc(label)}</strong><p>${esc(info[0])}</p>${info[1]?`<ul>${info[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;const r=b.getBoundingClientRect(),aside=document.querySelector('aside');const left=(aside?aside.getBoundingClientRect().right:r.right)+10;let top=r.top-4;const h=fly.offsetHeight||90;if(top+h>innerHeight-10)top=innerHeight-h-10;fly.style.left=left+'px';fly.style.top=top+'px';fly.classList.add('show');b.setAttribute('aria-describedby','nav-flyout')};
+ const showFly=b=>{const label=(b.querySelector('span')||b).textContent.trim(),key=Object.keys(NAV_INFO).find(k=>k.toLowerCase()===label.toLowerCase()),info=key&&NAV_INFO[key];if(!info)return hideFly();fly.innerHTML=`<strong>${esc(label)}</strong><p>${esc(info[0])}</p>${info[1]?`<ul>${info[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;const r=b.getBoundingClientRect(),aside=document.querySelector('aside');const left=(aside?aside.getBoundingClientRect().right:r.right)+10;let top=r.top-4;const h=fly.offsetHeight||90;if(top+h>innerHeight-10)top=innerHeight-h-10;fly.style.left=left+'px';fly.style.top=top+'px';fly.classList.add('show');b.setAttribute('aria-describedby','nav-flyout')};
  const hideFly=()=>{clearTimeout(flyTimer);fly.classList.remove('show')};
  const navEl=document.getElementById('nav');
  navEl.addEventListener('mouseover',e=>{const b=e.target.closest('button.navbtn');if(!b)return;clearTimeout(flyTimer);flyTimer=setTimeout(()=>showFly(b),fly.classList.contains('show')?0:350)});
@@ -1481,10 +1481,10 @@ render();
  /* ---------- home data model ---------- */
  const hc={channel:'All channels',range:'7d',metric:'sales',done:{}};
  const CH=[
-  {k:'Sponsored Products',color:'#0053e2',sales:3900,spend:930,imp:54000,clk:270,ord:21,attr:true},
-  {k:'Onsite Display',color:'#4dbdf5',sales:1450,spend:420,imp:30000,clk:120,ord:7,attr:true},
-  {k:'Offsite',color:'#7b61ff',sales:null,spend:330,imp:21000,clk:75,ord:null,attr:false},
-  {k:'In-Store',color:'#ffc220',sales:null,spend:210,imp:6500,clk:null,ord:null,attr:false}
+  {k:'Sponsored Products',color:'#4dbdf5',sales:3900,spend:930,imp:54000,clk:270,ord:21,attr:true},
+  {k:'Onsite Display',color:'#993ef4',sales:1450,spend:420,imp:30000,clk:120,ord:7,attr:true},
+  {k:'Offsite',color:'#0053e2',sales:null,spend:330,imp:21000,clk:75,ord:null,attr:false},
+  {k:'In-Store',color:'#00d0cd',sales:null,spend:210,imp:6500,clk:null,ord:null,attr:false}
  ];
  const RANGES={
   '7d':{label:'Last 7 days',cmp:'previous 7 days',pts:7,per:1,labels:i=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]},
@@ -1533,8 +1533,8 @@ render();
   cur.forEach((_,i)=>{const l=R.labels(i);if(l)g+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#6b7686">${l}</text>`});
   const line=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
   const area=line(vals)+` L${X(vals.length-1)} ${H-B} L${X(0)} ${H-B} Z`;
-  const dots=vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${cur.length>14?2.5:4}" fill="#fff" stroke="#0053e2" stroke-width="2"><title>${esc((R.labels(i)||('Point '+(i+1)))+': '+m.fmt(v)+' (previous '+m.fmt(pv[i])+')')}</title></circle>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(m.label)}, ${esc(R.label)} compared with ${esc(R.cmp)}"><defs><linearGradient id="hxfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0053e2" stop-opacity=".18"/><stop offset="1" stop-color="#0053e2" stop-opacity="0"/></linearGradient></defs>${g}<text transform="translate(14 ${(H-B)/2+T}) rotate(-90)" text-anchor="middle" font-size="11" font-weight="600" fill="#4a5668">${esc(m.axis)}</text><path d="${area}" fill="url(#hxfill)"/><path d="${line(pv)}" fill="none" stroke="#7a8799" stroke-width="2" stroke-dasharray="5 5"/><path d="${line(vals)}" fill="none" stroke="#0053e2" stroke-width="2.6" stroke-linejoin="round"/>${dots}</svg>`;
+  const dots=vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${cur.length>14?2.5:4}" fill="#fff" stroke="#001e60" stroke-width="2"><title>${esc((R.labels(i)||('Point '+(i+1)))+': '+m.fmt(v)+' (previous '+m.fmt(pv[i])+')')}</title></circle>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(m.label)}, ${esc(R.label)} compared with ${esc(R.cmp)}"><defs><linearGradient id="hxfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dbdf5" stop-opacity=".28"/><stop offset="1" stop-color="#4dbdf5" stop-opacity="0"/></linearGradient></defs>${g}<text transform="translate(14 ${(H-B)/2+T}) rotate(-90)" text-anchor="middle" font-size="11" font-weight="600" fill="#4a5668">${esc(m.axis)}</text><path d="${area}" fill="url(#hxfill)"/><path d="${line(pv)}" fill="none" stroke="#001e60" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/><path d="${line(vals)}" fill="none" stroke="url(#wcGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
  }
  function perfCard(){
   const R=RANGES[hc.range],cur=series(hc.range,false),prv=series(hc.range,true),tc=total(cur),tp=total(prv);
@@ -1674,7 +1674,7 @@ render();
  .pf-bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:12.5px}
  .pf-bar span{color:#2c3646;text-align:right}
  .pf-bar .track{height:22px;background:#f2f5f9;border-radius:6px;overflow:hidden}
- .pf-bar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,${B},${SKY})}
+ .pf-bar .fill{height:100%;border-radius:6px;background:${SKY}}
  .pf-bar b{font-variant-numeric:tabular-nums;color:${NAVY}}
  .pf-method{list-style:none;margin:0;padding:0}
  .pf-method li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eef1f5;font-size:13.5px;color:${NAVY}}
@@ -1690,7 +1690,7 @@ render();
  .mk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
  .mk-card{padding:22px;display:flex;flex-direction:column;gap:10px}
  .mk-top{display:flex;justify-content:space-between;align-items:flex-start}
- .mk-icon{width:40px;height:40px;border-radius:10px;background:#eaf2ff;color:${B};display:grid;place-items:center}
+ .mk-icon{width:40px;height:40px;border-radius:10px;background:#eaf2ff;color:${NAVY};display:grid;place-items:center}
  .mk-card h3{font-size:16px;margin:6px 0 0;color:${NAVY}}
  .mk-card p{margin:0;font-size:13px;line-height:1.5;color:#4a5668;min-height:58px}
  .mk-meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eef1f5;padding-top:14px;margin-top:auto}
@@ -1773,7 +1773,7 @@ render();
   const end=new Date(2026,11,1),step=Math.max(1,Math.round(n/10));
   for(let i=0;i<n;i+=step){const d=new Date(end);d.setDate(end.getDate()-(n-1-i));g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#6b7686">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</text>`}
   const close=p=>` L${p[p.length-1][0]} ${H-Bm} L${p[0][0]} ${H-Bm} Z`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="300" preserveAspectRatio="none" role="img" aria-label="Ad-driven sales compared with modeled baseline, ${RNG[pv.range][0]}"><defs><linearGradient id="pfTot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY}" stop-opacity=".55"/><stop offset="1" stop-color="${SKY}" stop-opacity=".08"/></linearGradient><linearGradient id="pfBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B}" stop-opacity=".35"/><stop offset="1" stop-color="${B}" stop-opacity=".05"/></linearGradient></defs>${g}<path d="${smooth(pT)+close(pT)}" fill="url(#pfTot)"/><path d="${smooth(pT)}" fill="none" stroke="${SKY}" stroke-width="2.4"/><path d="${smooth(pB)+close(pB)}" fill="url(#pfBase)"/><path d="${smooth(pB)}" fill="none" stroke="${B}" stroke-width="2"/></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="300" preserveAspectRatio="none" role="img" aria-label="Ad-driven sales compared with modeled baseline, ${RNG[pv.range][0]}"><defs><linearGradient id="pfTot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY}" stop-opacity=".55"/><stop offset="1" stop-color="${SKY}" stop-opacity=".08"/></linearGradient><linearGradient id="pfBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${NAVY}" stop-opacity=".22"/><stop offset="1" stop-color="${NAVY}" stop-opacity=".03"/></linearGradient></defs>${g}<path d="${smooth(pT)+close(pT)}" fill="url(#pfTot)"/><path d="${smooth(pT)}" fill="none" stroke="url(#wcGrad)" stroke-width="3"/><path d="${smooth(pB)+close(pB)}" fill="url(#pfBase)"/><path d="${smooth(pB)}" fill="none" stroke="${NAVY}" stroke-width="2"/></svg>`;
  }
  overview=function(){
   const [rl,,f]=RNG[pv.range];
@@ -1785,7 +1785,7 @@ render();
    <div class="pf-kpis">${kpi('Ad-driven sales · '+rl.replace('Last ',''),money(168000*f),'<b>↑ 13.5%</b> · 14-day click, attributed')}${kpi('ROAS','4.0x','<b>↑ 3.1%</b> · Sponsored Products + Display')}${kpi('Incremental sales (measured)',money(61200*f),'From 3 completed sales lift studies')}${kpi('Studies running','4','2 sales lift · 1 brand lift · 1 geo holdout')}</div>
    <section class="hx-card pf-chart-card"><div class="pf-card-title"><h2>Ad-driven sales vs modeled baseline</h2><div class="pf-links" data-perf-links="1"><button class="linkbutton" data-onclick="go('measurement','Insights Explorer')">Investigate what changed →</button></div></div>
     <p class="pf-sub">${scope()} · ${rl} · Baseline is modeled from sales lift study control groups (demo data).</p>
-    <div class="hx-legend" style="padding:0 0 8px"><span><i style="border-top-color:${SKY}"></i>Ad-driven sales</span><span><i></i>Modeled baseline</span></div>${liftChart()}</section>
+    <div class="hx-legend" style="padding:0 0 8px"><span><i></i>Ad-driven sales</span><span><i style="background:${NAVY}"></i>Modeled baseline</span></div>${liftChart()}</section>
    <div class="pf-row">
     <section class="hx-card"><div class="pf-card-title"><h2>Sales lift by channel</h2><span class="pf-note">From completed studies</span></div><p class="pf-sub">Each channel is measured on its own. Lift is not additive across channels.</p>
      <div class="pf-bars">${lifts.map(([c,v])=>`<div class="pf-bar"><span>${c}</span><div class="track"><div class="fill" style="width:${(v/20*100).toFixed(1)}%"></div></div><b>${v.toFixed(1)}%</b></div>`).join('')}</div></section>
@@ -1797,18 +1797,18 @@ render();
 
  /* ================= MEASUREMENT MARKETPLACE ================= */
  const OFFERS=[
-  {k:'sales',icon:IC.trend,badge:['Most popular','blue'],t:'Incremental Sales Lift Study',d:'Quasi-experimental design that measures the incremental sales your campaign drove against a matched control group.',turn:'4–6 weeks',price:'$25,000'},
-  {k:'brand',icon:IC.cup,t:'Brand Lift Study',d:'Survey-based measurement of shifts in awareness, consideration, favorability, and purchase intent.',turn:'3–4 weeks',price:'$15,000'},
-  {k:'aud',icon:IC.people,t:'Audience Insights Report',d:'Demographic, behavioral, and shopping-mission profile of the audience your campaign reached.',turn:'2 weeks',price:'$8,500'},
-  {k:'basket',icon:IC.basket,t:'Basket Affinity Analysis',d:'Find cross-sell opportunities and category halo effects among exposed shoppers.',turn:'3 weeks',price:'$12,000'},
-  {k:'mta',icon:IC.path,badge:['Enterprise','navy'],t:'Multi-Touch Attribution',d:'Path-to-purchase attribution across onsite, offsite, and in-store touchpoints.',turn:'6–8 weeks',price:'$35,000'},
-  {k:'custom',icon:IC.doc,t:'Custom Analytics Engagement',d:'A scoped research project with our analytics team. Bring your business question and we design the study.',turn:'Scoped',price:'Custom quote'}
+  {k:'sales',icon:IC.trend,badge:['Most popular','blue'],t:'Incremental sales lift study',d:'Quasi-experimental design that measures the incremental sales your campaign drove against a matched control group.',turn:'4–6 weeks',price:'$25,000'},
+  {k:'brand',icon:IC.cup,t:'Brand lift study',d:'Survey-based measurement of shifts in awareness, consideration, favorability, and purchase intent.',turn:'3–4 weeks',price:'$15,000'},
+  {k:'aud',icon:IC.people,t:'Audience insights report',d:'Demographic, behavioral, and shopping-mission profile of the audience your campaign reached.',turn:'2 weeks',price:'$8,500'},
+  {k:'basket',icon:IC.basket,t:'Basket affinity analysis',d:'Find cross-sell opportunities and category halo effects among exposed shoppers.',turn:'3 weeks',price:'$12,000'},
+  {k:'mta',icon:IC.path,badge:['Enterprise','navy'],t:'Multi-touch attribution',d:'Path-to-purchase attribution across onsite, offsite, and in-store touchpoints.',turn:'6–8 weeks',price:'$35,000'},
+  {k:'custom',icon:IC.doc,t:'Custom analytics engagement',d:'A scoped research project with our analytics team. Bring your business question and we design the study.',turn:'Scoped',price:'Custom quote'}
  ];
  const myStudies=[
-  {n:'Pepsi Zero Sugar Game Day · Sales lift',type:'Incremental Sales Lift Study',status:['In flight','blue'],dates:'Nov 10 – Dec 22',res:'Results Jan 2027'},
-  {n:'Gatorade Discovery · Brand lift',type:'Brand Lift Study',status:['In flight','blue'],dates:'Nov 3 – Dec 8',res:'Results Dec 2026'},
-  {n:'Doritos Q3 · Sales lift',type:'Incremental Sales Lift Study',status:['Results ready','green'],dates:'Jul 1 – Sep 30',res:'+11.8% lift (90% CI 6.2–17.4%)'},
-  {n:'Snacks halo · Basket affinity',type:'Basket Affinity Analysis',status:['Draft','gray'],dates:'Not scheduled',res:'—'}
+  {n:'Pepsi Zero Sugar Game Day · Sales lift',type:'Incremental sales lift study',status:['In flight','blue'],dates:'Nov 10 – Dec 22',res:'Results Jan 2027'},
+  {n:'Gatorade Discovery · Brand lift',type:'Brand lift study',status:['In flight','blue'],dates:'Nov 3 – Dec 8',res:'Results Dec 2026'},
+  {n:'Doritos Q3 · Sales lift',type:'Incremental sales lift study',status:['Results ready','green'],dates:'Jul 1 – Sep 30',res:'+11.8% lift (90% CI 6.2–17.4%)'},
+  {n:'Snacks halo · Basket affinity',type:'Basket affinity analysis',status:['Draft','gray'],dates:'Not scheduled',res:'—'}
  ];
  studies=function(){
   return `<div class="pf-head"><div><h1>Measurement marketplace</h1><p>Request custom measurement studies and incrementality reports run by the Walmart Connect analytics team. Eligibility, method, and pricing are confirmed before any study starts.</p></div><span class="pf-note">Pricing and turnaround are illustrative.</span></div>
@@ -1881,7 +1881,7 @@ render();
   const t=e.target.closest('[data-pf]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;const a=t.dataset.pf;
   if(a.startsWith('request:')){requestStudy(a.slice(8));return}
   if(a==='cancel'){closeModal();return}
-  if(a.startsWith('submit:')){const o=OFFERS.find(x=>x.k===a.slice(7)),c=(document.getElementById('pf-camp')||{}).value||'Selected campaigns';myStudies.unshift({n:c.split(' — ')[0]+' · '+o.t.replace(' Study',''),type:o.t,status:['Requested','amber'],dates:'Pending analyst review',res:'—'});closeModal();render();toast('Request sent for analyst review. Nothing has been purchased.');return}
+  if(a.startsWith('submit:')){const o=OFFERS.find(x=>x.k===a.slice(7)),c=(document.getElementById('pf-camp')||{}).value||'Selected campaigns';myStudies.unshift({n:c.split(' — ')[0]+' · '+o.t.replace(' study',''),type:o.t,status:['Requested','amber'],dates:'Pending analyst review',res:'—'});closeModal();render();toast('Request sent for analyst review. Nothing has been purchased.');return}
   if(a.startsWith('tab:')){rb.tab=a.slice(4);render();return}
   if(a.startsWith('add:')){rb.cols.push(a.slice(4));reRB();return}
   if(a.startsWith('rm:')){rb.cols=rb.cols.filter(c=>c!==a.slice(3));reRB();return}
@@ -1901,6 +1901,101 @@ render();
 
  /* subnav label */
  const rPrev=render;render=function(){rPrev();document.querySelectorAll('nav.measurement-subnav button').forEach(b=>{const x=b.textContent.trim();if(x==='Studies'||x==='Measurement')b.textContent='Measurement marketplace'})};
+ render();
+})();
+</script>
+
+<style id="connect-brand-layer">
+/* ===== Walmart Connect brand layer (Guidelines v1, May 2025) =====
+   Primary: White #FFFFFF, Bentonville Blue #001E60, Everyday Blue #4DBDF5
+   Secondary: Connect Purple #993EF4 (most used), True Blue #0053E2, Connect Teal #00D0CD (least used, data only)
+   Text on white: Bentonville Blue (or True Blue for links). Everyday Blue is never used for text on white.
+   Gradient: Purple 40% / Everyday Blue 40% / Teal 20% at -45deg, for icons, lines, oversized text, rare card borders only.
+   Type: Everyday Sans Headline Light headlines, Everyday Sans Regular subheads and body, sentence case, no tracking, no all caps. */
+:root{
+ --wc-bentonville:#001e60;--wc-everyday:#4dbdf5;--wc-purple:#993ef4;--wc-trueblue:#0053e2;--wc-teal:#00d0cd;
+ --wc-gradient:linear-gradient(-45deg,#993ef4 0%,#4dbdf5 62%,#00d0cd 100%);
+ --wc-tint:#eaf7fe;--wc-tint-2:#f4fbff;--wc-line:#e2e6ee;--wc-muted:#4f5b70;
+ --navy:#001e60;--ink:#001e60;--blue:#0053e2;--cyan:#4dbdf5;--teal:#00d0cd;--purple:#993ef4;
+ --pale:var(--wc-tint);--muted:var(--wc-muted);--line:var(--wc-line);--bg:#ffffff;
+}
+body{background:#fff !important;color:var(--wc-bentonville)}
+main{background:#fff}
+/* type */
+h1,.hx-home h1,.pf-head h1{font-family:'Everyday Sans Headline',Arial,sans-serif !important;font-weight:300 !important;color:var(--wc-bentonville) !important}
+h2,h3{color:var(--wc-bentonville)}
+h2{font-weight:400}
+body *{letter-spacing:normal !important;text-transform:none !important}
+.metric .value,.big,.itemcount,.productstats strong,.home-stats strong,.activity-count,.campaign-metric-value{font-family:'Everyday Sans UI',Arial,sans-serif !important;font-variant-numeric:tabular-nums}
+.wc-unit{display:inline !important;font-size:.75em !important;color:inherit !important;font-weight:inherit !important;margin:0 !important;white-space:nowrap}
+/* surfaces: white canvas, framed cards */
+.panel,.hx-card,.card,.setcard,.metric,.metrics{background:#fff;border-color:var(--wc-line)}
+.hx-card{box-shadow:0 1px 2px rgba(0,30,96,.05),0 10px 28px rgba(0,30,96,.08)}
+.panel{box-shadow:0 1px 2px rgba(0,30,96,.05),0 6px 18px rgba(0,30,96,.06)}
+.callout{background:var(--wc-tint-2) !important;border-color:#cfeafc !important}
+/* actions */
+.primary,button.primary,.mk-btn,.rb-actions button.dark{background:var(--wc-bentonville) !important;border-color:var(--wc-bentonville) !important;color:#fff !important}
+.primary:hover,button.primary:hover,.mk-btn:hover,.rb-actions button.dark:hover{background:#0b2d7d !important}
+a,.linkbutton{color:var(--wc-trueblue)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--wc-everyday) !important;outline-offset:2px}
+/* selection states: Everyday Blue tint + Bentonville text, Everyday Blue indicator */
+.navbtn.active{background:var(--wc-tint) !important;color:var(--wc-bentonville) !important;box-shadow:inset 3px 0 0 var(--wc-everyday)}
+.navbtn.active svg{color:var(--wc-bentonville)}
+.measurement-subnav button.selected{background:var(--wc-tint) !important;color:var(--wc-bentonville) !important;font-weight:600}
+.workspace-tabs button.selected{color:var(--wc-bentonville) !important;border-bottom-color:var(--wc-everyday) !important}
+.toolbar button.selected,.insight-switch button.selected{background:var(--wc-bentonville) !important;color:#fff !important;border-color:var(--wc-bentonville) !important}
+.hx-tab.on{background:var(--wc-tint-2) !important}
+.hx-tab.on::before{background:var(--wc-everyday) !important}
+.rb-tabs button.on{color:var(--wc-bentonville) !important}
+.tag.blue,.pf-pill.blue,.rb-count{background:var(--wc-tint) !important;color:var(--wc-bentonville) !important}
+.pf-pill.navy{background:var(--wc-bentonville) !important}
+.hx-chip b{color:var(--wc-bentonville)}
+/* functional icons may carry the Connect gradient */
+.mk-icon{background:var(--wc-tint) !important}
+.mk-icon svg,.navbtn.active svg{stroke:url(#wcGrad)}
+/* prototype chrome: Bentonville Blue band, white text */
+.conceptbar{background:var(--wc-bentonville) !important;color:#fff !important}
+.conceptbar *{color:#fff !important}
+.conceptbar button,#proto-controls-show{background:transparent !important;border:1px solid rgba(255,255,255,.55) !important;color:#fff !important}
+/* charts: map legacy series colors onto the Connect data palette
+   (series 1 Everyday Blue, series 2 Bentonville Blue) */
+main svg [stroke="#0053e2"]:not(.hx-keep){stroke:var(--wc-everyday)}
+main svg [fill="#0053e2"]:not(.hx-keep){fill:var(--wc-everyday)}
+main svg [stroke="#00a7d6"],main svg [stroke="#4dbdf5"]:not(.hx-keep){stroke:var(--wc-bentonville)}
+main svg [fill="#00a7d6"]{fill:var(--wc-bentonville)}
+/* Marty launcher: functional icon in the Connect gradient */
+header .marty-launch .marty-mark{background:var(--wc-gradient) !important;border-radius:50% !important;width:26px !important;height:26px !important}
+.wc-gradient-text{background:var(--wc-gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="wcGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#993ef4"/><stop offset=".62" stop-color="#4dbdf5"/><stop offset="1" stop-color="#00d0cd"/></linearGradient></defs></svg>
+<script>
+/* Brand pass that runs after every render: sentence case for headings, tabs, nav, table headers; 3/4-height units on data points. */
+(function(){
+ const KEEP=new Set(['Walmart','Connect','Ad','Center','PepsiCo','Pepsi','Doritos','Gatorade','Cheetos','Tostitos','Quaker','Starry','bubly','Mountain','Dew','Riley','Chen','Marty','Harbor','Outdoor','Co.','Sponsored','Products','Onsite','Offsite','Display','In-Store','Video','CTV','WAMM','MMM','ROAS','iROAS','CTR','CPC','CSV','XLS','XLSX','Lightbox','I','Q1','Q2','Q3','Q4','January','February','March','April','May','June','July','August','September','October','November','December','Jan','Feb','Mar','Apr','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Mon','Tue','Wed','Thu','Fri','Sat','Sun','API']);
+ const PHRASES=[['Sponsored Products'],['Onsite Display'],['Offsite Display'],['Walmart Connect'],['Ad Center'],['Brand WAMM Media Planner'],['Media Planner Lite'],['Media Planner Premium'],['MMM Data Portal'],['Request Manager'],['Data Clean Room'],['Game Day'],['Pepsi Zero Sugar'],['Insights Explorer'],['Brand Insights'],['Media Performance Insights'],['Media Effectiveness'],['Lightbox Creative']].map(p=>p[0]);
+ function sentence(t){
+  if(!t||t.length>90||!/[a-z]/.test(t))return t;
+  const guard=[];let x=t;PHRASES.forEach((p,i)=>{x=x.split(p).join('\u0001'+i+'\u0002')});
+  let first=true;
+  x=x.replace(/[A-Za-z][A-Za-z0-9.'’-]*/g,w=>{if(first){first=false;return w.split('-').map((seg,i)=>i&&/^[A-Z][a-z0-9.'’]*$/.test(seg)&&!KEEP.has(seg)?seg.toLowerCase():seg).join('-')}
+   if(KEEP.has(w)||/[A-Z].*[A-Z]/.test(w)||/^[a-z]+[A-Z]/.test(w))return w;return w.split('-').map(seg=>/^[A-Z][a-z0-9.'’]*$/.test(seg)&&!KEEP.has(seg)?seg.toLowerCase():seg).join('-')});
+  x=x.replace(/\u0001(\d+)\u0002/g,(_,i)=>PHRASES[+i]);
+  return x;
+ }
+ function caseify(root){
+  root.querySelectorAll('#main h1,#main h2,#main .workspace-tabs button,#main th,#nav button span,#nav .measurement-subnav button,#main .rb-tabs button,#main .tabs button,#main .insight-switch button,#main .tabletitle h2').forEach(el=>{
+   el.childNodes.forEach(n=>{if(n.nodeType===3){const v=sentence(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}});
+  });
+ }
+ function units(root){
+  root.querySelectorAll('#main .big,#main .metric .value,#main .hx-tab strong,#main .pf-kpi strong,#main .campaign-metric-value,#main .home-stats strong').forEach(el=>{
+   if(el.dataset.wcu||el.children.length)return;const t=el.textContent.trim();const m=t.match(/^(\$?)([\d.,]+)([%xKMB]?)$/);if(!m||(!m[1]&&!m[3]))return;
+   el.innerHTML=(m[1]?'<span class="wc-unit">$</span>':'')+m[2]+(m[3]?'<span class="wc-unit">'+m[3]+'</span>':'');el.dataset.wcu='1';
+  });
+ }
+ const pass=()=>{try{caseify(document);units(document)}catch(e){}};
+ const r=render;render=function(){r();pass()};
+ new MutationObserver(()=>{clearTimeout(pass.t);pass.t=setTimeout(pass,30)}).observe(document.getElementById('main'),{childList:true,subtree:true});
  render();
 })();
 </script>
