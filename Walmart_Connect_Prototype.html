@@ -2822,4 +2822,29 @@ body.demo-mode .conceptbar{justify-content:flex-start}
  render();
 })();
 </script>
+<script>
+/* ===== Add/create actions always lead with "+" (e.g. "+ Create campaign", "+ Add to a campaign") ===== */
+(function(){
+ const RX=/^(create|add|new)(?![-\w])/i;
+ function plusify(root){
+  if(!root)return;
+  root.querySelectorAll('button,a,[role="menuitem"]').forEach(el=>{
+   if(el.closest('nav.primary-nav,.measurement-subnav,[role="tablist"],.rb-field,option,select')||el.getAttribute('role')==='tab'||el.dataset.plus)return;
+   const label=(el.textContent||'').replace(/\s+/g,' ').trim();
+   if(!RX.test(label)){return}
+   if(el.querySelector('svg')&&!el.closest('.hx-menu'))return; /* already has an icon */
+   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,first=null,last=null;
+   while(n=w.nextNode()){if(n.nodeValue.trim()){if(!first)first=n;last=n}}
+   if(!first)return;
+   first.nodeValue=first.nodeValue.replace(/^\s*/,'+ ');
+   last.nodeValue=last.nodeValue.replace(/\s*[→›+]\s*$/,'');
+   el.dataset.plus='1';
+  });
+ }
+ const run=()=>{plusify(document.getElementById('main'));plusify(document.getElementById('overlay'));plusify(document.getElementById('martyroot'))};
+ const r=render;render=function(){r();run()};
+ new MutationObserver(()=>{clearTimeout(run.t);run.t=setTimeout(run,25)}).observe(document.body,{childList:true,subtree:true});
+ render();
+})();
+</script>
 </body></html>
