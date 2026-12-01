@@ -1,0 +1,10 @@
+.campaigns-filters{display:flex;flex-wrap:wrap;gap:var(--ld-primitive-scale-space-200);align-items:flex-end;margin:var(--ld-primitive-scale-space-300) 0}
+.campaigns-table-wrap{overflow-x:auto}
+.campaigns-table{width:100%;border-collapse:collapse}
+.campaigns-table caption{text-align:left;font-weight:600;padding-bottom:var(--ld-primitive-scale-space-200)}
+.campaigns-table th{text-align:left;padding:var(--ld-primitive-scale-space-150) var(--ld-primitive-scale-space-200);border-bottom:1px solid var(--ld-semantic-color-border-subtle);white-space:nowrap}
+.campaigns-name-row{display:flex;align-items:center;gap:var(--ld-primitive-scale-space-100)}
+.campaigns-name{display:block;margin-bottom:var(--ld-primitive-scale-space-100)}
+.recommendations-popover{display:flex;flex-direction:column;gap:var(--ld-primitive-scale-space-150);padding:var(--ld-primitive-scale-space-200)}
+.recommendations-popover-row{display:flex;align-items:center;justify-content:space-between;gap:var(--ld-primitive-scale-space-200)}
+.bidding-recommendation{display:flex;align-items:center;justify-content:space-between;gap:var(--ld-primitive-scale-space-200);padding:var(--ld-primitive-scale-space-200);background:var(--ld-semantic-color-fill-info-subtle);border-radius:var(--ld-primitive-scale-borderRadius-100)}

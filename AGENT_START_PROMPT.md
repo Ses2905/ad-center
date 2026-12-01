@@ -1,0 +1,46 @@
+# Paste this into the internal AI tool
+
+You are continuing an existing Walmart Connect Advertiser Experience concept. Import and preserve the supplied prototype before proposing changes. The goal is a cohesive, intuitive commerce media platform organized around advertiser tasks, with shared inputs and context across media. This is a working internal concept for stakeholder discussion, not a claim of production readiness.
+
+## Your source of truth
+
+- Start with `START_HERE.md` and `docs/PRODUCT_DESIGN_HANDOFF.md`.
+- Run `Walmart_Connect_Prototype.html`, or serve `prototype/dist/index.html`. The single-file export includes CSS, scripts, the logo, and fonts.
+- The source order is inline definitions in `index.html`, then `assets/connected-experience.js`, then `assets/media-navigation.js`, then the final state initialization/render.
+- `Walmart_Connect_Visual_Handoff.pdf` and `visuals/` are UI reference reconstructions. They explain the design and journeys. They are not browser screenshots; use the actual HTML when visual fidelity matters.
+- `SOURCE_SNAPSHOT.json` records the exported version. Preserve a baseline copy before making changes.
+
+## Preserve these decisions
+
+1. Use one task-based primary nav, in this order: Home, Campaigns, Media Planning, Item Sets, Audience, Measurement + Reporting, Creative Assets. Keep Help + Learning separated at the bottom.
+2. Keep the primary nav flat. Measurement + Reporting expands only when selected. Its children are Performance Overview, My Reports, Insights Explorer, Measurement Studies, Experimentation, Data + Tools.
+3. In Insights Explorer use exactly these internal tabs: Media Performance Insights and Brand Insights. Do not repeat Insights Explorer as an internal tab label.
+4. Make media a persistent view/filter, not a different application or navigation hierarchy. Support All Media, a single media family, and combinations. Keep date range and media scope when moving between campaigns and measurement. Media families in this concept: Sponsored Search, Onsite Display, Offsite Media, Store Ads. Offsite display, video, and CTV belong within the offsite family; a DSP is a buying path/context.
+5. Do not assume all metrics are additive or comparable. Attributed sales and ROAS require supported single-media coverage. Deduplicated reach and incrementality require separate foundations. Unavailable is not zero. Retail business growth is distinct from advertising attribution.
+6. Keep item sets, audiences, brand assets, images, videos, assembled ads, media plans, and reports reusable. Choosing an object is different from confirming that it is eligible for a particular campaign.
+7. Keep My Reports as one library. Scheduled, on-demand, custom building, generation progress, failure/retry, and downloads belong in that workflow. A saved report retains its own media scope even if the current platform view changes.
+8. Keep Notifications near Activity in the top bar. The circular blue/cyan/purple Marty launcher is icon-only. Change Log and notification preferences are under profile/settings. Read state and issue resolution are separate.
+9. Use the supplied Everyday Sans and Walmart Connect assets. Match Ad Center's white shell, blue actions, pale-blue selection states, table density, form controls, and performance-summary panels. Use '+' in UI titles and navigation. Avoid introducing a new brand style.
+10. Preserve a non-catalog advertiser example: no Walmart item-set requirement or implied Walmart product-sales attribution. Account/placement eligibility must remain explicit.
+
+## Preserve the three end-to-end examples
+
+A. Brand growth opportunity -> linked media plan -> reusable item set/audience/creative -> campaign setup -> reviewed inactive draft in All Campaigns.
+B. Performance change -> campaign/ad-group/item/keyword investigation -> before/after review -> local change -> Change Log -> supported undo.
+C. Notification -> blocked creative or failed report -> fix/resubmit or retry -> truthful In review/Processing state -> explicit simulated report completion -> readiness notification.
+
+These flows are local and illustrative. Do not imply that a creative was approved, an audience was built, a report was generated from live data, or ads were launched.
+
+## What to do first
+
+1. Confirm the files imported and the prototype runs. Show Home, All Campaigns, and Insights Explorer without changing the design.
+2. Capture actual browser screenshots in the approved internal environment. Check desktop layout, overflow, font loading, responsive navigation, keyboard focus, dialogs, and notification/Marty panels. The previous environment could not perform browser visual QA.
+3. Run or port the supplied interaction checks. Summarize any import differences rather than silently simplifying behaviors.
+4. Identify the actual internal design-system components and approved Marty asset. Map the mockup to those components; the current Marty orb is a CSS approximation of the supplied screenshot.
+5. Separate stakeholder validation from production implementation. Preserve unresolved decisions from the handoff; do not invent owners, dates, backend availability, metric definitions, eligibility rules, or research results.
+
+## Implementation expectations
+
+The code is a buildless HTML/JavaScript concept with layered function overrides, synthetic records, and localStorage persistence. Treat it as a behavior and design reference. For a maintained application, refactor into components and explicit state modules while preserving the approved flows and tests. Use approved internal authentication, account permissions, shared persistence, APIs, measurement definitions, accessibility standards, and release controls when production scope is agreed.
+
+Do not re-create the channel-specific hallways from the old screenshots. They were capability baselines, not mandatory designs. Explain any change that would alter the agreed navigation, shared media behavior, or a core journey before implementing it.
