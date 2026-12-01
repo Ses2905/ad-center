@@ -58,3 +58,16 @@ Main navigation (12 sections): Home, Campaigns, Performance, Planning & Insights
 - **Recommendations** (`RECS`): every change goes through Review recommendation, then Confirm change (campaign or ad group, setting, current, new), then Apply change, then a Change history entry. Campaign and ad group settings (`dailyBudget`, `bid`, `adGroupBid`, `bidFactors` on the campaign record) are the source of truth; never keep a second copy. Only show bid factors and actions the campaign type supports (Sponsored Products in this concept). No one-click apply.
 - **Concepts:** label future or unverified capabilities "Concept". Do not add another retailer's metrics, partner connections, prices, or turnaround times without an approved Walmart definition.
 - **Demo mode:** `?demo=1` (or Shift+D) hides reviewer chrome and leaves one "Concept · sample data" label.
+
+## v4 rules: Daily feed Home, prototype controls, nav options
+
+Read this before editing. The HTML file is the single source of truth. Pull `main` before every edit.
+
+- **Home is the Daily feed** (`pgHome`, in the block between `MR-ELEVATION:START` and `END`). Every figure comes from `campaignRecords` and the recommendations list. Do not hard-code numbers. Prior-period series are labeled "(example)".
+- **Prototype controls** (`Prototype controls` button, or keys): User type `U`, Scenario `S`, Nav option `N`, Shop Builder & Store ads nav `B`, Sub-items `E`, Page view `P`, Report scope `R`, Hide `H`. Sign-in and Session are buttons. State lives in `MR.ui`, saved to localStorage `mr-ui-v4`, and URL params override it (`?user=non&scenario=new&nav=3`). Add a control by adding an entry to the `CTRL` array and handling it in `uiSet`.
+- **User types**: Internal Walmart sees every item plus Shop Builder and Store ads (concept pages). Brand owner sees Products and item data. Non brand owner has no Products section or item pages.
+- **Scenarios**: New shows Get started and no results. Inactive-lapsed shows paused campaigns and last results (`factor()` override). Active returning shows the live feed. All metric pages read the same scenario through `allRows()`.
+- **Nav options**: 1 labeled rail with sub-items under the active section, 2 icon rail with a secondary panel (default), 3 labeled rail grouped Manage / Plan & optimize / Assets / Measure & automate / Account.
+- **Header**: `shapeHeader()` is idempotent. All products is the left launcher, Language and Feedback live in the Help menu.
+- **Typography and charts**: Everyday Sans only. Chart line `#0053e2` needs the `hx-keep` class or the brand theme recolors it. Use `div`, not `header` or `aside`, inside cards (global CSS positions those tags).
+- **Regression**: run the suites with Playwright against the file. The old suite expects the labeled nav, so open it with `?nav=1`.

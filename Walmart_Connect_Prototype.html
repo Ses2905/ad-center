@@ -2933,6 +2933,129 @@ body.demo-mode .mr-sample{display:none !important}
 
 .mr-home-recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mr-rec-mini{border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff}.mr-rec-mini h3{margin:0;font-size:14px;line-height:1.35}.mr-rec-mini p b{font-weight:600;color:#637083;margin-right:4px}
 @media (max-width:1100px){.mr-home-recs{grid-template-columns:1fr}}
+
+/* ===== v4: nav options, controls panel, Daily feed, header ===== */
+body{--rail:248px}body.nav-2{--rail:64px}
+.nav-divider{height:1px;background:var(--line);margin:8px 10px}body.nav-1 .nav-divider,body.nav-3 .nav-divider{display:none}
+.nav-group-label{font-size:11.5px;font-weight:600;color:#5b6879;padding:14px 14px 4px}
+.nav-subhead{font-size:11.5px;font-weight:600;color:#5b6879;padding:10px 12px 2px}
+.nav-concept{font-style:normal;font-size:10px;margin-left:6px;color:#866000;background:#fff4d8;border-radius:3px;padding:1px 5px;font-weight:600}
+body.nav-2 #nav{width:64px !important}
+body.nav-2 #nav .primary-nav,body.nav-2 #nav .support-nav{padding-left:8px !important;padding-right:8px !important}
+body.nav-2 #nav .navbtn{justify-content:center !important;width:48px !important;height:44px !important;padding:0 !important;margin:2px auto 6px !important;border-radius:10px !important}
+body.nav-2 #nav .navbtn span{display:none !important}
+body.nav-2 #nav .navbtn svg{margin:0 !important}
+body.nav-2 #nav .nav-collapse{margin-top:14px !important}
+body.nav-2 main{margin-left:64px !important}
+body.nav-2.l2 main{margin-left:288px !important}
+#nav2{display:none}
+body.nav-2.l2 #nav2{display:block;position:fixed;left:64px;top:118px;bottom:0;width:224px;background:#fff;border-right:1px solid var(--line);padding:22px 14px;overflow:auto;z-index:4}
+#nav2 .l2-group+.l2-group{margin-top:20px}#nav2 .l2-group h2{font:700 15px/1.2 "Everyday Sans UI",Arial,sans-serif;margin:0 0 8px 12px;color:var(--ink)}
+#nav2 button{display:flex;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:13px "Everyday Sans UI",Arial,sans-serif;color:var(--ink);cursor:pointer}
+#nav2 button:hover{background:#f1f5fb}#nav2 button.selected{background:var(--pale);color:var(--blue);font-weight:600}
+body:not(.nav-2) #nav2{display:none !important}
+@media (max-width:900px){body.nav-2 main,body.nav-2.l2 main{margin-left:0 !important}body.nav-2.l2 #nav2{display:none}}
+
+/* controls panel */
+#proto-panel{position:fixed;left:calc(var(--rail) + 16px);right:16px;bottom:16px;z-index:9500;background:#fff;border:1px solid #cfd6e2;border-radius:14px;box-shadow:0 14px 40px rgba(0,30,96,.2);padding:18px 22px;max-height:62vh;overflow:auto;font-family:"Everyday Sans UI",Arial,sans-serif}
+#proto-panel[hidden]{display:none}
+.pp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;align-items:start}
+.pp-label{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.pp-label kbd,.pp-hide kbd{border:1px solid #c5ccd6;border-radius:5px;padding:0 6px;font:600 11px/18px "Everyday Sans UI",Arial,sans-serif;background:#fff;color:#33405a}
+.pp-seg{display:flex;border:1px solid #b9c3cf;border-radius:8px;overflow:hidden;background:#fff}
+.pp-seg button{flex:1;border:0;border-right:1px solid #e1e5e9;background:#fff;padding:8px 10px;font:12px "Everyday Sans UI",Arial,sans-serif;color:#33405a;cursor:pointer;white-space:nowrap}
+.pp-seg button:last-child{border-right:0}.pp-seg button.on{background:var(--blue);color:#fff;font-weight:600}
+.pp-seg button:focus-visible,.pp-action:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pp-cell p{margin:8px 0 0;font-size:11px;line-height:1.45;color:#5b6879}
+.pp-action{border:1px solid #b9c3cf;background:#fff;border-radius:8px;padding:8px 14px;font:12px "Everyday Sans UI",Arial,sans-serif;color:#33405a;cursor:pointer;width:100%;text-align:left}
+.pp-hide{align-self:end}.pp-hide .pp-action{width:auto;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+@media (max-width:1180px){.pp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.pp-grid{grid-template-columns:1fr}#proto-panel{left:12px}}
+body.demo-mode #proto-panel{display:none !important}
+
+/* header (Ad Center design) */
+.hdr-v2 .headright{gap:2px;align-items:center}
+.hdr-v2 .hx-trigger,.hdr-v2 .hdr-gear{border:0;background:none;padding:8px;border-radius:999px;color:var(--ink);display:inline-flex;align-items:center;cursor:pointer}
+.hdr-v2 .hx-trigger:hover,.hdr-v2 .hdr-gear:hover{background:#eef3fb}
+.hdr-v2 .hdr-launch{margin-right:12px}
+.hdr-v2 .hdr-user{border:1px solid #cfd6e2;padding:7px 10px;gap:6px;background:#fff}
+.hdr-v2 .hdr-caret{display:inline-flex}.hdr-v2 .hdr-caret svg{width:12px;height:12px}
+.hdr-v2 .hdr-acct{border:1px solid #cfd6e2;border-radius:999px;padding:7px 14px;font:600 12px "Everyday Sans UI",Arial,sans-serif;background:#fff;color:var(--ink);margin:0 8px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.hdr-v2 .acct-plus{font-style:normal;background:var(--pale);color:var(--blue);border-radius:999px;padding:0 7px;font-size:11px;line-height:18px}
+.hdr-v2 .hdr-more .hx-label{padding-top:8px}
+
+/* Daily feed */
+.mr-feed{max-width:700px;margin:0 auto;padding:6px 0 40px;font-family:"Everyday Sans UI",Arial,sans-serif}
+.feed-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.feed-title{font:700 24px/1.2 "Everyday Sans UI",Arial,sans-serif !important;letter-spacing:-.2px;margin:0 0 6px !important;color:var(--ink)}
+.feed-updated{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;color:#5b6879;flex-wrap:wrap}
+.feed-updated svg{width:15px;height:15px}
+.feed-cta{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--blue) !important;color:#fff !important;border-radius:999px;padding:9px 16px;font:600 13px "Everyday Sans UI",Arial,sans-serif;cursor:pointer}
+.feed-cta svg{width:12px;height:12px}.feed-cta:hover{filter:brightness(1.08)}
+.feed-menu{position:relative}.feed-pop{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,30,96,.16);padding:6px;z-index:20}
+.feed-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;font:13px "Everyday Sans UI",Arial,sans-serif;color:var(--ink);cursor:pointer}.feed-pop button:hover{background:#f1f5fb}
+.feed-lead{display:flex;gap:12px;align-items:flex-start;margin:0 0 20px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.feed-lead>svg{flex:none;width:20px;height:20px;margin-top:3px;color:#6b4fe0}.feed-lead .g{color:#2a8703}
+.feed-chart-wrap{margin:0 0 14px}
+.feed-legend{display:flex;align-items:center;gap:20px;font-size:12.5px;color:#33405a;margin-bottom:6px;flex-wrap:wrap}
+.feed-legend i{display:inline-block;vertical-align:middle;margin-right:8px;width:26px;height:0}.feed-legend .lg-this{border-top:2.4px solid var(--blue)}.feed-legend .lg-prev{border-top:3px dotted var(--ink)}
+.feed-range{margin-left:auto}.feed-range select{height:34px !important;border-radius:999px !important;font-size:12px !important;font-weight:600;padding:0 32px 0 14px !important}
+.feed-chart{display:block;max-width:100%;height:auto;overflow:visible}
+.feed-empty{padding:40px 0;text-align:center}
+.feed-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid #e3e7ee;border-radius:10px;box-shadow:0 1px 2px rgba(0,30,96,.05);margin:0 0 22px;overflow:hidden}
+.feed-kpi{border:0;border-right:1px solid #eef1f5;background:#fff;text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;position:relative;font-family:inherit;min-width:0}
+.feed-kpi:last-child{border-right:0}.feed-kpi span{font-size:12px;color:#33405a}.feed-kpi strong{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.4px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.feed-kpi em{font-style:normal;font-size:12px;font-weight:600;color:#2a8703;letter-spacing:0}
+.feed-kpi.on{background:#f5f9ff}.feed-kpi.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue)}
+.feed-kpi:hover{background:#f5f9ff}.feed-kpi:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.feed-card{background:#fff;border:1px solid #e3e7ee;border-radius:10px;box-shadow:0 1px 2px rgba(0,30,96,.05);padding:18px 20px 20px;margin:0 0 16px}
+.feed-card-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.feed-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--ink)}
+.feed-card-t{flex:1;min-width:0}.feed-card-t p{margin:0 0 3px;font-size:12px;color:#5b6879}.feed-card-t h3{margin:0;font:700 15px/1.35 "Everyday Sans UI",Arial,sans-serif;color:var(--ink)}
+.feed-pill{flex:none;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font:600 12px "Everyday Sans UI",Arial,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.feed-pill:hover{background:#f1f5fb}.feed-pill svg{width:12px;height:12px}
+.feed-link{border:0;background:none;padding:0;color:var(--ink);font:600 14px "Everyday Sans UI",Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.feed-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 96px;gap:12px}
+.feed-prod{display:flex;gap:12px;align-items:center;border:1px solid #e3e7ee;border-radius:8px;padding:12px;min-width:0}
+.feed-art{flex:none;width:64px;height:64px;border-radius:8px;background:#eef2f8;display:grid;place-items:center;padding:6px}.feed-art svg{width:100%;height:100%}
+.feed-prod strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.feed-prod small{display:block;margin-top:4px;font-size:11px;color:#5b6879}.feed-prod .stock{display:inline-block;margin-top:6px;font-style:normal;font-size:10.5px;color:#8a4b00;background:#fff1d6;border-radius:4px;padding:2px 6px;font-weight:600}
+.feed-more-tile{border:1px solid #e3e7ee;border-radius:8px;display:grid;place-content:center;text-align:center;color:#5b6879;font-size:12px}.feed-more-tile b{font-size:22px;color:var(--blue);font-weight:700}
+.feed-inset{border:1px solid #e3e7ee;border-radius:8px;padding:18px 20px}
+.feed-inset-h p{margin:5px 0 0;font-size:12.5px;color:#5b6879}
+.feed-meter{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-size:13px;color:#33405a}.feed-meter strong{font-size:20px;font-weight:700;color:var(--ink)}
+.feed-bar{position:relative;height:8px;background:#ece8e2;border-radius:4px}.feed-bar i{position:absolute;left:0;top:0;bottom:0;background:#9a4a00;border-radius:4px}.feed-bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.feed-bar.sm{height:7px;background:#e8ecf3;flex:1}.feed-bar.sm i{background:var(--blue)}
+.feed-flag{display:table;margin:12px 0 0 auto;border:1px solid #b3261e;color:#b3261e;border-radius:4px;padding:4px 10px;font-size:12px}
+.feed-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid #eef1f5}.feed-facts span{display:block;font-size:12px;color:#5b6879;margin-bottom:3px}.feed-facts strong{font-size:14.5px;color:var(--ink)}
+.feed-table{width:100%;border-collapse:collapse;font-size:12.5px}.feed-table th{background:#f6f8fb;color:#33405a;font-size:12px;font-weight:700;padding:10px 12px;text-align:left;border-top:1px solid #eef1f5;border-bottom:1px solid #eef1f5;white-space:nowrap}
+.feed-table td{padding:12px;border-bottom:1px solid #eef1f5;white-space:nowrap;vertical-align:middle}.feed-table tr:last-child td{border-bottom:0}.feed-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.feed-rank{display:inline-block;width:22px;color:#5b6879;font-size:12px}.feed-table .tag{margin-left:10px}
+.feed-share{display:flex;align-items:center;gap:10px;min-width:140px}.feed-share span{font-size:12px;color:#33405a;min-width:30px}
+.feed-note{margin:12px 0 0;font-size:11.5px;color:#5b6879;line-height:1.5}
+.feed-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feed-item{border:1px solid #e3e7ee;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.feed-art.lg{width:100%;height:120px;margin-bottom:6px;padding:10px}.feed-item strong{font-size:13.5px;color:var(--ink)}.feed-item p{margin:0;font-size:12px;color:#5b6879;line-height:1.5}
+.feed-item .est{align-self:flex-start;font-style:normal;font-size:11px;color:#1d6b0a;background:#e7f4e3;border-radius:4px;padding:3px 8px;margin-top:auto;font-weight:600}
+.feed-more-h{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.feed-more-h h3{margin:0;font:700 16px "Everyday Sans UI",Arial,sans-serif;color:var(--ink)}
+.feed-more-list{display:grid;gap:10px;margin-bottom:8px}.feed-more-row{display:flex;gap:12px;align-items:center;border:1px solid #e3e7ee;border-radius:10px;padding:12px 16px;background:#fff}.feed-more-row>div{flex:1;min-width:0}.feed-more-row strong{display:block;font-size:13.5px;color:var(--ink)}.feed-more-row p{margin:3px 0 0;font-size:12px;color:#5b6879}
+.feed-end{text-align:center;padding:46px 20px 18px}.feed-end h3{margin:12px 0 6px;font:700 16px "Everyday Sans UI",Arial,sans-serif;color:var(--ink)}.feed-end p{margin:0;font-size:13.5px;color:#5b6879}
+.feed-steps{display:grid;gap:0}.feed-step{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #eef1f5}.feed-step:first-child{border-top:0;padding-top:0}.feed-step>div{flex:1}.feed-step strong{display:block;font-size:13.5px;color:var(--ink)}.feed-step p{margin:3px 0 0;font-size:12.5px;color:#5b6879}.feed-step .feed-rank{width:26px;height:26px;border-radius:50%;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-weight:700}
+@media (max-width:820px){.feed-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-prods{grid-template-columns:1fr}.feed-more-tile{min-height:60px}.feed-items{grid-template-columns:1fr}.feed-facts{grid-template-columns:1fr}.feed-card-h{flex-wrap:wrap}}
+
+/* report scope line + separate campaign tables */
+.mr-scopeline{background:#eef5ff;border:1px solid #dae7fb;border-radius:6px;padding:9px 14px;font-size:12px;color:#1f3a66;margin:0 0 10px}.mr-scopeline b{margin-right:6px}
+.mr-sep{display:grid;gap:18px;margin-bottom:18px}
+
+/* v4 fixes */
+.feed-kpi strong{flex-direction:column;align-items:flex-start;gap:3px;font-size:20px}.feed-kpi em{font-size:12px}
+.feed-table td,.feed-table th{padding-left:10px;padding-right:10px}.feed-share{min-width:0}.feed-table td:first-child{white-space:normal}.feed-table .tag{margin-left:8px}
+.feed-prod strong{-webkit-line-clamp:3}
+.feed-table .mr-state{font-size:11px}
+.hdr-v2 [hidden]{display:none !important}
+#proto-panel{width:auto !important;height:auto !important;top:auto !important;right:16px !important;border-right:1px solid #cfd6e2 !important}
+.pp-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr)}
+.pp-seg button{white-space:normal;line-height:1.25;text-align:center;padding:8px 8px}
 </style>
 <script id="mr-elevation">
 /* ===== Measurement + Reporting elevation (v2) =====
@@ -3003,15 +3126,15 @@ const money=v=>'$'+Math.round(v).toLocaleString('en-US');
 const whole=v=>Math.round(v).toLocaleString('en-US');
 const comp=v=>typeof compactNumber==='function'?compactNumber(v):whole(v);
 const fmtVal={spend:money,sales:money,total:money,cpc:v=>'$'+v.toFixed(2),roas:v=>v.toFixed(2)+'x',ctr:v=>(v*100).toFixed(2)+'%',impressions:comp,clicks:whole,orders:whole,units:whole};
-const factor=()=>MR.factor[state.period]||1;
+const factor=()=>{const f=MR.factor[state.period]||1;return MR.ui&&MR.ui.scenario==='lapsed'?(state.period==='Last 90 days'?.9:0):f};
 const ATTR_CH=['Sponsored Products','Onsite Display'];
 const stateChip=(st)=>`<span class="mr-state s-${st}" title="${esc(STATES[st][1])}">${STATES[st][0]}</span>`;
 
 /* ---------- rows + metric engine ---------- */
-function allRows(){const cur=mediaView.channels;mediaView.channels=[];try{return mediaPerformanceRows()}finally{mediaView.channels=cur}}
+function allRows(){const cur=mediaView.channels;mediaView.channels=[];let rows;try{rows=mediaPerformanceRows()}finally{mediaView.channels=cur}return scenarioRows(rows)}
 function scoped(rows){return rows.filter(r=>mediaMatches(r.channel)).filter(r=>MR.scope==='all'||(MR.scope==='active'?r.status==='Active':r.status!=='Active'))}
 function calc(r,f){
-  const h=hash(r.id),idle=!(r.spend>0||r.impressions>0);
+  const h=hash(r.id),idle=!(r.spend>0||r.impressions>0)||f===0;
   const attrOK=ATTR_CH.includes(r.channel)&&r.sales!==null,clickOK=r.channel!=='In-Store'&&r.clicks!==null;
   const ok=v=>({v,st:'ok'}),none=()=>({v:null,st:'none'}),na=()=>({v:null,st:'na'});
   const o={};
@@ -3142,7 +3265,7 @@ function controlBar(extra,opts){opts=opts||{};
    ${opts.noCompare?'':`<label>Compare<select aria-label="Compare" data-onchange="mrSet('compare',this.value)"><option value="none" ${MR.compare==='none'?'selected':''}>No comparison</option><option value="prev" ${MR.compare==='prev'?'selected':''}>Previous period</option></select></label>`}
    ${opts.noAttr?'':`<label>Attribution<select aria-label="Attribution" data-onchange="mrSet('attribution',this.value)">${['14-day click','30-day click'].map(a=>`<option ${state.attribution===a?'selected':''}>${a}</option>`).join('')}</select></label>`}
    ${extra||''}
-  </div>${detailsHtml()}`;
+  </div>${typeof scopeLineHtml==='function'?scopeLineHtml():''}${detailsHtml()}`;
 }
 function detailsHtml(){
   const p=state.period,rows=scoped(allRows()),A=aggregate(rows,1);
@@ -3154,7 +3277,7 @@ function detailsHtml(){
    <div><span>Data through</span><strong>${MR.asOf.through}</strong></div>
    <div><span>Last refreshed</span><strong>${MR.asOf.refreshed}</strong></div>
    <div><span>Attribution method and window</span><strong>${esc(state.attribution)}, applied per channel</strong></div>
-   <div><span>Account scope</span><strong>${esc(acct)} · 1 account included</strong></div>
+   <div><span>Account scope</span><strong>${typeof accountScopeText==='function'?accountScopeText(acct):esc(acct)+' · 1 account included'}</strong></div>
    <div><span>Channel coverage</span><strong>Ad-attributed results: ${esc(attrList)}.${noAttr?' '+esc(noAttr)+': delivery only.':''}</strong></div>
   </div>
   <p class="mr-legend-h">How missing values are shown</p>
@@ -3373,44 +3496,6 @@ function pgSaved(){
 Object.assign(icons,{automation:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'});
 sections.mr=['opt','prelaunch','bids','pacing','drafts','std','saved','exp-active','exp-results','bulk','jobs'];
 
-/* ---------- navigation registry ---------- */
-const NAV=[
- {label:'Home',icon:'home',home:true},
- {label:'Campaigns',icon:'campaigns',subs:[['All campaigns','campaigns','All Campaigns'],['Create campaign','planning','Campaign Setup'],['Drafts','mr','drafts']]},
- {label:'Performance',icon:'measurement',subs:[['Overview','measurement','Performance Overview'],['Campaign performance','measurement','Insights Explorer']]},
- {label:'Planning & Insights',icon:'insights',subs:[['Media planning','planning','Budget + Media Mix'],['Forecasts','planning','Forecasts + Scenarios'],['Business insights','measurement','Brand Insights'],['Saved plans','planning','My Media Plans']]},
- {label:'Optimization',icon:'bolt',subs:[['Opportunity center','mr','opt'],['Pre-launch checks','mr','prelaunch'],['Bids & bid factors','mr','bids'],['Delivery & pacing','mr','pacing'],['Change history','settings','Change Log']]},
- {label:'Audience',icon:'audiences',subs:[['Audience library','audiences','Audience Library'],['Audience insights','planning','Audience Explorer']]},
- {label:'Products',icon:'items',subs:[['Product sets','items','Saved Item Sets'],['Product catalog','items','Product Catalog'],['Item performance & health','campaigns','Items + Diagnostics']]},
- {label:'Creative Studio',icon:'creative',subs:[['Asset library','creative','Creative Assets']]},
- {label:'Experiments',icon:'experiments',subs:[['Overview','measurement','Experimentation'],['Active tests','mr','exp-active'],['Results','mr','exp-results']]},
- {label:'Reports & Measurement',icon:'report',subs:[['Performance reports','mr','std'],['Custom reports','measurement','My Reports'],['Saved & scheduled','mr','saved'],['Measurement studies','measurement','Measurement Studies']]},
- {label:'Automation & Bulk',icon:'automation',subs:[['Automated rules','campaigns','Automation'],['Bulk actions','mr','bulk'],['Scheduled jobs','mr','jobs']]},
- {label:'Tools',icon:'planning',subs:[['Account settings','settings','Notification Preferences']]}
-];
-/* pages that exist but have no nav entry of their own sit under the closest destination */
-const ALIAS={
- 'campaigns/Campaign Groups':'campaigns/All Campaigns','campaigns/Ad Groups':'campaigns/All Campaigns','campaigns/Keywords + Targeting':'campaigns/All Campaigns',
- 'planning/Keyword Planner':'planning/Budget + Media Mix','planning/Inventory + Calendar':'planning/Budget + Media Mix',
- 'items/Objective-Based Picks':'items/Saved Item Sets',
- 'measurement/Media Effectiveness':'measurement/Measurement Studies','measurement/Data + Tools':'measurement/Measurement Studies'
-};
-function navLoc(){
-  if(state.section==='home')return [0,-1];
-  const k=ALIAS[state.section+'/'+state.page]||state.section+'/'+state.page;
-  for(let gi=0;gi<NAV.length;gi++){const g=NAV[gi];if(!g.subs)continue;for(let si=0;si<g.subs.length;si++){const s=g.subs[si];if(s[1]+'/'+s[2]===k)return [gi,si]}}
-  return [-1,-1];
-}
-renderNav=function(){
-  const [ag,as]=navLoc();
-  const b=(g,gi)=>{
-    const on=gi===ag,t=g.home?['home','Home']:[g.subs[0][1],g.subs[0][2]];
-    return `<button class="navbtn ${on?'active':''}" ${on?'aria-current="page"':''} data-onclick="go('${t[0]}','${t[1]}')">${ic(g.icon)}<span>${g.label}</span></button>`
-     +(on&&g.subs&&g.subs.length>1?`<nav class="measurement-subnav" aria-label="${esc(g.label)}">${g.subs.map(([l,sc,pg],si)=>`<button class="${si===as?'selected':''}" ${si===as?'aria-current="page"':''} data-onclick="go('${sc}','${pg}')">${l}</button>`).join('')}</nav>`:'');
-  };
-  document.getElementById('nav').innerHTML='<nav class="primary-nav" aria-label="Primary navigation">'+NAV.map(b).join('')+'</nav><nav class="support-nav" aria-label="Help and learning">'+navButton('Help + Learning','learning','learning')+'</nav>';
-};
-
 /* ---------- shared settings: one source of truth on the campaign record ---------- */
 const BUDGET0={'cmp-101':2800,'cmp-102':1300,'cmp-103':2000,'cmp-104':900,'cmp-105':1700,'cmp-106':600,'cmp-107':1500,'cmp-108':1200};
 const BID0={'cmp-101':{bid:1.40,ag:1.40,f:{search:20,browse:0,item:10}},'cmp-102':{bid:1.40,ag:1.40,f:{search:15,browse:0,item:0}},'cmp-107':{bid:1.35,ag:1.35,f:{search:10,browse:0,item:0}}};
@@ -3460,7 +3545,7 @@ const RECS=[
 const recCur=(r,c)=>r.cur?r.cur(c):r.fmt(c[r.key]);
 const recSug=r=>r.sugText||r.fmt(r.sug);
 const recApplyable=r=>!!r.key;
-const recsFor=id=>RECS.filter(r=>r.cid===id);
+const recsFor=id=>RECS.filter(r=>r.cid===id&&recVisible(r));
 function flashHtml(){const f=MR.flash;return f?`<div class="mr-flash" role="status"><strong>✓ ${esc(f)}</strong> <button class="linkbutton" data-onclick="go('settings','Change Log')">View in Change history →</button></div>`:''}
 function recCard(r){
   const c=cmp(r.cid);if(!c)return '';const st=MR.recState[r.id];
@@ -3508,7 +3593,7 @@ window.mrDoApply=function(){
 
 /* ---------- Optimization: Opportunity center ---------- */
 function pgOpp(){
-  const list=RECS.filter(r=>cmp(r.cid)),n=k=>list.filter(r=>k==='review'?!MR.recState[r.id]:MR.recState[r.id]===k).length;
+  const list=RECS.filter(recVisible),n=k=>list.filter(r=>k==='review'?!MR.recState[r.id]:MR.recState[r.id]===k).length;
   const shown=list.filter(r=>MR.recFilter==='all'||(MR.recFilter==='review'?!MR.recState[r.id]:MR.recState[r.id]===MR.recFilter));
   const chip=(k,l,c)=>`<button class="mr-chip ${MR.recFilter===k?'sel':''}" data-onclick="mrSet('recFilter','${k}')">${l} <span class="mr-count">${c}</span></button>`;
   return title('Optimization','Review campaign opportunities, check setup before launch, and manage bids and budgets.',sampleTag)+flashHtml()
@@ -3666,27 +3751,6 @@ window.mrWizardRec=function(){
 };
 if(typeof ssStepReview==='function'){const ssrPrev=ssStepReview;ssStepReview=function(){return ssrPrev()+wizardPanel()}}
 
-/* ---------- Home: performance snapshot and recommendations driven by the shared dataset ---------- */
-function homePerfHtml(){
-  const rows=scoped(allRows()),f=factor(),A=aggregate(rows,f),ch=selectedChannel();
-  const acct=(typeof advertiser!=='undefined'&&advertiser.name)?advertiser.name:'PepsiCo';
-  const na=stateChip('na');
-  const tile=(l,k,v,sub)=>`<div class="mr-kpi"><div class="mr-kpi-h"><span>${l}</span>${kindTag(k)}</div><strong>${v}</strong><small>${sub}</small></div>`;
-  const attr=A.hasAttr?[...A.attrCh].join(' + ')+' · '+esc(state.attribution):'Not available for this channel';
-  const running=['Sponsored Products','Onsite Display','Offsite','In-Store'].map(c=>{const n=allRows().filter(r=>r.channel===c&&r.status==='Active').length;return n?`<span class="tag">${c} · ${n} active</span>`:''}).join(' ');
-  return `<div class="hx-card-head"><div><h2>Performance</h2><p class="small">${esc(acct)} · ${esc(ch)} · ${esc(state.period)} · ${MR.range[state.period]||''}</p></div><div class="mr-acts"><label class="small">Channel <select aria-label="Channel" data-onchange="mrChannel(this.value)"><option ${ch==='All channels'?'selected':''}>All channels</option>${channelOptions().map(c=>`<option ${ch===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label class="small">Date range <select aria-label="Date range" data-onchange="mrSet('period',this.value)">${Object.keys(MR.range).map(p=>`<option ${state.period===p?'selected':''}>${p}</option>`).join('')}</select></label></div></div>`
-   +`<div class="mr-kpis" style="margin-top:12px">${tile('Ad-attributed sales','attr',A.hasAttr?money(A.sales):na,attr)}${tile('ROAS','attr',A.hasAttr?A.roas.toFixed(2)+'x':na,A.hasAttr?'Included channels only':'Not available for this channel')}${tile('Conversions','attr',A.hasAttr?whole(A.orders):na,A.hasAttr?'Orders credited to ads':'Not available for this channel')}${tile('Spend','delivery',A.spend?money(A.spend):stateChip('none'),'All channels in scope')}</div>`
-   +trendSvg(A)
-   +`<div class="mr-line" style="flex-wrap:wrap"><span class="small"><b>Running now</b> ${running||'No active campaigns'}</span><button class="linkbutton" data-onclick="go('measurement','Insights Explorer')">View campaign performance →</button></div><p class="small" style="margin:6px 0 0">Attribution: ${esc(state.attribution)}, channel-specific. Ad-attributed sales and ROAS include Sponsored Products and Onsite Display only. Sample data. <button class="linkbutton" data-onclick="mrDefs()">Definitions →</button></p>`;
-}
-function homeSummaryHtml(){
-  const A=aggregate(scoped(allRows()),factor()),acct=(typeof advertiser!=='undefined'&&advertiser.name)?advertiser.name:'PepsiCo',n=RECS.filter(r=>cmp(r.cid)&&!MR.recState[r.id]).length;
-  return `<b>${esc(acct)}:</b> ${A.hasAttr?`ad-attributed sales were ${money(A.sales)} over ${esc(state.period.toLowerCase())} across ${[...A.attrCh].join(' and ')}, at ${A.roas.toFixed(2)}x ROAS.`:'ad-attributed sales are not available for this channel.'} Pepsi Zero Sugar Game Day is using its budget quickly, and 3 advertised items are running low on stock. ${n} recommendation${n===1?'':'s'} to review in Optimization.`;
-}
-function homeRecsHtml(){
-  const list=RECS.filter(r=>cmp(r.cid)&&!MR.recState[r.id]).slice(0,3);
-  return list.length?list.map(r=>{const c=cmp(r.cid);return `<article class="mr-rec-mini"><span class="tag">${r.phase}</span><h3>${esc(r.title(c))}</h3><p class="small"><b>Current setting</b> ${esc(recCur(r,c))}<br><b>Suggested setting</b> ${esc(recSug(r))}</p><button class="linkbutton" data-onclick="mrReviewRec('${r.id}')">Review recommendation →</button></article>`}).join(''):'<p class="small">No recommendations to review right now.</p>';
-}
 function tidyOld(){
   const m=document.getElementById('main');if(!m)return;
   const key=state.section+'/'+state.page,rt=RETITLE[key];
@@ -3696,11 +3760,6 @@ function tidyOld(){
     const A=aggregate(scoped(allRows()),factor());
     const h=m.querySelector('h1');let host=h;while(host&&host.parentElement&&host.parentElement.id!=='main')host=host.parentElement;
     if(host&&!m.querySelector('.mr-biz'))host.insertAdjacentHTML('afterend','<div style="margin-top:16px">'+bizHtml(A)+'</div>');
-  }
-  if(key==='home/Home'){
-    const perf=m.querySelector('#hx-perf');if(perf)perf.innerHTML=homePerfHtml();
-    const sum=m.querySelector('.hx-summary');if(sum)sum.innerHTML=homeSummaryHtml();
-    const rc=m.querySelector('.hx-recs');if(rc){rc.className='mr-home-recs';rc.innerHTML=homeRecsHtml()}
   }
   if(key==='planning/Audience Explorer'&&!m.querySelector('.mr-concept-tag')){const h=m.querySelector('h1');if(h)h.insertAdjacentHTML('afterend','<span class="tag gold mr-concept-tag" style="margin-left:10px">Concept</span>')}
 }
@@ -3717,19 +3776,448 @@ go=function(s,p){
 };
 const toastBeforeNav=toast;
 toast=function(t){toastBeforeNav(String(t).replace(/Change Log/g,'Change history'))};
-const renderBeforeNav=render;
+
+/* =====================================================================
+   Prototype controls, scenarios, navigation variants, Daily feed home
+   ===================================================================== */
+Object.assign(icons,{
+  automation:icons.automation,
+  sb:'<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/>',
+  store:'<path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M5 9.5V20h14V9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M10 20v-5h4v5"/>',
+  collapse:'<path d="M9 5v14"/><path d="m14 8 4 4-4 4"/><path d="M5 5v14"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.5 7.5 0 0 0 0-3l1.9-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5a7.5 7.5 0 0 0-2.6 1.5l-2.3-.9-2 3.4 1.9 1.5a7.5 7.5 0 0 0 0 3l-1.9 1.5 2 3.4 2.3-.9a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.3.9 2-3.4z"/>',
+  helpc:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>',
+  grid:'<g fill="currentColor" stroke="none"><circle cx="6" cy="6" r="1.2"/><circle cx="12" cy="6" r="1.2"/><circle cx="18" cy="6" r="1.2"/><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/><circle cx="6" cy="18" r="1.2"/><circle cx="12" cy="18" r="1.2"/><circle cx="18" cy="18" r="1.2"/></g>',
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/>',
+  warn:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>',
+  bars:'<path d="M5 20V10M12 20V4M19 20v-7"/><path d="M3 20h18"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  spark:'<path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z" fill="currentColor" stroke="none"/><path d="M19 15c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z" fill="currentColor" stroke="none"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>'
+});
+sections.mr=sections.mr.concat(['sb-brand','sb-shelf','sb-perf','sa-screens','sa-flights','sa-perf','c-audperf','c-creperf','c-billing','c-api']);
+
+/* ---------- prototype state ---------- */
+const UI0={user:'brand',scenario:'active',nav:2,sb:1,sub:'one',pv:'comb',rs:'today'};
+MR.ui={...UI0};
+try{const v=JSON.parse(localStorage.getItem('mr-ui-v4')||'null');if(v&&typeof v==='object')Object.assign(MR.ui,v)}catch(e){}
+(function(){const q=new URLSearchParams(location.search),m={user:v=>['internal','brand','non'].includes(v)?v:null,scenario:v=>['new','lapsed','active'].includes(v)?v:null,nav:v=>[1,2,3].includes(+v)?+v:null,sb:v=>[1,2].includes(+v)?+v:null,sub:v=>['one','all'].includes(v)?v:null,pv:v=>['sep','comb'].includes(v)?v:null,rs:v=>['today','line','masthead'].includes(v)?v:null};
+  Object.keys(m).forEach(k=>{if(q.has(k)){const v=m[k](q.get(k));if(v!==null)MR.ui[k]=v}})})();
+function persistUI(){try{localStorage.setItem('mr-ui-v4',JSON.stringify(MR.ui))}catch(e){}}
+function applyUser(){
+  advertiser.catalog=MR.ui.user!=='non';
+  try{const saved=JSON.parse(localStorage.getItem('wmc-demo-advertiser')||'{}');localStorage.setItem('wmc-demo-advertiser',JSON.stringify({...saved,catalog:advertiser.catalog}))}catch(e){}
+}
+applyUser();
+
+/* ---------- scenarios: New (no campaigns), Inactive-lapsed (paused, past results), Active returning ---------- */
+function scenarioRows(rows){
+  const s=MR.ui&&MR.ui.scenario;
+  if(s==='new')return [];
+  if(s==='lapsed')return rows.map(r=>({...r,status:r.status==='Draft'?'Draft':'Paused'}));
+  return rows;
+}
+function recVisible(r){
+  const c=cmp(r.cid);if(!c)return false;const s=MR.ui.scenario;
+  if(s==='new')return false;
+  if(s==='lapsed')return r.phase==='Before launch';
+  return !!allRows().find(x=>x.id===r.cid);
+}
+const drPrev=typeof dashboardRecords==='function'?dashboardRecords:null;
+if(drPrev)dashboardRecords=function(){const rs=drPrev.apply(this,arguments),s=MR.ui.scenario;if(s==='new')return [];if(s==='lapsed')return rs.map(c=>({...c,status:c.status==='Draft'?'Draft':'Paused'}));return rs};
+
+/* ---------- controls panel ---------- */
+const CTRL=[
+ {id:'user',label:'User type',key:'u',opts:[['internal','Internal Walmart'],['brand','Advertiser · Brand owner'],['non','Advertiser · Non brand owner']],help:v=>({internal:'Every item in the nav.',brand:'Sells products at Walmart. Sees Products and item data.',non:'Does not sell at Walmart. No Products section or item pages.'}[v])},
+ {id:'scenario',label:'Scenario',key:'s',opts:[['new','New'],['lapsed','Inactive-lapsed'],['active','Active returning']],help:v=>({new:'First visit. No campaigns yet; set up and launch.',lapsed:'Campaigns are paused. Review past results and restart.',active:'Live campaigns. Performance, what needs attention, next steps.'}[v])},
+ {id:'nav',label:'Nav option',key:'n',opts:[[1,'Option 1'],[2,'Option 2'],[3,'Option 3']],help:v=>({1:'Labeled rail. Sub-items open under the active section.',2:'Icon rail with a secondary nav for the active section.',3:'Labeled rail grouped as Manage, Plan and optimize, Assets, Measure and automate, Account.'}[v])},
+ {id:'sb',label:'Shop Builder & Store ads nav',key:'b',opts:[[1,'Option 1 · L2 pages'],[2,'Option 2 · Secondary nav']],help:v=>({1:'Shop Builder and Store ads pages open as L2s in the main rail, like Campaigns. Internal Walmart only.',2:'Shop Builder and Store ads sit together under More products, in a secondary nav. Internal Walmart only.'}[v])},
+ {id:'sub',label:'Sub-items',key:'e',opts:[['one','One at a time'],['all','All open']],help:()=>'For navigation screenshots: every group open at once. Not how the nav will work.'},
+ {id:'pv',label:'Page view',key:'p',opts:[['sep','Separate'],['comb','Combined']],help:()=>'One table: shared columns together, channel-only columns on request. Only on the Campaigns page.'},
+ {id:'signin',label:'Sign-in',action:'Start sign-in flow',help:()=>'Opens the sign-in screen, then account selection, then Ad Center.'},
+ {id:'rs',label:'Report scope',key:'r',opts:[['today','Today'],['line','Scope line'],['masthead','Line + masthead']],help:()=>'The scope line, and the masthead account shows "+N" while a multi-account report is open. Only on report pages.'},
+ {id:'session',label:'Session',action:'New session',help:()=>'Shows the page banners again, as on a first visit (Keywords, Items).'}
+];
+function panelHtml(){
+  const cell=c=>{
+    const head=`<div class="pp-label"><span>${c.label}</span>${c.key?`<kbd>${c.key.toUpperCase()}</kbd>`:''}</div>`;
+    if(c.action)return `<div class="pp-cell">${head}<button class="pp-action" data-onclick="uiAction('${c.id}')">${c.action}</button><p>${c.help()}</p></div>`;
+    const cur=MR.ui[c.id];
+    return `<div class="pp-cell" id="pp-${c.id}">${head}<div class="pp-seg" role="group" aria-label="${esc(c.label)}">${c.opts.map(([v,l])=>`<button type="button" class="${String(v)===String(cur)?'on':''}" aria-pressed="${String(v)===String(cur)}" data-onclick="uiSet('${c.id}','${v}')">${esc(l)}</button>`).join('')}</div><p>${c.help(cur)}</p></div>`;
+  };
+  return `<div class="pp-grid">${CTRL.map(cell).join('')}<div class="pp-cell pp-hide"><button class="pp-action" data-onclick="uiPanel(false)">Hide <kbd>H</kbd></button></div></div>`;
+}
+let panelEl=null;
+function ensurePanel(){
+  if(panelEl&&document.body.contains(panelEl))return panelEl;
+  const old=document.getElementById('proto-controls');if(old)old.remove();
+  panelEl=document.createElement('div');panelEl.id='proto-panel';panelEl.setAttribute('role','dialog');panelEl.setAttribute('aria-label','Prototype controls');panelEl.hidden=true;document.body.appendChild(panelEl);return panelEl;
+}
+function paintPanel(){const p=ensurePanel();p.innerHTML=panelHtml()}
+window.uiPanel=function(on){const p=ensurePanel();const show=typeof on==='boolean'?on:p.hidden;if(show)paintPanel();p.hidden=!show};
+window.openPrototypeControls=function(){uiPanel()};
+window.uiSet=function(k,v){
+  const c=CTRL.find(x=>x.id===k);const cur=['nav','sb'].includes(k)?+v:v;MR.ui[k]=cur;persistUI();
+  if(k==='user'){applyUser();if(state.section!=='home')go('home','Home');else render()}
+  else if(k==='scenario'){go('home','Home')}
+  else if(k==='sb'||k==='nav'||k==='sub'){render()}
+  else if(k==='pv'){go('campaigns','All Campaigns')}
+  else if(k==='rs'){if(!(state.section==='measurement'&&['My Reports'].includes(state.page))&&!(state.section==='mr'&&['std','saved'].includes(state.page)))go('mr','std');else render()}
+  const p=ensurePanel();if(!p.hidden)paintPanel();
+};
+window.uiAction=function(id){
+  if(id==='signin'){uiPanel(false);if(typeof advertiserProfile==='function')advertiserProfile();else toast('Sign-in flow is not available');return}
+  if(id==='session'){try{Object.keys(localStorage).filter(k=>/^(wmc-|mr-)/.test(k)&&k!=='mr-ui-v4').forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
+};
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;
+  const k=e.key.toLowerCase();
+  if(e.shiftKey&&k==='d')return; /* demo mode, handled elsewhere */
+  if(k==='h'){uiPanel(false);return}
+  const c=CTRL.find(x=>x.key===k);if(!c)return;
+  const opts=c.opts.map(o=>String(o[0])),i=opts.indexOf(String(MR.ui[c.id]));
+  uiSet(c.id,opts[(i+1)%opts.length]);
+  const p=ensurePanel();if(p.hidden)toast(c.label+': '+c.opts[(i+1)%opts.length][1]);
+});
+(function(){const reveal=document.getElementById('proto-controls-show');if(reveal){reveal.onclick=()=>uiPanel()}})();
+
+/* ---------- navigation registry (12 sections) + internal-only items ---------- */
+const NAV_BASE=[
+ {label:'Home',icon:'home',home:true},
+ {label:'Campaigns',icon:'campaigns',subs:[['All campaigns','campaigns','All Campaigns'],['Create campaign','planning','Campaign Setup'],['Drafts','mr','drafts']]},
+ {label:'Performance',icon:'measurement',subs:[['Overview','measurement','Performance Overview'],['Campaign performance','measurement','Insights Explorer']]},
+ {label:'Planning & Insights',icon:'insights',subs:[['Media planning','planning','Budget + Media Mix'],['Forecasts','planning','Forecasts + Scenarios'],['Business insights','measurement','Brand Insights'],['Saved plans','planning','My Media Plans']]},
+ {label:'Optimization',icon:'bolt',subs:[['Opportunity center','mr','opt'],['Pre-launch checks','mr','prelaunch'],['Bids & bid factors','mr','bids'],['Delivery & pacing','mr','pacing'],['Change history','settings','Change Log']]},
+ {label:'Audience',icon:'audiences',subs:[['Audience library','audiences','Audience Library'],['Audience insights','planning','Audience Explorer']]},
+ {label:'Products',icon:'items',subs:[['Product sets','items','Saved Item Sets'],['Product catalog','items','Product Catalog'],['Item performance & health','campaigns','Items + Diagnostics']]},
+ {label:'Creative Studio',icon:'creative',subs:[['Asset library','creative','Creative Assets']]},
+ {label:'Experiments',icon:'experiments',subs:[['Overview','measurement','Experimentation'],['Active tests','mr','exp-active'],['Results','mr','exp-results']]},
+ {label:'Reports & Measurement',icon:'report',subs:[['Performance reports','mr','std'],['Custom reports','measurement','My Reports'],['Saved & scheduled','mr','saved'],['Measurement studies','measurement','Measurement Studies']]},
+ {label:'Automation & Bulk',icon:'automation',subs:[['Automated rules','campaigns','Automation'],['Bulk actions','mr','bulk'],['Scheduled jobs','mr','jobs']]},
+ {label:'Tools',icon:'planning',subs:[['Account settings','settings','Notification Preferences']]}
+];
+const SB_SUBS=[['Brand shop','mr','sb-brand'],['Shelf','mr','sb-shelf'],['Performance','mr','sb-perf']],SA_SUBS=[['Screens','mr','sa-screens'],['Flights','mr','sa-flights'],['Performance','mr','sa-perf']];
+function navTree(){
+  const cat=advertiser.catalog,internal=MR.ui.user==='internal';
+  let t=NAV_BASE.map(g=>({...g,subs:g.subs?g.subs.map(s=>s.slice()):null}));
+  if(!cat)t=t.filter(g=>g.label!=='Products');
+  if(internal){
+    const add=(label,items)=>{const g=t.find(x=>x.label===label);if(g)items.forEach(i=>g.subs.push(i.concat([true])))};
+    add('Audience',[['Audience performance','mr','c-audperf']]);
+    add('Creative Studio',[['Creative performance','mr','c-creperf']]);
+    add('Tools',[['Billing','mr','c-billing'],['Integrations & API','mr','c-api']]);
+    if(MR.ui.sb===1){t.push({label:'Shop Builder',icon:'sb',divider:true,subs:SB_SUBS.map(s=>s.concat([true]))});t.push({label:'Store ads',icon:'store',subs:SA_SUBS.map(s=>s.concat([true]))})}
+    else t.push({label:'More products',icon:'sb',divider:true,subs:[{head:'Shop Builder'}].concat(SB_SUBS.map(s=>s.concat([true])),[{head:'Store ads'}],SA_SUBS.map(s=>s.concat([true])))});
+  }
+  return t;
+}
+const ALIAS={
+ 'campaigns/Campaign Groups':'campaigns/All Campaigns','campaigns/Ad Groups':'campaigns/All Campaigns','campaigns/Keywords + Targeting':'campaigns/All Campaigns',
+ 'planning/Keyword Planner':'planning/Budget + Media Mix','planning/Inventory + Calendar':'planning/Budget + Media Mix',
+ 'items/Objective-Based Picks':'items/Saved Item Sets',
+ 'measurement/Media Effectiveness':'measurement/Measurement Studies','measurement/Data + Tools':'measurement/Measurement Studies'
+};
+function navLoc(t){
+  if(state.section==='home')return [0,-1];
+  const k=ALIAS[state.section+'/'+state.page]||state.section+'/'+state.page;
+  for(let gi=0;gi<t.length;gi++){const g=t[gi];if(!g.subs)continue;for(let si=0;si<g.subs.length;si++){const s=g.subs[si];if(!s.head&&s[1]+'/'+s[2]===k)return [gi,si]}}
+  return [-1,-1];
+}
+const GROUP3=[['Manage',['Home','Campaigns','Performance']],['Plan & optimize',['Planning & Insights','Optimization','Experiments']],['Assets',['Audience','Products','Creative Studio']],['Measure & automate',['Reports & Measurement','Automation & Bulk']],['Account',['Tools','More products','Shop Builder','Store ads']]];
+const subBtn=(s,sel)=>s.head?`<div class="nav-subhead">${esc(s.head)}</div>`:`<button class="${sel?'selected':''}" ${sel?'aria-current="page"':''} data-onclick="go('${s[1]}','${s[2]}')">${s[0]}${s[3]?'<em class="nav-concept">Concept</em>':''}</button>`;
+function ensureNav2(){let n=document.getElementById('nav2');if(!n){n=document.createElement('aside');n.id='nav2';n.setAttribute('aria-label','Section navigation');document.body.appendChild(n)}return n}
+renderNav=function(){
+  const t=navTree(),[ag,as]=navLoc(t),opt=MR.ui.nav,all=MR.ui.sub==='all';
+  const body=document.body;body.classList.remove('nav-1','nav-2','nav-3');body.classList.add('nav-'+opt);
+  const target=g=>g.home?['home','Home']:[(g.subs.find(s=>!s.head))[1],(g.subs.find(s=>!s.head))[2]];
+  const top=(g,gi,withSub)=>{
+    const on=gi===ag,tg=target(g);
+    let h=`${g.divider&&opt===2?'<div class="nav-divider" role="separator"></div>':''}<button class="navbtn ${on?'active':''}" ${on?'aria-current="page"':''} title="${esc(g.label)}" aria-label="${esc(g.label)}" data-onclick="go('${tg[0]}','${tg[1]}')">${ic(g.icon)}<span>${g.label}</span></button>`;
+    if(withSub&&g.subs&&g.subs.length>1&&(all||on))h+=`<nav class="measurement-subnav" aria-label="${esc(g.label)}">${g.subs.map((s,si)=>subBtn(s,on&&si===as)).join('')}</nav>`;
+    return h;
+  };
+  let primary,l2='';
+  if(opt===1){primary=t.map((g,gi)=>top(g,gi,true)).join('')}
+  else if(opt===3){
+    const order=[];GROUP3.forEach(([lab,names])=>names.forEach(n=>{const gi=t.findIndex(g=>g.label===n);if(gi>=0)order.push([lab,gi])}));
+    let prev='';primary=order.map(([lab,gi])=>{const head=lab!==prev?`<div class="nav-group-label">${lab}</div>`:'';prev=lab;return head+top(t[gi],gi,true)}).join('');
+  }else{
+    primary=t.map((g,gi)=>top(g,gi,false)).join('')+`<button class="navbtn nav-collapse" title="Expand navigation" aria-label="Expand navigation" data-onclick="uiSet('nav','1')">${ic('collapse')}<span>Expand</span></button>`;
+    const groups=all?t.filter(g=>g.subs):(ag>=0&&t[ag].subs&&t[ag].subs.length>1?[t[ag]]:[]);
+    l2=groups.map(g=>{const gi=t.indexOf(g);return `<section class="l2-group"><h2>${esc(g.label)}</h2>${g.subs.map((s,si)=>subBtn(s,gi===ag&&si===as)).join('')}</section>`}).join('');
+  }
+  document.getElementById('nav').innerHTML=`<nav class="primary-nav" aria-label="Primary navigation">${primary}</nav><nav class="support-nav" aria-label="Help and learning">${navButton('Help + Learning','learning','learning')}</nav>`;
+  const n2=ensureNav2();n2.innerHTML=opt===2?l2:'';body.classList.toggle('l2',opt===2&&!!l2);
+};
+
+/* ---------- concept pages (internal-only and unsupported destinations) ---------- */
+const CONCEPTS={
+ 'sb-brand':['Brand shop','Design and publish your brand shop page.',['Choose a layout and featured products','Preview on desktop and mobile','Publish after review']],
+ 'sb-shelf':['Shelf','Curate product shelves for your brand shop.',['Group products into shelves','Reorder and schedule shelves','See which shelves are published']],
+ 'sb-perf':['Shop performance','Review visits and engagement for your brand shop.',['Visits and engagement by shelf','Compare periods','Share a summary with your team']],
+ 'sa-screens':['Screens','Browse in-store screen inventory by store and format.',['Filter by store, region, and format','See availability for a flight','Save a screen list']],
+ 'sa-flights':['Flights','Plan and review in-store flight dates.',['Set start and end dates','See overlaps with other flights','Confirm dates before a campaign launches']],
+ 'sa-perf':['Store ads performance','Review in-store results, with coverage shown by store.',['Delivery by store and screen','Coverage and reporting limits','Export results']],
+ 'c-audperf':['Audience performance','Compare campaign results by audience.',['Results by audience, with definitions','Audience size and overlap','Link back to the audience library']],
+ 'c-creperf':['Creative performance','Compare results by creative version.',['Results by asset and version','Review status next to results','Link back to the asset library']],
+ 'c-billing':['Billing','Review invoices and payment settings.',['Invoices and payment history','Payment methods','Billing contacts']],
+ 'c-api':['Integrations & API','Connect reporting and campaign data to your own tools.',['Access tokens and permissions','Supported endpoints','Usage and limits']]
+};
+function pgConcept(k){
+  const c=CONCEPTS[k];
+  return title(c[0],c[1],'<span class="tag gold">Concept</span>')
+   +`<div class="mr-banner"><strong>Concept · internal view only.</strong> This destination is not built in the prototype. It appears here so the full navigation can be reviewed.</div>`
+   +`<section class="panel pad"><h2>What this would let you do</h2><ul class="mr-ev-list">${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
+}
+Object.keys(CONCEPTS).forEach(k=>{MRPAGES[k]=()=>pgConcept(k)});
+
+/* ---------- Page view on All campaigns (Separate / Combined) ---------- */
+const CH_COLS={
+ 'Sponsored Products':['campaign','status','spend','sales','roas','orders','units','clicks','ctr','cpc'],
+ 'Onsite Display':['campaign','status','spend','impressions','clicks','ctr','sales','roas','orders'],
+ 'Offsite':['campaign','status','spend','impressions','clicks','ctr'],
+ 'In-Store':['campaign','status','spend','impressions']
+};
+function separateTables(){
+  const rows=allRows(),chs=['Sponsored Products','Onsite Display','Offsite','In-Store'].filter(c=>rows.some(r=>r.channel===c));
+  if(!rows.length)return `<section class="panel mr-main"><div class="empty pad">No campaigns yet. Create a campaign to see results here.</div></section>`;
+  return `<div class="mr-sep">${chs.map((c,i)=>{const rs=rows.filter(r=>r.channel===c);return `<section class="panel mr-main"><div class="mr-sec-h pad-h"><h2>${c}</h2><span class="small">${rs.length} campaign${rs.length===1?'':'s'} · columns for this channel</span></div>${withBy('campaign',()=>tableHtml(rs,CH_COLS[c]||CH_COLS['Offsite'],{bodyId:'mr-sep-'+i,search:false,pinTotal:false}))}</section>`}).join('')}<p class="small">Each table shows the columns reported for that channel. Sample data. Switch Page view to Combined for one shared table.</p></div>`;
+}
+
+/* ---------- Report scope: scope line + masthead account ---------- */
+const ACCT=c=>/Pepsi|Gatorade|bubly|Starry/.test(c.name)?'PepsiCo Beverages':/Doritos|Cheetos|Tostitos/.test(c.name)?'PepsiCo Snacks':'PepsiCo Foods';
+function isReportPage(){return (state.section==='measurement'&&state.page==='My Reports')||(state.section==='mr'&&['std','saved'].includes(state.page))}
+function scopeLineHtml(){
+  if(MR.ui.rs==='today'||!isReportPage())return '';
+  const accts=[...new Set(scoped(allRows()).map(ACCT))];
+  return `<div class="mr-scopeline" role="note"><b>Report scope</b> ${accts.length} account${accts.length===1?'':'s'}: ${accts.map(esc).join(', ')} · ${esc(selectedChannel())} · ${esc(state.period)} · ${esc(state.attribution)}</div>`;
+}
+function syncMasthead(){
+  const b=document.getElementById('accountpicker');if(!b)return;
+  const n=Math.max(0,[...new Set(scoped(allRows()).map(ACCT))].length-1);
+  const base=(advertiser&&advertiser.name)||'PepsiCo';
+  const plus=MR.ui.rs==='masthead'&&isReportPage()&&n>0?` <i class="acct-plus">+${n}</i>`:'';
+  const caret='<span>⌄</span>';
+  const want=`${esc(base)}${plus} ${caret}`;
+  if(b.dataset.mr!==want){b.innerHTML=want;b.dataset.mr=want}
+}
+
+function accountScopeText(acct){
+  if(MR.ui.rs==='today'||!isReportPage())return esc(acct)+' · 1 account included';
+  const a=[...new Set(scoped(allRows()).map(ACCT))];return a.length+' accounts included: '+a.map(esc).join(', ');
+}
+
+/* ---------- Home: Daily feed (Active returning), plus New and Inactive-lapsed ---------- */
+const ART={
+ can:(c1,c2,t)=>`<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="8" y="20" width="104" height="70" rx="6" fill="${c1}"/><rect x="8" y="20" width="104" height="16" rx="6" fill="${c2}"/><g fill="#d7dde5">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${20+i*16}" cy="20" rx="7" ry="3"/>`).join('')}</g><circle cx="60" cy="58" r="15" fill="#fff" opacity=".9"/><path d="M45 58a15 15 0 0 1 30 0" fill="${c2}"/><text x="60" y="84" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">${t}</text></svg>`,
+ bag:(c1,c2,t)=>`<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M30 6h60l-4 6 6 6-4 70 4 6H28l4-6-4-70 6-6z" fill="${c1}"/><path d="M34 12h52" stroke="${c2}" stroke-width="3"/><circle cx="60" cy="44" r="16" fill="${c2}"/><path d="M48 48l12-12 12 12-12 4z" fill="#ffcf5c"/><text x="60" y="78" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">${t}</text></svg>`,
+ bottle:(c1,c2,t)=>`<svg viewBox="0 0 120 100" aria-hidden="true">${[0,1,2,3].map(i=>`<g transform="translate(${14+i*24} 0)"><rect x="6" y="4" width="10" height="8" rx="2" fill="${c2}"/><path d="M4 14h14l2 8v70a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V22z" fill="${c1}" opacity="${1-i*.08}"/><rect x="2" y="44" width="18" height="22" fill="#fff" opacity=".85"/></g>`).join('')}<text x="60" y="58" font-size="7" font-weight="700" fill="${c2}" text-anchor="middle">${t}</text></svg>`
+};
+MR.feed='7d';MR.feedMetric='sales';MR.feedMore=false;
+const FM={
+ sales:{label:'Ad-attributed sales',fmt:money,axis:v=>'$'+comp(v),delta:'12%',add:true},
+ roas:{label:'ROAS',fmt:v=>v.toFixed(2)+'x',axis:v=>v.toFixed(1)+'x',delta:'3%'},
+ ctr:{label:'Click-through rate',fmt:v=>(v*100).toFixed(2)+'%',axis:v=>(v*100).toFixed(2)+'%',delta:'2%'},
+ conv:{label:'Conversion rate',fmt:v=>(v*100).toFixed(1)+'%',axis:v=>(v*100).toFixed(1)+'%',delta:'0.4 pts'},
+ impr:{label:'Impressions',fmt:comp,axis:comp,delta:'2%',add:true}
+};
+const PREV={sales:v=>v/1.12,roas:v=>v/1.03,ctr:v=>v/1.02,conv:v=>v-.004,impr:v=>v/1.02};
+function feedMetrics(){
+  const rows=scoped(allRows()),f=MR.feed==='30d'?1:.23,A=aggregate(rows,f);
+  let clk=0,imp=0,att=0,ord=0;
+  rows.forEach(r=>{const c=calc(r,f);if(c.clicks.st==='ok'){clk+=c.clicks.v;imp+=c.impressions.v}if(c.orders.st==='ok'){ord+=c.orders.v;if(c.clicks.st==='ok')att+=c.clicks.v}});
+  return {A,f,vals:{sales:A.hasAttr?A.sales:null,roas:A.hasAttr?A.roas:null,ctr:imp?clk/imp:null,conv:att?ord/att:null,impr:A.impressions||null}};
+}
+function rndAt(i,seed){const x=Math.sin((i+seed)*12.9898+7.233)*43758.5453;return x-Math.floor(x)}
+function weights(n,seed,wob){return [...Array(n)].map((_,i)=>Math.max(.4,1+.2*Math.sin((i+seed)/7*2*Math.PI)+(rndAt(i,seed)-.5)*wob))}
+function seriesFor(m,total,n,seed){
+  const w=weights(n,seed,.34),s=w.reduce((a,b)=>a+b,0);
+  return FM[m].add?w.map(v=>total*v/s):w.map(v=>total*(1+(v-s/n)*.34));
+}
+function niceMax(v){const e=Math.pow(10,Math.floor(Math.log10(v||1))),f=v/e,n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*e}
+function smoothPath(pts,y0,y1){
+  const clamp=v=>Math.max(y0,Math.min(y1,v));
+  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,t=.17;
+    d+=` C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)} ${clamp(p1[1]+(p2[1]-p0[1])*t).toFixed(1)},${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)} ${clamp(p2[1]-(p3[1]-p1[1])*t).toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  return d;
+}
+function chartW(){
+  const ml=document.body.classList.contains('nav-2')?(document.body.classList.contains('l2')?288:64):248;
+  return Math.max(360,Math.min(680,window.innerWidth-ml-70));
+}
+function feedChart(m,val){
+  const W=chartW(),H=196,pl=48,pr=6,pt=12,pb=28,n=MR.feed==='30d'?30:7;
+  const cur=seriesFor(m,val,n,3),prev=seriesFor(m,PREV[m](val),n,9);
+  const all=cur.concat(prev),mx=Math.max(...all),mn=Math.min(...all);
+  let lo=0,hi=niceMax(mx*1.08);
+  if(!FM[m].add){const pad=(mx-mn)*1.4||mx*.1;lo=Math.max(0,mn-pad);hi=mx+pad;const st=niceMax((hi-lo)/4);lo=Math.floor(lo/st)*st;hi=lo+st*4}
+  const ticks=[0,1,2,3,4].map(i=>lo+(hi-lo)*i/4);
+  const x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+  const P=a=>a.map((v,i)=>[x(i),y(v)]);
+  const line=smoothPath(P(cur),pt,H-pb),prevLine=smoothPath(P(prev),pt,H-pb);
+  const area=line+` L${x(n-1).toFixed(1)} ${(H-pb).toFixed(1)} L${x(0).toFixed(1)} ${(H-pb).toFixed(1)} Z`;
+  const d0=new Date(2026,10,30-n+1),lab=i=>{const d=new Date(d0);d.setDate(d.getDate()+i);return n===7?d.toLocaleDateString('en-US',{weekday:'short'}):d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+  const xl=n===7?[...Array(n).keys()]:[0,14,29];
+  const aria=`${FM[m].label} for the last ${n} days compared with the previous ${n} days (example). This period totals ${FM[m].fmt(val)}. Sample data.`;
+  return `<svg class="feed-chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}"><defs><linearGradient id="fgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0053e2" stop-opacity=".16"/><stop offset="1" stop-color="#0053e2" stop-opacity=".02"/></linearGradient></defs>${ticks.map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="#e6eaf0"/><text x="${pl-10}" y="${(y(t)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#5b6879">${FM[m].axis(t)}</text>`).join('')}<path d="${area}" fill="url(#fgrad)"/><path d="${prevLine}" fill="none" stroke="#001e60" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 5"/><path class="hx-keep" d="${line}" fill="none" stroke="#0053e2" stroke-width="2.4" stroke-linecap="round"/>${xl.map(i=>`<text x="${x(i).toFixed(1)}" y="${H-7}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="12" fill="#5b6879">${lab(i)}</text>`).join('')}</svg>`;
+}
+const ficon=n=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`;
+function fcard(o){
+  return `<section class="feed-card"><div class="feed-card-h"><span class="feed-ic">${ficon(o.icon)}</span><div class="feed-card-t"><p>${o.kicker}</p><h3>${o.title}</h3></div>${o.action?`<button class="feed-pill" data-onclick="${o.action[1]}">${o.action[0]}</button>`:''}</div>${o.body}</section>`;
+}
+const gl=t=>`<span class="g">${t}</span>`;
+function feedSentence(M){
+  const sp=allRows().filter(r=>r.channel==='Sponsored Products'&&r.sales!=null&&r.status==='Active'),spRoas=sp.length?sp.reduce((a,r)=>a+r.sales,0)/sp.reduce((a,r)=>a+r.spend,0):null;
+  const acct=(advertiser&&advertiser.name)||'PepsiCo',per=MR.feed==='30d'?'last 30 days':'last 7 days';
+  const first=M.vals.sales!=null?`${esc(acct)} ad-attributed sales were ${gl(money(M.vals.sales))} in the ${per}${spRoas?`, led by Sponsored Products at about ${spRoas.toFixed(2)}x ROAS`:''}.`:`${esc(acct)} has no ad-attributed sales to show for this selection.`;
+  const behind=advertiser.catalog&&!MR.recState['rec-3']?` Gatorade Discovery is behind its budget pace, and a wider audience could ${gl('add reach')}.`:'';
+  return `<b>Welcome back, Riley.</b> ${first}${behind} Offsite is a natural next step for more brands.`;
+}
+function pctBar(p,mark){return `<div class="feed-bar" role="img" aria-label="${Math.round(p*100)}% used"><i style="width:${Math.min(100,p*100)}%"></i>${mark!=null?`<b style="left:${mark*100}%"></b>`:''}</div>`}
+function stockCard(){
+  if(!advertiser.catalog)return '';
+  const it=[{n:'Pepsi Zero Sugar Cola, 12 fl oz cans, 12 pack',id:'Item 553821904',d:'2 days of supply',a:ART.can('#1c2a4a','#c8102e','ZERO SUGAR')},{n:'Doritos Nacho Cheese Tortilla Chips, Party Size',id:'Item 441209875',d:'3 days of supply',a:ART.bag('#c8102e','#7a0c1c','NACHO CHEESE')},{n:'Gatorade Thirst Quencher, Cool Blue, 28 fl oz, 8 pack',id:'Item 210983346',d:'4 days of supply',a:ART.bottle('#2f7fd6','#0b3d7a','COOL BLUE')}];
+  return fcard({icon:'warn',kicker:'Advertised products going out of stock',title:'Update inventory or pause ads before these items sell out',action:['Review affected campaigns',"go('campaigns','All Campaigns')"],
+   body:`<div class="feed-prods">${it.map(p=>`<div class="feed-prod"><span class="feed-art">${p.a}</span><div><strong title="${esc(p.n)}">${esc(p.n)}</strong><small>${p.id}</small><em class="stock">${p.d}</em></div></div>`).join('')}<div class="feed-more-tile"><b>+18</b><span>more items</span></div></div>`});
+}
+function budgetCard(){
+  const c=cmp('cmp-101'),r=RECS[0];if(!c||!recVisible(r)||MR.recState['rec-1'])return '';
+  return fcard({icon:'warn',kicker:'Sponsored campaign is budget-limited',title:`Raise the daily budget so ${esc(shortName(c))} keeps running through the afternoon`,action:['Review budget',"mrReviewRec('rec-1')"],
+   body:`<div class="feed-inset"><div class="feed-inset-h"><div><button class="feed-link" data-onclick="mrViewCampaign('cmp-101')">${esc(shortName(c))}</button><p>Sponsored Products · Daily budget ${money(c.dailyBudget)}</p></div></div>
+   <div class="feed-meter"><span>Budget used so far today</span><strong>92%</strong></div>${pctBar(.92,.55)}<p class="feed-flag">On track to run out around 2 PM.</p>
+   <div class="feed-facts"><div><span>Suggested daily budget</span><strong>${money(r.sug)}</strong></div><div><span>Best-converting hours</span><strong>3 PM to 8 PM</strong></div></div></div>`});
+}
+function topCard(){
+  const f=1,rows=scoped(allRows()).filter(r=>r.spend>0&&r.status==='Active'),tot=aggregate(scoped(allRows()),f).spend||1;
+  if(!rows.length)return '';
+  const list=rows.map(r=>({r,c:calc(r,f)})).sort((a,b)=>{const x=a.c.roas.st==='ok'?a.c.roas.v:-1,y=b.c.roas.st==='ok'?b.c.roas.v:-1;return y-x||b.r.spend-a.r.spend}).slice(0,5);
+  const lead=list.filter(x=>x.c.roas.st==='ok').slice(0,2).map(x=>shortName(x.r));
+  const title=lead.length?`${esc(lead.join(' and '))} ${lead.length>1?'have':'has'} the highest ad-attributed ROAS`:'Top campaigns by spend';
+  const val=(k,x)=>x.c[k].st==='ok'?FM_FMT[k](x.c[k].v):`<span class="mr-state s-${x.c[k].st}" title="${esc(STATES[x.c[k].st][1])}">${x.c[k].st==='na'?'Not available':STATES[x.c[k].st][0]}</span>`;
+  const FM_FMT={roas:v=>v.toFixed(1)+'x',ctr:v=>(v*100).toFixed(2)+'%',cpc:v=>'$'+v.toFixed(2)};
+  return fcard({icon:'bars',kicker:'Top campaigns, last 30 days',title,action:['See all campaigns',"go('measurement','Insights Explorer')"],
+   body:`<div class="tablewrap"><table class="feed-table"><thead><tr><th>Campaign</th><th class="num">ROAS</th><th class="num">CTR</th><th class="num">CPC</th><th>Share of spend</th></tr></thead><tbody>${list.map((x,i)=>{const sh=x.r.spend/tot;return `<tr><td><span class="feed-rank">${i+1}</span><button class="feed-link" data-onclick="mrViewCampaign('${x.r.id}')">${esc(shortName(x.r))}</button><span class="tag blue">${x.r.channel==='Sponsored Products'?'Sponsored':x.r.channel==='Onsite Display'?'Display':esc(x.r.channel)}</span></td><td class="num">${val('roas',x)}</td><td class="num">${val('ctr',x)}</td><td class="num">${val('cpc',x)}</td><td><div class="feed-share"><div class="feed-bar sm"><i style="width:${Math.round(sh*100*2.4)}%"></i></div><span>${Math.round(sh*100)}%</span></div></td></tr>`}).join('')}</tbody></table></div><p class="feed-note">ROAS is attributed by channel and is not directly comparable across channels. “Not available” means the metric is not available for this channel. ${esc(state.attribution)}. Sample data.</p>`});
+}
+function itemsCard(){
+  if(!advertiser.catalog)return '';
+  const it=[{n:'Starry Lemon Lime, 12 pack',d:'Searches up 34% this week and competitively priced.',e:'+160 orders a week (estimate)',a:ART.can('#0a7d4c','#9bd23c','STARRY')},{n:'bubly Blackberry, 8 pack',d:'Converts at 11%, twice your catalog average.',e:'+120 orders a week (estimate)',a:ART.can('#5b2a86','#a35cc8','BUBLY')},{n:'Quaker Chewy Variety, 58 count',d:'Top-rated in its category with healthy stock.',e:'+120 orders a week (estimate)',a:ART.bag('#e2a416','#a46a00','QUAKER')}];
+  return fcard({icon:'bolt',kicker:'Items worth adding to a campaign',title:'Three items are selling well organically and are not advertised yet',action:['+ Add to a campaign',"go('planning','Campaign Setup')"],
+   body:`<div class="feed-items">${it.map(p=>`<article class="feed-item"><span class="feed-art lg">${p.a}</span><strong>${esc(p.n)}</strong><p>${esc(p.d)}</p><em class="est">${esc(p.e)}</em></article>`).join('')}</div>`});
+}
+function displayCard(){
+  const c=cmp('cmp-103'),r=RECS[2];if(!c||!recVisible(r)||MR.recState['rec-3']==='dismissed')return '';
+  const used=usedOf(c),exp=.95,gap=Math.round((exp-used)*100);
+  return fcard({icon:'bolt',kicker:'Display campaign is ramping up',title:`Widen the audience so ${esc(shortName(c))} can reach its plan`,action:['Review delivery',"mrReviewRec('rec-3')"],
+   body:`<div class="feed-inset"><div class="feed-inset-h"><div><button class="feed-link" data-onclick="mrViewCampaign('cmp-103')">${esc(shortName(c))}</button><p>Onsite Display · Flight ends Dec 10, 2026</p></div></div>
+   <div class="feed-meter"><span>Delivered against plan</span><strong>${pct(used)}</strong></div>${pctBar(used,exp)}<p class="feed-flag">${gap} points behind where it should be today.</p>
+   <div class="feed-facts"><div><span>Suggested audience</span><strong>High-intent beverage shoppers</strong></div><div><span>Estimated reach</span><strong>300K to 400K (forecast)</strong></div></div></div>`});
+}
+const MORE=[
+ ['creative','2 Doritos display creatives were rejected','Replace them to keep the campaign eligible.',['Open asset library',"go('creative','Creative Assets')"]],
+ ['experiments','Experiment results are ready: Sponsored bidding comparison','Review what was measured before you decide.',['View results',"go('mr','exp-results')"]],
+ ['report','A scheduled report ran: Weekly performance snapshot','Open it from Saved & scheduled.',['Open reports',"go('mr','saved')"]],
+ ['measurement','Study results are ready: Doritos Q3 sales lift','Measured results are shown separately from attributed sales.',['View study',"go('measurement','Measurement Studies')"]]
+];
+function moreBlock(){
+  return `<div class="feed-more-h"><h3>More for you</h3><button class="feed-pill" aria-expanded="${MR.feedMore}" data-onclick="mrFeedMore()">${MR.feedMore?'Show fewer':'Show 4 more'} ${ficon('chev')}</button></div>`
+   +(MR.feedMore?`<div class="feed-more-list">${MORE.map(([ic_,t,d,a])=>`<div class="feed-more-row"><span class="feed-ic">${ficon(ic_)}</span><div><strong>${esc(t)}</strong><p>${esc(d)}</p></div><button class="feed-pill" data-onclick="${a[1]}">${a[0]}</button></div>`).join('')}</div>`:'')
+   +`<div class="feed-end"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M9 39 18 15l15 15z" fill="#ffcf5c"/><path d="M18 15l15 15-4 2-13-13z" fill="#f2a900"/><circle cx="34" cy="12" r="2" fill="#0053e2"/><circle cx="40" cy="22" r="2" fill="#c8102e"/><circle cx="26" cy="8" r="2" fill="#2a8703"/><path d="M36 30c3 0 5 2 5 5" stroke="#0053e2" stroke-width="2" fill="none" stroke-linecap="round"/></svg><h3>You're up to date.</h3><p>We'll surface new items here when the system identifies changes.</p></div>`;
+}
+window.mrFeedMore=function(){MR.feedMore=!MR.feedMore;render()};
+window.mrFeedMetric=function(m){MR.feedMetric=m;render()};
+window.mrFeedRange=function(v){MR.feed=v;render()};
+window.mrMenu=function(id){const e=document.getElementById(id);if(e)e.hidden=!e.hidden};
+window.mrCreate=function(ch){try{campaignSetup.channel=ch;campaignSetup.typePicked=false}catch(e){}go('planning','Campaign Setup')};
+document.addEventListener('click',e=>{if(!e.target.closest('.feed-menu')){const m=document.getElementById('feed-create');if(m&&!m.hidden)m.hidden=true}});
+function feedHead(titleText,sub){
+  return `<div class="feed-top"><div><h1 class="feed-title">${titleText}</h1><p class="feed-updated">${ficon('clock')} ${sub} <span class="tag gold mr-sample">Concept · sample data</span></p></div><div class="feed-menu"><button class="feed-cta" aria-haspopup="menu" data-onclick="mrMenu('feed-create')">Create campaign ${ficon('chev')}</button><div id="feed-create" class="feed-pop" role="menu" hidden>${(advertiser.catalog?['Sponsored Products','Onsite Display','Offsite','In-Store']:['Offsite','Video and CTV']).map(c=>`<button role="menuitem" data-onclick="mrCreate('${c}')">${c}</button>`).join('')}</div></div></div>`;
+}
+function pgHome(){
+  const s=MR.ui.scenario;
+  if(s==='new')return homeNew();
+  if(s==='lapsed')return homeLapsed();
+  const M=feedMetrics(),keys=['sales','roas','ctr','conv','impr'],m=MR.feedMetric,val=M.vals[m];
+  const tile=k=>{const v=M.vals[k];return `<button class="feed-kpi ${k===m?'on':''}" aria-pressed="${k===m}" data-onclick="mrFeedMetric('${k}')"><span>${FM[k].label}</span><strong>${v==null?stateChip('na'):FM[k].fmt(v)}${v==null?'':` <em>↑ ${FM[k].delta}</em>`}</strong></button>`};
+  const per=MR.feed==='30d'?['Last 30 days','Previous 30 days (example)']:['This week','Last week (example)'];
+  const cards=[stockCard(),budgetCard(),topCard(),itemsCard(),displayCard()].join('');
+  return `<div class="mr-feed">${feedHead('Daily feed','Updated today, 8:30 AM (mixed sources)')}
+   <p class="feed-lead">${ficon('spark')}<span>${feedSentence(M)}</span></p>
+   <div class="feed-chart-wrap"><div class="feed-legend"><span><i class="lg-this"></i>${per[0]}</span><span><i class="lg-prev"></i>${per[1]}</span><label class="feed-range"><select aria-label="Date range" data-onchange="mrFeedRange(this.value)"><option value="7d" ${MR.feed==='7d'?'selected':''}>Last 7 days vs last week</option><option value="30d" ${MR.feed==='30d'?'selected':''}>Last 30 days vs previous 30</option></select></label></div>${val==null?`<div class="feed-empty">${stateChip('na')}</div>`:feedChart(m,val)}</div>
+   <div class="feed-kpis" role="group" aria-label="Metric shown in the chart">${keys.map(tile).join('')}</div>
+   ${cards}${moreBlock()}</div>`;
+}
+function homeNew(){
+  const cat=advertiser.catalog,steps=[[cat?'Choose products':'Add your website destination',cat?'Group the products you want to advertise.':'Tell us where shoppers should land.',cat?"go('items','Saved Item Sets')":"go('planning','Campaign Setup')"],['Pick an audience','Start from a prebuilt audience or build your own.',"go('audiences','Audience Library')"],['Add creative','Upload or choose images and ads for review.',"go('creative','Creative Assets')"],['Create your first campaign','Review the setup and launch.',"go('planning','Campaign Setup')"]];
+  return `<div class="mr-feed">${feedHead('Get started','Welcome to Ad Center')}
+   <p class="feed-lead">${ficon('spark')}<span><b>Welcome, Riley.</b> Nothing has run yet, so there are no results to show. Set up your first campaign in four steps.</span></p>
+   ${fcard({icon:'bolt',kicker:'Set up your first campaign',title:'Four steps to launch',body:`<div class="feed-steps">${steps.map(([t,d,a],i)=>`<div class="feed-step"><span class="feed-rank">${i+1}</span><div><strong>${t}</strong><p>${d}</p></div><button class="feed-pill" data-onclick="${a}">${i===3?'Create campaign':'Start'}</button></div>`).join('')}</div>`})}
+   ${fcard({icon:'bars',kicker:'What you will see here',title:'Results and next steps appear once campaigns run',body:`<p class="feed-note" style="margin:0">Your daily feed will show performance, items running low on stock, and recommendations to review. Nothing is applied without your confirmation.</p>`})}</div>`;
+}
+function homeLapsed(){
+  const rows=allRows(),A=aggregate(rows,.9),acct=(advertiser&&advertiser.name)||'PepsiCo';
+  const body=rows.length?`<div class="tablewrap"><table class="feed-table"><thead><tr><th>Campaign</th><th>Status</th><th class="num">Ad-attributed sales</th><th class="num">ROAS</th><th></th></tr></thead><tbody>${rows.map(r=>{const c=calc(r,.9);return `<tr><td><button class="feed-link" data-onclick="mrViewCampaign('${r.id}')">${esc(shortName(r))}</button><span class="tag blue">${esc(r.channel)}</span></td><td>${typeof statusTag==='function'?statusTag(r.status):esc(r.status)}</td><td class="num">${c.sales.st==='ok'?money(c.sales.v):stateChip(c.sales.st)}</td><td class="num">${c.roas.st==='ok'?c.roas.v.toFixed(2)+'x':stateChip(c.roas.st)}</td><td class="num"><button class="feed-pill" data-onclick="mrViewCampaign('${r.id}')">View campaign</button></td></tr>`}).join('')}</tbody></table></div><p class="feed-note">Past results cover the last 90 days. Nothing has run in the last 30 days. Sample data.</p>`:'<p class="feed-note">No campaigns yet.</p>';
+  return `<div class="mr-feed">${feedHead('Daily feed','Updated today, 8:30 AM (mixed sources)')}
+   <p class="feed-lead">${ficon('spark')}<span><b>Welcome back, Riley.</b> No ${esc(acct)} campaigns are running right now. Your last results are below${A.hasAttr?`: ${gl(money(A.sales))} in ad-attributed sales at ${A.roas.toFixed(2)}x ROAS`:''}.</span></p>
+   ${fcard({icon:'bolt',kicker:'Campaigns are paused',title:'Pick up where you left off',action:['+ Create campaign',"go('planning','Campaign Setup')"],body})}
+   <div class="feed-end"><h3>Nothing else needs attention.</h3><p>We'll surface new items here once campaigns are running again.</p></div></div>`;
+}
+
+/* ---------- header: icons, account switcher, user menu (matches the Ad Center design) ---------- */
+function shapeHeader(){
+  const h=document.querySelector('header');if(!h||h.dataset.v2==='1')return;
+  const right=h.querySelector('.headright'),brand=h.querySelector('.brand'),acct=document.getElementById('accountpicker');
+  if(!right||!brand)return;
+  h.dataset.v2='1';h.classList.add('hdr-v2');
+  const dd=n=>[...right.querySelectorAll('.hx-dd')].find(d=>d.querySelector(`[data-hx-dd="${n}"]`));
+  const lang=dd('lang'),help=dd('help'),prod=dd('products'),prof=dd('profile'),fb=right.querySelector('[data-hx="feedback"]');
+  const marty=right.querySelector('.marty-launch'),bell=right.querySelector('.nb-wrap');
+  /* All products becomes the app launcher at the far left */
+  if(prod){prod.classList.add('hdr-launch');h.insertBefore(prod,brand);const t=prod.querySelector('.hx-trigger');if(t){t.setAttribute('aria-label','All products');t.innerHTML=ficon('grid')}}
+  /* move Language and Feedback into the Help menu */
+  if(help){
+    const menu=help.querySelector('.hx-menu');
+    if(menu&&!menu.querySelector('.hdr-more')){
+      const more=document.createElement('div');more.className='hdr-more';
+      more.innerHTML='<div class="hx-label">More</div><button type="button" class="hx-item" role="menuitem" data-hx="feedback"><span class="hx-text">Send feedback</span></button>';
+      if(lang){const lm=lang.querySelector('.hx-menu');if(lm){const lab=document.createElement('div');lab.className='hx-label';lab.textContent='Language';more.appendChild(lab);[...lm.querySelectorAll('.hx-item')].forEach(i=>more.appendChild(i.cloneNode(true)))}}
+      menu.appendChild(more);
+    }
+    const t=help.querySelector('.hx-trigger');if(t){t.setAttribute('aria-label','Help');t.innerHTML=ficon('helpc')}
+  }
+  if(lang)lang.hidden=true;if(fb)fb.hidden=true;
+  const gear=document.createElement('button');gear.type='button';gear.className='hx-trigger hdr-gear';gear.setAttribute('aria-label','Account settings');gear.setAttribute('title','Account settings');gear.setAttribute('data-onclick',"go('settings','Notification Preferences')");gear.innerHTML=ficon('gear');
+  if(prof){const t=prof.querySelector('.hx-trigger');if(t){t.innerHTML=ficon('user')+'<span class="hdr-caret">'+ficon('chev')+'</span>';t.classList.add('hdr-user')}}
+  if(acct){acct.classList.add('hdr-acct')}
+  /* order: Marty, notifications, help, settings, account, user */
+  [marty,bell,help,gear,acct,prof].forEach(e=>{if(e)right.appendChild(e)});
+  const pl=h.querySelector('.product-label');if(pl)pl.hidden=true;
+}
+
+/* ---------- render takeover ---------- */
 const MEAS_OLD=['Brand Insights','Media Effectiveness','Data + Tools'];
+const renderBefore4=render;
+function pageViewPatch(){
+  if(!(state.section==='campaigns'&&state.page==='All Campaigns')||MR.ui.pv!=='sep')return;
+  const m=document.getElementById('main'),tbl=m&&m.querySelector('table.campaign-table');if(!tbl)return;
+  let sec=tbl.closest('section.panel');if(sec&&!sec.querySelector('.campaign-chartarea'))sec.outerHTML=separateTables();
+}
 render=function(){
   const s=state.section,p=state.page;let h=null;
-  if(s==='measurement'&&!MEAS_OLD.includes(p))h=p==='Insights Explorer'?pgExplorer():p==='My Reports'?pgReports():p==='Measurement Studies'?pgStudies():p==='Experimentation'?pgExpOverview():pgOverview();
+  if(s==='home')h=pgHome();
+  else if(s==='measurement'&&!MEAS_OLD.includes(p))h=p==='Insights Explorer'?pgExplorer():p==='My Reports'?pgReports():p==='Measurement Studies'?pgStudies():p==='Experimentation'?pgExpOverview():pgOverview();
   else if(s==='mr')h=(MRPAGES[p]||pgOverview)();
+  document.body.classList.toggle('on-home',s==='home');
   if(h!==null){
     renderNav();
     document.getElementById('main').innerHTML=h+'<div class="foot">Walmart Connect Ad Center · Proposed experience concept · Concept · sample data: all metrics, studies, forecasts, and recommendations are illustrative.</div>';
     refreshContextChrome();
     const d=document.querySelector('.mr-cols');if(d)d.addEventListener('toggle',()=>{MR.colsOpen=d.open});
-  }else{renderBeforeNav();tidyOld()}
+  }else{renderBefore4();tidyOld();pageViewPatch()}
+  shapeHeader();syncMasthead();
 };
+let rsz;window.addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(state.section==='home')render()},150)});
+ensurePanel();
 render();
 })();
 </script>
