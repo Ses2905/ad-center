@@ -390,14 +390,14 @@ function scopeBar(){let set=itemSets.find(s=>s.id===state.itemSetId),aud=connect
 function journeyPath(active){return `<div class="journey-path" aria-label="Connected workflow">${['Growth opportunity','Media plan','Shared inputs','Campaign setup','Measurement'].map((t,i)=>`<span class="${i===active?'active':''}">${i+1}. ${t}</span>${i<4?'<span aria-hidden="true">›</span>':''}`).join('')}</div>`}
 const oldMix=mix;mix=function(forecast=false){return journeyPath(1)+scopeBar()+oldMix(forecast)+`<section class="panel pad"><div class="panelhead"><div><h2>Prepare Your Campaign Inputs</h2><p class="small">Selections stay attached to this plan.</p></div>${btn('Continue to campaign setup →','campaignHandoff()',true)}</div>${campaignSharedApps()}</section>`};
 const oldPlans=plans;plans=function(){return oldPlans()+scopeBar()};
-brand=function(){if(!advertiser.catalog)return title('Brand Insights','Retail growth signals require a brand selling at Walmart.')+`<section class="panel pad"><h2>Start With Your Advertising Opportunity</h2><p class="desc">This advertiser profile has no Walmart product catalog. Use eligible audience and media signals to plan your reach.</p><div class="cardaction">${btn('Explore audience →',"go('audiences')")}${btn('Build media plan →',"go('planning','Budget + Media Mix')",true)}</div></section>`;return title('Brand Insights','Find where your business has headroom, then build a plan to pursue it.',btn('Create media plan →',"startGrowthPlan('new-buyers')",true))+journeyPath(0)+`<div class="toolbar"><label>Brand <select aria-label="Brand"><option>PepsiCo</option></select></label><label>Category <select aria-label="Brand category"><option>Personal care</option></select></label><span class="small right">Last 90 days · Illustrative retail signals</span></div><section class="panel pad"><div class="panelhead"><div><span class="mini-label">Brand Insights Portal · Concept</span><h2 style="margin-top:10px">Where Can My Business Grow?</h2><p class="desc">Retail growth signals complement your advertising results.</p></div><button class="linkbutton" data-onclick="bipDefinitions()">Definitions + coverage ⓘ</button></div><div class="signal-grid">${[
+brand=function(){if(!advertiser.catalog)return title('Brand Insights','Retail growth signals require a brand selling at Walmart.')+`<section class="panel pad"><h2>Start With Your Advertising Opportunity</h2><p class="desc">This advertiser profile has no Walmart product catalog. Use eligible audience and media signals to plan your reach.</p><div class="cardaction">${btn('Explore audience →',"go('audiences')")}${btn('Build media plan →',"go('planning','Budget + Media Mix')",true)}</div></section>`;return title('Brand Insights','Find where your business has headroom, then build a plan to pursue it.',btn('Create media plan →',"startGrowthPlan('new-buyers')",true))+journeyPath(0)+`<div class="toolbar"><label>Brand <select aria-label="Brand"><option>PepsiCo</option></select></label><label>Category <select aria-label="Brand category"><option>Salty snacks</option><option>Carbonated soft drinks</option><option>Sports drinks</option></select></label><span class="small right">Last 90 days · Illustrative retail signals</span></div><section class="panel pad"><div class="panelhead"><div><span class="mini-label">Brand Insights Portal · Concept</span><h2 style="margin-top:10px">Where Can My Business Grow?</h2><p class="desc">Retail growth signals complement your advertising results.</p></div><button class="linkbutton" data-onclick="bipDefinitions()">Definitions + coverage ⓘ</button></div><div class="signal-grid">${[
 ['Category Penetration','12.8%','Share of category purchasers who bought your brand.','+0.6 percentage points vs. prior period','penetration'],
 ['Category Reach','2.4M','Unique households reached through organic + paid touchpoints.','Illustrative combined household measure','reach'],
 ['New + Repeat Buyers','34% / 66%','Share of brand purchasers classified as new or repeat.','Buyer definition and lookback apply','buyers'],
 ['Organic Discovery','In definition','How easily shoppers find your brand in organic search.','Proposed signal · No fabricated value','discovery']
-].map(([h,v,d,n,k])=>`<article class="panel signal-card"><span class="mini-label">${h}</span><div class="signal-value">${v}</div><p>${d}</p><p class="small" style="margin-top:10px">${n}</p><button class="linkbutton" data-onclick="bipSignal('${k}')">Explore signal →</button></article>`).join('')}</div><p class="small">Combined reach requires a shared identity foundation; this is an illustrative future-state measure, not a sum of channel audiences. These signals do not establish advertising incrementality.</p></section><div class="grid equal" style="margin-top:20px"><section class="panel pad"><span class="tag blue">Growth opportunity</span><h2 style="margin-top:14px">Strong Ad Efficiency. More Room for New Buyers.</h2><p class="desc">Explore acquisition beyond your current demand. Validate audience fit, assortment readiness, and incremental impact before expanding investment.</p><div class="splitstat"><div><strong>6.98x</strong><span>Sponsored Products ROAS · 14-day click</span></div><div><strong>34%</strong><span>New buyer share · Retail measure</span></div></div>${btn('Build an acquisition plan →',"startGrowthPlan('new-buyers')",true)}</section><section class="panel pad"><span class="tag blue">Growth opportunity</span><h2 style="margin-top:14px">Explore Advertising Headroom</h2><p class="desc">Compare category penetration and current media investment to identify a testable opportunity. Low investment alone does not prove more spend will work.</p><div style="margin:24px 0" class="method">Next step: form a hypothesis, forecast a scenario, and define a measurement plan.</div>${btn('Plan a growth test →',"startGrowthPlan('headroom')")}</section></div><div class="callout"><div><h3>Go Deeper Into Shopper + Retail Intelligence</h3><p>Explore how eligible Scintilla insights could extend this view. Access, shared definitions, and integration scope remain to be established.</p></div>${btn('Explore Scintilla connection →','scintillaConnection()')}</div>`};
+].map(([h,v,d,n,k])=>`<article class="panel signal-card"><span class="mini-label">${h}</span><div class="signal-value">${v}</div><p>${d}</p><p class="small" style="margin-top:10px">${n}</p><button class="linkbutton" data-onclick="bipSignal('${k}')">Explore signal →</button></article>`).join('')}</div><p class="small">Combined reach requires a shared identity foundation; this is an illustrative future-state measure, not a sum of channel audiences. These signals do not establish advertising incrementality.</p></section><div class="grid equal" style="margin-top:20px"><section class="panel pad"><span class="tag blue">Growth opportunity</span><h2 style="margin-top:14px">Strong ad efficiency, with room to reach new buyers</h2><p class="desc">Explore acquisition beyond your current demand. Validate audience fit, assortment readiness, and incremental impact before expanding investment.</p><div class="splitstat"><div><strong>6.98x</strong><span>Sponsored Products ROAS · 14-day click</span></div><div><strong>34%</strong><span>New buyer share · Retail measure</span></div></div>${btn('Build an acquisition plan →',"startGrowthPlan('new-buyers')",true)}</section><section class="panel pad"><span class="tag blue">Growth opportunity</span><h2 style="margin-top:14px">Explore Advertising Headroom</h2><p class="desc">Compare category penetration and current media investment to identify a testable opportunity. Low investment alone does not prove more spend will work.</p><div style="margin:24px 0" class="method">Next step: form a hypothesis, forecast a scenario, and define a measurement plan.</div>${btn('Plan a growth test →',"startGrowthPlan('headroom')")}</section></div><div class="callout"><div><h3>Go Deeper Into Shopper + Retail Intelligence</h3><p>Explore how eligible Scintilla insights could extend this view. Access, shared definitions, and integration scope remain to be established.</p></div>${btn('Explore Scintilla connection →','scintillaConnection()')}</div>`};
 function bipDefinitions(){modal('Brand Signal Definitions','<div style="margin-top:20px">'+[['Category penetration','Brand purchasers ÷ category purchasers in the selected category and period.'],['Category reach','Unique households reached through paid + organic touchpoints. Requires identity alignment and deduplication.'],['New + repeat buyers','New: no brand purchase in the defined lookback. Repeat: observed prior purchase. The production lookback must be explicit.'],['Organic discovery','Proposed search visibility signal. Definition and governance remain to be validated.']].map(([h,d])=>`<div class="activity-row"><h3>${h}</h3><p>${d}</p></div>`).join('')+'</div><div class="method">Source framing: BIP leadership concept. Values in this mockup are illustrative, not POC results. Scintilla convergence is a proposed future connection.</div>')}
-function bipSignal(k){if(k==='discovery'){modal('Organic Discovery','<p style="margin:20px 0">This signal is still being defined. The concept reserves a place for organic visibility without presenting an unsupported score.</p>');return}modal('Explore '+({penetration:'Category Penetration',reach:'Category Reach',buyers:'New + Repeat Buyers'}[k]),'<p class="desc" style="margin-top:16px">PepsiCo · Personal care · Last 90 days · Illustrative</p><div class="detail-grid"><div>Question<strong>'+({penetration:'Which categories have headroom?',reach:'Are we reaching beyond existing demand?',buyers:'Are we growing the customer base?'}[k])+'</strong></div><div>Next step<strong>Define an audience + test a growth hypothesis</strong></div></div><div class="method">Business context and attributed campaign outcomes use different populations and definitions. Validate the opportunity before changing investment.</div>',btn('Explore audience',"closeModal();go('audiences')")+btn('Create linked plan',"startGrowthPlan('new-buyers')",true))}
+function bipSignal(k){if(k==='discovery'){modal('Organic Discovery','<p style="margin:20px 0">This signal is still being defined. The concept reserves a place for organic visibility without presenting an unsupported score.</p>');return}modal('Explore '+({penetration:'Category Penetration',reach:'Category Reach',buyers:'New + Repeat Buyers'}[k]),'<p class="desc" style="margin-top:16px">PepsiCo · Salty snacks · Last 90 days · Illustrative</p><div class="detail-grid"><div>Question<strong>'+({penetration:'Which categories have headroom?',reach:'Are we reaching beyond existing demand?',buyers:'Are we growing the customer base?'}[k])+'</strong></div><div>Next step<strong>Define an audience + test a growth hypothesis</strong></div></div><div class="method">Business context and attributed campaign outcomes use different populations and definitions. Validate the opportunity before changing investment.</div>',btn('Explore audience',"closeModal();go('audiences')")+btn('Create linked plan',"startGrowthPlan('new-buyers')",true))}
 function startGrowthPlan(key){connected.selection.opportunity=key;advertiser.goal=key==='new-buyers'?'Acquire new shoppers':'Drive sales';advertiser.measure=key==='new-buyers'?'New-to-brand shoppers':'Incremental sales';state.source=true;state.planName=key==='new-buyers'?'New buyer growth plan':'Category headroom test';persistConnected();persistAdvertiser();savePlanData();closeModal();go('planning','Budget + Media Mix');toast('Growth hypothesis linked to your plan')}
 fromInsight=function(){startGrowthPlan('new-buyers')};
 function filteredAudiences(){return connected.audiences.filter(a=>(audienceTab==='All audiences'||a.owner===audienceTab)&&(audienceStatus==='All statuses'||a.status===audienceStatus)&&(a.name+' '+a.id+' '+a.include).toLowerCase().includes(audienceQuery.toLowerCase()))}
@@ -1021,7 +1021,7 @@ function ssFlowView(){return '<div style="display:flex;align-items:center;gap:12
 function metricDefinitions(){const rows=[['Spend','Campaign, ad group, item','Not applicable','Not applicable','Measured','Zero spend, or no delivery in period'],['Impressions','Campaign, placement','Not applicable','Not applicable','Measured. Not deduplicated across media','Zero delivery, or outside eligible placements'],['Attributed sales','Campaign, item, channel','Online sales; gross, before returns','14-day click, channel-specific','Measured, attributed','Suppressed or not yet matured; see data status'],['ROAS','Campaign, channel','Attributed sales ÷ spend','Same as attributed sales','Derived from attributed sales','Not calculated: sales or spend missing'],['Incremental sales','Study or test','Net of baseline','Study design and window','Modeled counterfactual with uncertainty','Not available: no study run']];return '<section class="panel pad metric-defs" aria-label="Metric definitions"><h2 style="margin-top:0">Metric definitions</h2><p class="small">Sales shown here are gross attributed sales unless labeled net. Blank values mean the metric is suppressed, not yet matured, or not available. They never mean zero.</p><div class="tablewrap"><table><thead><tr><th>Metric</th><th>Counted at</th><th>Sales included</th><th>Attribution</th><th>Measured or modeled</th><th>Blank means</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>'}
 (function(){const rv=reportView;reportView=function(){return metricDefinitions()+rv()}})();
 function eligibilityCard(){const items=[['Multivitamin Bites 60ct','Eligible','Image, price, and stock complete'],['Hip & Joint Bites','Eligible','Image, price, and stock complete'],['Calming Bites for Dogs','Needs attention','Missing product image. Add one before launch to avoid a blocked item.']];return '<section class="panel pad gap-card" aria-label="Product eligibility"><h2 style="margin-top:0">Product eligibility and catalog health</h2><p class="small">Checked against your catalog. Items that need attention will not be eligible to serve until fixed.</p><div class="tablewrap"><table><thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead><tbody>'+items.map(r=>'<tr><td>'+r[0]+'</td><td><span class="tag '+(r[1]==='Eligible'?'green':'')+'">'+r[1]+'</span></td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table></div></section>'}
-function digitalShelfCard(){const rows=[['Grocery','12.8%','+0.6 pts'],['Household essentials','9.4%','+0.2 pts'],['Pet food','6.1%','-0.3 pts']];return '<section class="panel pad gap-card" aria-label="Share of digital shelf"><div class="panelhead"><div><h2>Share of digital shelf</h2><p class="small">Business context, not ad impact. Illustrative. Source: category sales, last 30 days to Oct 20, 2026.</p></div></div><div class="tablewrap"><table><thead><tr><th>Category</th><th>Your share</th><th>Change vs prior period</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table></div></section>'}
+function digitalShelfCard(){const rows=[['Salty snacks','12.8%','+0.6 pts'],['Carbonated soft drinks','9.4%','+0.2 pts'],['Sports drinks','6.1%','-0.3 pts']];return '<section class="panel pad gap-card" aria-label="Share of digital shelf"><div class="panelhead"><div><h2>Share of digital shelf</h2><p class="small">Business context, not ad impact. Illustrative. Source: category sales, last 30 days to Oct 20, 2026.</p></div></div><div class="tablewrap"><table><thead><tr><th>Category</th><th>Your share</th><th>Change vs prior period</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</tbody></table></div></section>'}
 (function(){const pr=advertiserProfile;advertiserProfile=function(){pr();const m=document.querySelector('#overlay .modal');if(false)m.insertAdjacentHTML('beforeend','<div class="future-state-list" style="margin-top:16px"><h3>Later, not in this pilot</h3><p class="small">Role-based permissions, billing and payments, and API access are future-state items. They appear here so the roadmap is visible.</p><span class="future-tag">Roles</span><span class="future-tag">Billing</span><span class="future-tag">API access</span></div>')}})();
 (function(){const r2=render;render=function(){r2();const m=document.getElementById('main');if(m&&state.section==='measurement'&&state.page==='Brand Insights'&&advertiser.catalog&&!m.querySelector('.digital-shelf-card')){const g=m.querySelector('.grid');if(g)g.insertAdjacentHTML('beforebegin',digitalShelfCard().replace('class="panel pad gap-card"','class="panel pad gap-card digital-shelf-card"'))}};})();
 (function(){
@@ -1457,7 +1457,7 @@ render();
  const NAV_INFO={
   'Home':['Your daily summary: performance, alerts, recommendations, and to-dos for this account.'],
   'Campaigns':['Create, manage, and optimize campaigns across every channel.',['All campaigns','Campaign groups','Ad groups']],
-  'Performance':['See how your media is doing and why.',['Overview of results','Insights by channel and brand','Custom reports','Measurement studies']],
+  'Performance':['See how your media is doing and why.',['Overview of results','Insights: media, brand, and optimizations','Custom reports','Measurement studies']],
   'Recommendations':['Suggested budget, bid, keyword, and audience changes, each with its expected impact.'],
   'Audience':['Build, save, and reuse audiences from Walmart shopper signals.'],
   'Item Sets':['Save groups of products, browse your catalog, and diagnose item-level performance.',['Saved item sets','Product catalog','Item diagnostics']],
@@ -1789,7 +1789,7 @@ render();
    <div class="pf-row">
     <section class="hx-card"><div class="pf-card-title"><h2>Sales lift by channel</h2><span class="pf-note">From completed studies</span></div><p class="pf-sub">Each channel is measured on its own. Lift is not additive across channels.</p>
      <div class="pf-bars">${lifts.map(([c,v])=>`<div class="pf-bar"><span>${c}</span><div class="track"><div class="fill" style="width:${(v/20*100).toFixed(1)}%"></div></div><b>${v.toFixed(1)}%</b></div>`).join('')}</div></section>
-    <section class="hx-card"><div class="pf-card-title"><h2>Methodology mix</h2><button class="linkbutton" data-onclick="go('measurement','Measurement Studies')">Measurement marketplace →</button></div><p class="pf-sub">How results on this page are measured.</p>
+    <section class="hx-card"><div class="pf-card-title"><h2>Methodology mix</h2><button class="linkbutton" data-onclick="go('measurement','Measurement Studies')">Measurement studies →</button></div><p class="pf-sub">How results on this page are measured.</p>
      <ul class="pf-method"><li>Sales lift study · first-party<small>2 in flight</small></li><li>Brand lift study · third-party<small>1 in flight</small></li><li>Marketing mix model (WAMM)<small>Refreshed monthly</small></li><li>Geo holdout<small>4 regions in flight</small></li><li>Path to conversion<small>Active · 14-day window</small></li></ul>
      <div class="pf-partners"><div class="pf-partner"><div><strong>Retail measurement partner</strong><small>Third-party sales measurement</small></div><span class="pf-pill">Connected</span></div><div class="pf-partner"><div><strong>Brand lift partner</strong><small>Survey-based brand metrics</small></div><span class="pf-pill">Connected</span></div></div></section>
    </div>`;
@@ -1811,7 +1811,7 @@ render();
   {n:'Snacks halo · Basket affinity',type:'Basket affinity analysis',status:['Draft','gray'],dates:'Not scheduled',res:'—'}
  ];
  studies=function(){
-  return `<div class="pf-head"><div><h1>Measurement marketplace</h1><p>Request custom measurement studies and incrementality reports run by the Walmart Connect analytics team. Eligibility, method, and pricing are confirmed before any study starts.</p></div><span class="pf-note">Pricing and turnaround are illustrative.</span></div>
+  return `<div class="pf-head"><div><h1>Measurement studies</h1><p>Browse the measurement marketplace to request custom studies and incrementality reports run by the Walmart Connect analytics team. Eligibility, method, and pricing are confirmed before any study starts.</p></div><span class="pf-note">Pricing and turnaround are illustrative.</span></div>
    <div class="mk-grid">${OFFERS.map(o=>`<article class="hx-card mk-card"><div class="mk-top"><span class="mk-icon">${o.icon}</span>${o.badge?`<span class="pf-pill ${o.badge[1]}">${o.badge[0]}</span>`:''}</div><h3>${o.t}</h3><p>${o.d}</p><div class="mk-meta"><div><span>Turnaround</span><b>${o.turn}</b></div><div><span>Starting at</span><b>${o.price}</b></div></div><button type="button" class="mk-btn" data-pf="request:${o.k}">Request study</button></article>`).join('')}</div>
    <section class="hx-card mk-studies"><div class="pf-card-title"><h2>Your studies</h2><span class="pf-note">${myStudies.length} studies · ${scope()}</span></div>
     <table><thead><tr><th>Study</th><th>Type</th><th>Status</th><th>Dates</th><th>Result</th></tr></thead><tbody>${myStudies.map(s=>`<tr><td><strong>${esc(s.n)}</strong></td><td>${esc(s.type)}</td><td><span class="pf-pill ${s.status[1]}">${s.status[0]}</span></td><td>${esc(s.dates)}</td><td>${esc(s.res)}</td></tr>`).join('')}</tbody></table></section>`;
@@ -1900,7 +1900,7 @@ render();
  document.addEventListener('input',e=>{const t=e.target.closest('[data-pf="f:q"]');if(!t)return;rb.q=t.value;reRB()});
 
  /* subnav label */
- const rPrev=render;render=function(){rPrev();document.querySelectorAll('nav.measurement-subnav button').forEach(b=>{const x=b.textContent.trim();if(x==='Studies'||x==='Measurement')b.textContent='Measurement marketplace'})};
+ const rPrev=render;render=function(){rPrev();document.querySelectorAll('nav.measurement-subnav button').forEach(b=>{const x=b.textContent.trim();if(x==='Studies'||x==='Measurement'||x==='Measurement marketplace')b.textContent='Measurement studies'})};
  render();
 })();
 </script>
@@ -1971,7 +1971,7 @@ header .marty-launch .marty-mark{background:var(--wc-gradient) !important;border
 <script>
 /* Brand pass that runs after every render: sentence case for headings, tabs, nav, table headers; 3/4-height units on data points. */
 (function(){
- const KEEP=new Set(['Walmart','Connect','Ad','Center','PepsiCo','Pepsi','Doritos','Gatorade','Cheetos','Tostitos','Quaker','Starry','bubly','Mountain','Dew','Riley','Chen','Marty','Harbor','Outdoor','Co.','Sponsored','Products','Onsite','Offsite','Display','In-Store','Video','CTV','WAMM','MMM','ROAS','iROAS','CTR','CPC','CSV','XLS','XLSX','Lightbox','I','Q1','Q2','Q3','Q4','January','February','March','April','May','June','July','August','September','October','November','December','Jan','Feb','Mar','Apr','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Mon','Tue','Wed','Thu','Fri','Sat','Sun','API']);
+ const KEEP=new Set(['Walmart','Connect','PepsiCo','Pepsi','Doritos','Gatorade','Cheetos','Tostitos','Quaker','Starry','bubly','Mountain','Dew','Riley','Chen','Marty','Harbor','Outdoor','Co.','Sponsored','Products','Onsite','Offsite','Display','In-Store','Video','CTV','WAMM','MMM','ROAS','iROAS','CTR','CPC','CSV','XLS','XLSX','Lightbox','I','Q1','Q2','Q3','Q4','January','February','March','April','May','June','July','August','September','October','November','December','Jan','Feb','Mar','Apr','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Mon','Tue','Wed','Thu','Fri','Sat','Sun','API']);
  const PHRASES=[['Sponsored Products'],['Onsite Display'],['Offsite Display'],['Walmart Connect'],['Ad Center'],['Brand WAMM Media Planner'],['Media Planner Lite'],['Media Planner Premium'],['MMM Data Portal'],['Request Manager'],['Data Clean Room'],['Game Day'],['Pepsi Zero Sugar'],['Insights Explorer'],['Brand Insights'],['Media Performance Insights'],['Media Effectiveness'],['Lightbox Creative']].map(p=>p[0]);
  function sentence(t){
   if(!t||t.length>90||!/[a-z]/.test(t))return t;
@@ -1996,6 +1996,183 @@ header .marty-launch .marty-mark{background:var(--wc-gradient) !important;border
  const pass=()=>{try{caseify(document);units(document)}catch(e){}};
  const r=render;render=function(){r();pass()};
  new MutationObserver(()=>{clearTimeout(pass.t);pass.t=setTimeout(pass,30)}).observe(document.getElementById('main'),{childList:true,subtree:true});
+ render();
+})();
+</script>
+
+<style>
+/* ===== Consistent filters + dropdowns (site-wide) ===== */
+main select,.modal select{-webkit-appearance:none;appearance:none;height:38px !important;min-height:0 !important;padding:0 34px 0 12px !important;border:1px solid #cfd6e2 !important;border-radius:8px !important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23001e60' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/12px !important;font-size:13px !important;color:#001e60 !important;min-width:150px;box-shadow:none !important;line-height:36px}
+main select:hover,.modal select:hover{border-color:#8ea3c2 !important}
+main input[type=search],main input[type=text],main input:not([type]),main textarea{height:38px;border:1px solid #cfd6e2;border-radius:8px;padding:0 12px;font-size:13px;color:#001e60;background:#fff}
+main textarea{height:auto;padding:10px 12px}
+main .toolbar label,main .toolbar>span.label{font-size:12.5px;color:#4f5b70;display:inline-flex;align-items:center;gap:8px}
+main .toolbar{gap:12px;flex-wrap:wrap}
+/* ===== Insights ===== */
+.in-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.in-head h1{margin:0}
+.in-head p{margin:6px 0 0;color:#4f5b70;font-size:14px;max-width:760px;line-height:1.5}
+.in-tabs{display:flex;gap:28px;border-bottom:1px solid #e2e6ee;margin-bottom:20px}
+.in-tabs button{border:0;background:none;border-radius:0;padding:12px 2px 13px;font-size:15px;color:#4f5b70;display:inline-flex;align-items:center;gap:8px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+.in-tabs button:hover{color:#001e60;background:none}
+.in-tabs button.on{color:#001e60;font-weight:600;border-bottom-color:#4dbdf5}
+.in-tabs .cnt{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:#eaf7fe;color:#001e60}
+.in-filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1px solid #e2e6ee;border-radius:12px;background:#fff;margin-bottom:20px}
+.in-filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#4f5b70;font-weight:600}
+.in-filters .grow{flex:1;min-width:220px}
+.in-filters .grow input{width:100%}
+.in-filters .note{font-size:12px;color:#4f5b70;margin-left:auto;align-self:center}
+.in-chan{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.in-chan button{display:inline-flex;align-items:center;gap:8px;border:1px solid #d5dbe6;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;color:#001e60;cursor:pointer}
+.in-chan button:hover{border-color:#8ea3c2;background:#fff}
+.in-chan button.on{background:#001e60;border-color:#001e60;color:#fff}
+.in-chan button.on .n{background:rgba(255,255,255,.18);color:#fff}
+.in-chan .dot{width:8px;height:8px;border-radius:50%}
+.in-chan .n{font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;background:#eaf7fe;color:#001e60}
+.in-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.in-kpi{padding:16px 18px}
+.in-kpi span{display:block;font-size:12px;color:#4f5b70}
+.in-kpi strong{display:block;font-size:22px;font-weight:600;color:#001e60;margin-top:6px;font-variant-numeric:tabular-nums}
+.in-kpi small{font-size:11.5px;color:#4f5b70}
+.in-table{padding:0;overflow:hidden}
+.in-table .head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #eef1f5}
+.in-table .head h2{font-size:16px;margin:0}
+.in-table .wrap{overflow-x:auto}
+.in-table table{width:100%;border-collapse:collapse;font-size:13px}
+.in-table th{font-size:12px;font-weight:600;color:#4f5b70;text-align:left;padding:11px 14px;border-bottom:1px solid #e2e6ee;white-space:nowrap;background:#fafcff}
+.in-table td{padding:13px 14px;border-bottom:1px solid #eef1f5;color:#001e60;white-space:nowrap;vertical-align:middle}
+.in-table th.n,.in-table td.n{text-align:right;font-variant-numeric:tabular-nums}
+.in-table tr:hover td{background:#fafcff}
+.in-table .camp strong{display:block;font-weight:600}
+.in-table .camp small{display:block;font-size:11.5px;color:#4f5b70;margin-top:2px}
+.in-table .muted{color:#4f5b70}
+.pace{display:flex;flex-direction:column;gap:5px;min-width:130px}
+.pace .bar{position:relative;height:6px;background:#eef1f5;border-radius:4px}
+.pace .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#4dbdf5}
+.pace .exp{position:absolute;top:-3px;bottom:-3px;width:2px;background:#001e60;border-radius:1px}
+.pace span{font-size:11.5px;color:#4f5b70;display:flex;justify-content:space-between;gap:8px}
+.pace b{font-weight:600}
+.pace b.ok{color:#1a7f37}.pace b.hi{color:#9a5b00}.pace b.lo{color:#b42318}
+.in-foot{padding:12px 20px;font-size:11.5px;color:#4f5b70}
+.in-explore{border:0;background:none;color:#0053e2;font-weight:600;font-size:12.5px;cursor:pointer;padding:0;white-space:nowrap}
+/* optimizations */
+.op-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.op-bar .sum{margin-left:auto;font-size:13px;color:#4f5b70}
+.op-bar .sum b{color:#1a7f37}
+.op-list{display:flex;flex-direction:column;gap:12px}
+.op{display:grid;grid-template-columns:44px minmax(0,1fr) 190px 210px;gap:18px;align-items:center;padding:18px 20px}
+.op .ico{width:44px;height:44px;border-radius:10px;background:#eaf7fe;display:grid;place-items:center}
+.op .ico svg{stroke:url(#wcGrad)}
+.op h3{font-size:15px;margin:0 0 4px;color:#001e60}
+.op p{margin:0;font-size:12.5px;color:#4f5b70;line-height:1.5}
+.op .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.op .imp{font-size:12px;color:#4f5b70}
+.op .imp strong{display:block;font-size:17px;color:#1a7f37;font-weight:600}
+.op .acts{display:flex;gap:8px;justify-content:flex-end}
+.op .acts button{border-radius:8px;padding:8px 14px;font-size:12.5px}
+.op.done{opacity:.6}
+.op .state{font-size:12px;font-weight:600;color:#1a7f37}
+@media(max-width:1200px){.in-kpis{grid-template-columns:repeat(3,1fr)}.op{grid-template-columns:44px 1fr;}.op .imp,.op .acts{grid-column:2}.op .acts{justify-content:flex-start}}
+</style>
+<script>
+/* ===== Insights rebuild: tabs, channel navigation, sales + pacing table, optimizations ===== */
+(function(){
+ const ins={tab:'media',ch:'All media',range:'30d',attr:'14-day click',q:'',opType:'All',opDone:{}};
+ const CHS=[['All media',null],['Sponsored Products','#4dbdf5'],['Onsite Display','#993ef4'],['Offsite','#0053e2'],['In-Store','#00d0cd']];
+ const RF={'7d':.23,'30d':1,'90d':3};
+ const money=v=>'$'+Math.round(v).toLocaleString();
+ const big=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':Math.round(v).toString();
+ const PACE={'cmp-101':[.92,.55],'cmp-102':[.61,.58],'cmp-103':[.48,.6],'cmp-104':[0,0],'cmp-105':[.7,.62],'cmp-106':[.41,.5],'cmp-107':[0,0],'cmp-108':[0,0]};
+ const BUDGET={'cmp-101':84000,'cmp-102':38000,'cmp-103':60000,'cmp-104':30000,'cmp-105':52000,'cmp-106':20000,'cmp-107':25000,'cmp-108':40000};
+ function rowsFor(){
+  const f=RF[ins.range];
+  return (typeof campaignRecords!=='undefined'?campaignRecords:[]).filter(r=>(ins.ch==='All media'||r.channel===ins.ch)&&r.name.toLowerCase().includes(ins.q.toLowerCase())).map(r=>{
+   const sp=r.spend*f/11*4,im=r.impressions*f/11*4,cl=r.clicks==null?null:r.clicks*f/11*4,sa=r.sales==null?null:r.sales*f/11*4*.58,ord=sa==null?null:sa/16.5;
+   const [spent,exp]=PACE[r.id]||[0,0];
+   return {...r,sp,im,cl,sa,ord,units:ord==null?null:ord*1.7,roas:sa&&sp?sa/sp:null,cvr:ord?[7.4,6.8,5.1,4.6,0,0,0,0][+r.id.slice(-1)-1]||null:null,ntb:sa?[34,41,28,22,0,0,52,0][+r.id.slice(-1)-1]||31:null,
+    reach:r.channel==='Offsite'?im/3.1:r.channel==='In-Store'?im/2.4:null,freq:r.channel==='Offsite'?3.1:r.channel==='In-Store'?2.4:null,stores:r.channel==='In-Store'?412:null,vtr:r.channel==='Offsite'?68:null,spent,exp,budget:BUDGET[r.id]};
+  });
+ }
+ function pace(r){
+  if(r.status!=='Active')return `<span class="muted">${r.status==='Paused'?'Paused':'Not started'}</span>`;
+  const d=r.spent-r.exp,lab=Math.abs(d)<.08?['On pace','ok']:d>0?['Ahead','hi']:['Behind','lo'];
+  return `<div class="pace"><div class="bar"><div class="fill" style="width:${Math.min(100,r.spent*100)}%"></div><div class="exp" style="left:${r.exp*100}%" title="Expected by now"></div></div><span><b class="${lab[1]}">${lab[0]}</b>${Math.round(r.spent*100)}% of ${money(r.budget)}</span></div>`;
+ }
+ const COLS={
+  'All media':[['Spend','n',r=>money(r.sp)],['Pacing','',pace],['Impressions','n',r=>big(r.im)],['Primary outcome','',r=>r.status==='Draft'||!r.sp?'<span class="muted">Starts when live</span>':r.sa!=null&&r.roas?`<strong>${money(r.sa)}</strong> <span class="muted">ad-driven sales · ${r.roas.toFixed(1)}x ROAS</span>`:r.channel==='Offsite'?`<strong>${big(r.reach)}</strong> <span class="muted">reach · ${r.freq} freq</span>`:r.channel==='In-Store'?`<strong>${big(r.reach)}</strong> <span class="muted">reach · ${r.stores} stores</span>`:'<span class="muted">Starts when live</span>']],
+  'Sponsored Products':[['Spend','n',r=>money(r.sp)],['Pacing','',pace],['Ad-driven sales','n',r=>r.sa?money(r.sa):'$0'],['ROAS','n',r=>r.roas?r.roas.toFixed(2)+'x':'—'],['Orders','n',r=>r.ord?Math.round(r.ord).toLocaleString():'0'],['Units','n',r=>r.units?Math.round(r.units).toLocaleString():'0'],['Conv. rate','n',r=>r.cvr?r.cvr.toFixed(1)+'%':'—'],['New-to-brand sales','n',r=>r.ntb?r.ntb+'%':'—']],
+  'Onsite Display':[['Spend','n',r=>money(r.sp)],['Pacing','',pace],['Impressions','n',r=>big(r.im)],['Ad-driven sales','n',r=>r.sa?money(r.sa):'$0'],['ROAS','n',r=>r.roas?r.roas.toFixed(2)+'x':'—'],['Orders','n',r=>r.ord?Math.round(r.ord).toLocaleString():'0'],['New-to-brand sales','n',r=>r.ntb?r.ntb+'%':'—'],['CTR','n',r=>r.cl&&r.im?(r.cl/r.im*100).toFixed(2)+'%':'—']],
+  'Offsite':[['Spend','n',r=>money(r.sp)],['Pacing','',pace],['Impressions','n',r=>big(r.im)],['Reach','n',r=>r.reach?big(r.reach):'—'],['Frequency','n',r=>r.freq||'—'],['Video completion','n',r=>r.vtr?r.vtr+'%':'—'],['CTR','n',r=>r.cl&&r.im?(r.cl/r.im*100).toFixed(2)+'%':'—'],['Sales lift','',()=>'<span class="muted">Study in flight</span>']],
+  'In-Store':[['Spend','n',r=>money(r.sp)],['Pacing','',pace],['Impressions','n',r=>big(r.im)],['Reach','n',r=>r.reach?big(r.reach):'—'],['Frequency','n',r=>r.freq||'—'],['Stores live','n',r=>r.stores||'—'],['Sales lift','',()=>'<span class="muted">Available via measurement study</span>']]
+ };
+ function kpis(R){
+  const sum=k=>R.reduce((a,r)=>a+(r[k]||0),0),sp=sum('sp'),sa=sum('sa'),live=R.filter(r=>r.status==='Active');
+  const behind=live.filter(r=>r.spent-r.exp<-.08).length,ahead=live.filter(r=>r.spent-r.exp>.08).length;
+  const salesCh=ins.ch==='All media'||['Sponsored Products','Onsite Display'].includes(ins.ch);
+  const k=(l,v,s)=>`<div class="hx-card in-kpi"><span>${l}</span><strong>${v}</strong><small>${s}</small></div>`;
+  return `<div class="in-kpis">${k('Spend',money(sp),R.length+(R.length===1?' campaign':' campaigns'))}${salesCh?k('Ad-driven sales',money(sa),ins.ch==='All media'?'Sponsored Products + Display':'14-day click'):k('Reach',big(sum('reach')),'Deduplicated within channel')}${salesCh?k('ROAS',sa&&sp?(sa/R.filter(r=>r.sa!=null).reduce((a,r)=>a+r.sp,0)).toFixed(1)+'x':'—','Where sales are attributed'):k('Avg. frequency',(R.find(r=>r.freq)||{}).freq||'—','Per reached household')}${k('Active campaigns',live.length,(R.length-live.length)+' paused or draft')}${k('Pacing alerts',behind+ahead,behind+' behind · '+ahead+' ahead')}</div>`;
+ }
+ function mediaTab(){
+  const all=(typeof campaignRecords!=='undefined'?campaignRecords:[]);
+  const R=rowsFor(),cols=COLS[ins.ch];
+  const nav=`<div class="in-chan" role="tablist" aria-label="Media">${CHS.filter(([c])=>advertiser.catalog||['All media','Offsite'].includes(c)).map(([c,col])=>{const n=c==='All media'?all.length:all.filter(r=>r.channel===c).length;return `<button type="button" role="tab" aria-selected="${ins.ch===c}" class="${ins.ch===c?'on':''}" data-in="ch:${c}">${col?`<i class="dot" style="background:${col}"></i>`:''}${c}<span class="n">${n}</span></button>`}).join('')}</div>`;
+  const body=R.length?R.map(r=>`<tr><td class="camp"><strong>${esc(r.name)}</strong><small>${esc(r.channel)} · ${esc(r.status)} · ${esc(r.objective)}</small></td>${cols.map(([,cl,fn])=>`<td class="${cl}">${fn(r)}</td>`).join('')}<td class="n"><button type="button" class="in-explore" data-in="explore:${r.id}">Explore insights →</button></td></tr>`).join(''):`<tr><td colspan="${cols.length+2}" class="muted">No campaigns match.</td></tr>`;
+  return nav+kpis(R)+`<section class="hx-card in-table"><div class="head"><h2>${ins.ch==='All media'?'All campaigns':esc(ins.ch)+' campaigns'}</h2><span class="muted" style="font-size:12px">${{'7d':'Last 7 days','30d':'Last 30 days','90d':'Last 90 days'}[ins.range]} · ${esc(ins.attr)}</span></div><div class="wrap"><table><thead><tr><th>Campaign</th>${cols.map(([h,cl])=>`<th class="${cl}">${h}</th>`).join('')}<th></th></tr></thead><tbody>${body}</tbody></table></div>
+   <p class="in-foot">${ins.ch==='All media'?'Primary outcome shows the main result each channel reports: ad-driven sales for Sponsored Products and Display, reach for Offsite and In-Store. Open a channel to see its full metrics.':ins.ch==='Offsite'||ins.ch==='In-Store'?'Sales impact for this channel is measured with a sales lift study rather than click attribution.':'Ad-driven sales use '+esc(ins.attr)+' attribution.'} Pacing compares budget spent with what is expected by today. Demo data.</p></section>`;
+ }
+ const OPS=[
+  {id:'o1',type:'Budget',title:'Raise the daily budget on Pepsi Zero Sugar Game Day',camp:'Sponsored Products',why:'92% of today\'s budget spent by 2 PM while ROAS is 4.0x. The campaign is missing evening demand.',impact:'+$3.1K',unit:'sales a day',conf:'High'},
+  {id:'o2',type:'Bids',title:'Increase bids on 6 high-converting Doritos keywords',camp:'Sponsored Products',why:'"party size chips" and 5 similar terms convert at 9.8%, but impression share is under 40%.',impact:'+$1.8K',unit:'sales a week',conf:'High'},
+  {id:'o3',type:'Keywords',title:'Add 14 negative keywords to Cheetos non-branded',camp:'Sponsored Products',why:'About $1.2K went to low-intent searches with no orders in 30 days.',impact:'$1.2K saved',unit:'wasted spend a month',conf:'Medium'},
+  {id:'o4',type:'Pacing',title:'Shift $6K from bubly Offsite to Gatorade Display',camp:'Offsite → Onsite Display',why:'bubly is 8 points ahead of pace; Gatorade Discovery is 12 points behind with stronger ROAS.',impact:'+$4.4K',unit:'sales this flight',conf:'Medium'},
+  {id:'o5',type:'Creative',title:'Replace 2 rejected Doritos display creatives',camp:'Onsite Display',why:'Text overlay exceeds 20% of the image; the ad group is serving 1 of 3 creatives.',impact:'+18%',unit:'eligible impressions',conf:'High'},
+  {id:'o6',type:'Items',title:'Pause ads on 3 items that are almost out of stock',camp:'Sponsored Products',why:'Pepsi Zero Sugar 12 pk, Doritos Nacho Cheese, and Gatorade Cool Blue have under 4 days of supply.',impact:'$2.6K protected',unit:'spend at risk this week',conf:'High'},
+  {id:'o7',type:'Audience',title:'Add a lapsed-buyer audience to Quaker Winter Breakfast',camp:'Onsite Display',why:'Lapsed oatmeal buyers convert 2.3x better than the current broad audience in similar campaigns.',impact:'+1.1M',unit:'impressions',conf:'Medium'}
+ ];
+ const OPICON={Budget:'<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/>',Bids:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',Keywords:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',Pacing:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',Creative:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/>',Items:'<path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',Audience:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'};
+ function optTab(){
+  const types=['All'].concat([...new Set(OPS.map(o=>o.type))]);
+  const list=OPS.filter(o=>ins.opType==='All'||o.type===ins.opType);
+  const open=OPS.filter(o=>!ins.opDone[o.id]).length;
+  return `<div class="op-bar">${types.map(t=>`<button type="button" class="hx-chip ${ins.opType===t?'on':''}" style="${ins.opType===t?'background:#001e60;color:#fff;border-color:#001e60':''}" data-in="opt:${t}">${t}</button>`).join('')}<span class="sum">${open} open · est. <b>+$9.3K</b> sales a week if all are applied</span></div>
+   <div class="op-list">${list.map(o=>{const st=ins.opDone[o.id];return `<article class="hx-card op ${st?'done':''}"><div class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OPICON[o.type]}</svg></div><div><h3>${esc(o.title)}</h3><p>${esc(o.why)}</p><div class="meta"><span class="pf-pill gray">${o.type}</span><span class="pf-pill blue">${esc(o.camp)}</span><span class="pf-pill ${o.conf==='High'?'':'amber'}">${o.conf} confidence</span></div></div><div class="imp"><strong>${o.impact}</strong>${o.unit} (est.)</div><div class="acts">${st?`<span class="state">${st==='staged'?'Staged for review':'Dismissed'}</span><button type="button" data-in="undo:${o.id}">Undo</button>`:`<button type="button" data-in="dismiss:${o.id}">Dismiss</button><button type="button" class="primary" data-in="apply:${o.id}">Review + apply</button>`}</div></article>`}).join('')}</div>
+   <p class="pf-note" style="margin-top:14px">Estimates use the last 30 days and current bids. Applying stages a change for your review; nothing changes in live campaigns in this prototype.</p>`;
+ }
+ const brandPrev=brand;
+ function brandTab(){
+  const tmp=document.createElement('div');tmp.innerHTML=brandPrev();
+  const actEl=tmp.querySelector('.titleline .actions'),act=actEl?actEl.innerHTML:'';
+  tmp.querySelectorAll('.titleline,nav.insight-switch,.business-context-banner,.journey-path').forEach(e=>e.remove());
+  return [`<p class="pf-note" style="margin:-6px 0 16px">Business context: brand and shopper signals describe your business and the market. They don't show what advertising caused; that lives in Measurement studies.</p>`+tmp.innerHTML,act];
+ }
+ function page(){
+  let body,act='';if(ins.tab==='brand'){const r=brandTab();body=r[0];act=r[1]}else body=ins.tab==='media'?mediaTab():optTab();
+  const head=`<div class="in-head"><div><h1>Insights</h1><p>${ins.tab==='brand'?'Find where your business has headroom, then build a plan to pursue it.':ins.tab==='opt'?'Prioritized changes to make across your campaigns, with the expected impact of each.':'Explore how each channel and campaign is performing, then act on what you find.'}</p></div><div class="actions">${act}</div></div>`;
+  const tabs=`<div class="in-tabs" role="tablist"><button type="button" role="tab" aria-selected="${ins.tab==='media'}" class="${ins.tab==='media'?'on':''}" data-in="tab:media">Media performance</button><button type="button" role="tab" aria-selected="${ins.tab==='brand'}" class="${ins.tab==='brand'?'on':''}" data-in="tab:brand">Brand insights</button><button type="button" role="tab" aria-selected="${ins.tab==='opt'}" class="${ins.tab==='opt'?'on':''}" data-in="tab:opt">Optimizations <span class="cnt">${OPS.filter(o=>!ins.opDone[o.id]).length}</span></button></div>`;
+  const filters=ins.tab==='media'?`<div class="in-filters"><label>Date range<select data-in="range">${[['7d','Last 7 days'],['30d','Last 30 days'],['90d','Last 90 days']].map(([k,l])=>`<option value="${k}" ${k===ins.range?'selected':''}>${l}</option>`).join('')}</select></label><label>Attribution<select data-in="attr">${['14-day click','30-day click','14-day view + click'].map(o=>`<option ${o===ins.attr?'selected':''}>${o}</option>`).join('')}</select></label><label class="grow">Search campaigns<input type="search" data-in="q" placeholder="Search by campaign name" value="${esc(ins.q)}"></label></div>`:'';
+  return head+tabs+filters+body;
+ }
+ explorerView=function(){if(ins.tab==='brand')ins.tab='media';return page()};
+ brand=function(){ins.tab='brand';return page()};
+ const nav=(tab)=>{ins.tab=tab;go('measurement',tab==='brand'?'Brand Insights':'Insights Explorer')};
+ const reTable=()=>{const m=document.getElementById('main');if(!m)return;const a=document.activeElement,isQ=a&&a.dataset&&a.dataset.in==='q',pos=isQ?a.selectionStart:0;m.innerHTML=page();if(isQ){const i=m.querySelector('[data-in="q"]');i.focus();i.setSelectionRange(pos,pos)}};
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-in]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;const a=t.dataset.in;
+  if(a.startsWith('tab:')){const tb=a.slice(4);if(tb==='opt'){ins.tab='opt';if(state.page!=='Insights Explorer'){state.page='Insights Explorer'}render();window.scrollTo(0,0)}else nav(tb);return}
+  if(a.startsWith('ch:')){ins.ch=a.slice(3);reTable();return}
+  if(a.startsWith('explore:')){if(typeof investigateCampaign==='function'){go('campaigns','All Campaigns');investigateCampaign(a.slice(8))}return}
+  if(a.startsWith('opt:')){ins.opType=a.slice(4);reTable();return}
+  if(a.startsWith('apply:')){ins.opDone[a.slice(6)]='staged';reTable();toast('Change staged for your review. Nothing changed in live campaigns.');return}
+  if(a.startsWith('dismiss:')){ins.opDone[a.slice(8)]='dismissed';reTable();return}
+  if(a.startsWith('undo:')){delete ins.opDone[a.slice(5)];reTable();return}
+ });
+ document.addEventListener('change',e=>{const t=e.target.closest('[data-in]');if(!t)return;const a=t.dataset.in;if(a==='range'||a==='attr'){ins[a]=t.value;reTable()}});
+ document.addEventListener('input',e=>{const t=e.target.closest('[data-in="q"]');if(!t)return;ins.q=t.value;reTable()});
+ /* clean leftovers + labels after every render */
+ const rPrev=render;render=function(){rPrev();
+  if(state.section==='measurement'&&['Insights Explorer','Brand Insights'].includes(state.page)){document.querySelectorAll('#main > nav.insight-switch,#main > .business-context-banner,#main [data-perf-links]').forEach(el=>{if(!el.closest('.hx-card'))el.remove()})}
+  document.querySelectorAll('#main button').forEach(b=>{if(b.textContent.trim()==='Save as report'&&!(state.section==='measurement'&&state.page==='My Reports'))b.remove()});
+  document.querySelectorAll('nav.measurement-subnav button').forEach(b=>{if(/^Measurement marketplace$/i.test(b.textContent.trim()))b.textContent='Measurement studies'});
+ };
  render();
 })();
 </script>
